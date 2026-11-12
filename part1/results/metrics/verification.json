@@ -1,0 +1,20 @@
+{
+  "runs": 9,
+  "camera_observations": 1767,
+  "test_view_observations": 237,
+  "validation_snapshots": 45,
+  "training_samples": 2700,
+  "checks": [
+    "Nine complete final runs only",
+    "Test means recomputed from per-view observations",
+    "Validation means recomputed from per-view observations",
+    "Pose errors recomputed from camera matrices and saved alignment",
+    "Focal errors computed from per-axis absolute relative errors",
+    "Recomputed metrics match recorded final summaries",
+    "All 30k Gaussian counts match training logs"
+  ],
+  "versions": {
+    "numpy": "2.1.1",
+    "matplotlib": "3.9.2"
+  }
+}

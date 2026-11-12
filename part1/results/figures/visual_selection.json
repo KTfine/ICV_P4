@@ -1,0 +1,329 @@
+{
+  "view_selection": "np.linspace(0, test_count-1, 3, dtype=int), in stored evaluation order",
+  "roi_fraction_xyxy": [
+    0.25,
+    0.25,
+    0.75,
+    0.75
+  ],
+  "error_definition": "mean(abs(render_rgb8-reference_rgb8), RGB)/255",
+  "error_color_range": [
+    0,
+    0.25
+  ],
+  "error_colormap": "inferno",
+  "error_clipped_at_max": true,
+  "psnr_source": "original float-image final evaluation; not recomputed from quantized PNGs",
+  "visual_only_resize": "Full panels LANCZOS; enlarged crops and residuals NEAREST; no metric changes",
+  "scenes": [
+    {
+      "scene": "re10k-1",
+      "views": [
+        {
+          "name": "00005.png",
+          "ordered_test_index": 0,
+          "native_size": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "00135.png",
+          "ordered_test_index": 13,
+          "native_size": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "00275.png",
+          "ordered_test_index": 27,
+          "native_size": [
+            256,
+            256
+          ]
+        }
+      ],
+      "detail_view": "00135.png",
+      "detail_box_xyxy_native_pixels": [
+        64,
+        64,
+        192,
+        192
+      ],
+      "stage_validation_view": "00138.png",
+      "initial_point_cloud": {
+        "basis_columns_in_reference_frame": [
+          [
+            0.9871220238049019,
+            0.1597394983807459,
+            0.008567542026870162
+          ],
+          [
+            0.009515653336707444,
+            -0.005171366019239405,
+            -0.9999413529377966
+          ],
+          [
+            -0.15968582423274194,
+            0.9871456577580445,
+            -0.006624794981518257
+          ]
+        ],
+        "origin_in_reference_frame": [
+          0.24274233283626068,
+          -0.08412984728410437,
+          2.5490892047817644
+        ],
+        "shared_bounds_min": [
+          -1.821508768017978,
+          -2.4389222527558934,
+          -1.6835232819433101
+        ],
+        "shared_bounds_max": [
+          1.923889942145746,
+          5.712790202071635,
+          1.5081893837544436
+        ],
+        "visible_points": {
+          "colmap": 1542,
+          "vggt": 29916,
+          "omega": 29717
+        },
+        "method_source": {
+          "colmap": {
+            "original_count": 1592,
+            "display_count": 1592,
+            "seed": 42,
+            "coordinates": "reference coordinates via original train-fitted Sim3",
+            "source_sha256": "dfb1833f90ec02c3f79bb38fc6e8386337d5b41a927c881449b0f96304ca9646"
+          },
+          "vggt": {
+            "original_count": 100000,
+            "display_count": 30000,
+            "seed": 42,
+            "coordinates": "reference coordinates via original train-fitted Sim3",
+            "source_sha256": "66636385c3e3e0d46969c3eaf47773049441b35b32ff809f0d20437b570f0f74"
+          },
+          "omega": {
+            "original_count": 100000,
+            "display_count": 30000,
+            "seed": 42,
+            "coordinates": "reference coordinates via original train-fitted Sim3",
+            "source_sha256": "553de4c4b282e2883f26b9e6dce9b53810f82fb818355629a1312a31d295c5f9"
+          }
+        },
+        "orthographic_view": {
+          "elevation_deg": 22,
+          "azimuth_deg": -60
+        }
+      }
+    },
+    {
+      "scene": "waymo-405841",
+      "views": [
+        {
+          "name": "000005.png",
+          "ordered_test_index": 0,
+          "native_size": [
+            1920,
+            1280
+          ]
+        },
+        {
+          "name": "000095.png",
+          "ordered_test_index": 9,
+          "native_size": [
+            1920,
+            1280
+          ]
+        },
+        {
+          "name": "000195.png",
+          "ordered_test_index": 19,
+          "native_size": [
+            1920,
+            1280
+          ]
+        }
+      ],
+      "detail_view": "000095.png",
+      "detail_box_xyxy_native_pixels": [
+        480,
+        320,
+        1440,
+        960
+      ],
+      "stage_validation_view": "000098.png",
+      "initial_point_cloud": {
+        "basis_columns_in_reference_frame": [
+          [
+            -0.31953646130484237,
+            0.946681939587201,
+            0.04110663153548856
+          ],
+          [
+            -0.9475562897706262,
+            -0.31896460488834627,
+            -0.01996643544919394
+          ],
+          [
+            -0.0057903033516776585,
+            -0.0453308513910427,
+            0.9989552473956271
+          ]
+        ],
+        "origin_in_reference_frame": [
+          27.87734751179123,
+          -14.014068024850534,
+          0.8233640942280425
+        ],
+        "shared_bounds_min": [
+          -37.585209970873585,
+          -36.726006445004344,
+          -3.053939231820698
+        ],
+        "shared_bounds_max": [
+          39.021146852120616,
+          105.99234391860205,
+          7.452036882663097
+        ],
+        "visible_points": {
+          "colmap": 29123,
+          "vggt": 28882,
+          "omega": 28783
+        },
+        "method_source": {
+          "colmap": {
+            "original_count": 38008,
+            "display_count": 30000,
+            "seed": 42,
+            "coordinates": "reference coordinates via original train-fitted Sim3",
+            "source_sha256": "4e8721a9ddf88319fa96de68cb45512d78324e3cf299ef82b640801b239f2fa8"
+          },
+          "vggt": {
+            "original_count": 100000,
+            "display_count": 30000,
+            "seed": 42,
+            "coordinates": "reference coordinates via original train-fitted Sim3",
+            "source_sha256": "51cd462cf48f08118c6a36004db3dc35bdd96bfa1ee8322f1a1740adfe377a75"
+          },
+          "omega": {
+            "original_count": 100000,
+            "display_count": 30000,
+            "seed": 42,
+            "coordinates": "reference coordinates via original train-fitted Sim3",
+            "source_sha256": "4b64019ae4cf659e26eacb8e437d98d7907e19901ca1df6cce233142bea711ab"
+          }
+        },
+        "orthographic_view": {
+          "elevation_deg": 22,
+          "azimuth_deg": -60
+        }
+      }
+    },
+    {
+      "scene": "dl3dv-2",
+      "views": [
+        {
+          "name": "frame_00006.png",
+          "ordered_test_index": 0,
+          "native_size": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "frame_00156.png",
+          "ordered_test_index": 15,
+          "native_size": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "frame_00306.png",
+          "ordered_test_index": 30,
+          "native_size": [
+            256,
+            256
+          ]
+        }
+      ],
+      "detail_view": "frame_00156.png",
+      "detail_box_xyxy_native_pixels": [
+        64,
+        64,
+        192,
+        192
+      ],
+      "stage_validation_view": "frame_00149.png",
+      "initial_point_cloud": {
+        "basis_columns_in_reference_frame": [
+          [
+            0.8809302361945162,
+            -0.472884273630172,
+            0.018503586450718
+          ],
+          [
+            0.03465013605906379,
+            0.025456286122552685,
+            -0.9990752451982464
+          ],
+          [
+            0.4719759390364759,
+            0.8807567435166835,
+            0.03881071656805263
+          ]
+        ],
+        "origin_in_reference_frame": [
+          -0.26656411435379057,
+          -0.005121562981797496,
+          0.2036616014278665
+        ],
+        "shared_bounds_min": [
+          -48.93652226443458,
+          -5.6446554725897835,
+          -3.8479581129541574
+        ],
+        "shared_bounds_max": [
+          59.993659206063676,
+          149.93295755246507,
+          80.38059415806546
+        ],
+        "visible_points": {
+          "colmap": 4586,
+          "vggt": 29585,
+          "omega": 28648
+        },
+        "method_source": {
+          "colmap": {
+            "original_count": 4680,
+            "display_count": 4680,
+            "seed": 42,
+            "coordinates": "reference coordinates via original train-fitted Sim3",
+            "source_sha256": "5faaf7e92d45f525053c992b0c5a9867837a38dad83598136732d1fff024f6e0"
+          },
+          "vggt": {
+            "original_count": 100000,
+            "display_count": 30000,
+            "seed": 42,
+            "coordinates": "reference coordinates via original train-fitted Sim3",
+            "source_sha256": "f62d0d29d851ef6f2c8dc71a04b833442ae680f0d2dcb1cf4d36d405e20b6afc"
+          },
+          "omega": {
+            "original_count": 100000,
+            "display_count": 30000,
+            "seed": 42,
+            "coordinates": "reference coordinates via original train-fitted Sim3",
+            "source_sha256": "fcb2a5de0347f5b8d4ed07fe6097ccba9c5ee40ca994f2ea556d20621f689398"
+          }
+        },
+        "orthographic_view": {
+          "elevation_deg": 22,
+          "azimuth_deg": -60
+        }
+      }
+    }
+  ]
+}

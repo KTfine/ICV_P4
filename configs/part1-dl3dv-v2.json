@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-12",
+  "scenes": [
+    "dl3dv-2"
+  ],
+  "methods": [
+    "colmap",
+    "vggt",
+    "omega"
+  ],
+  "paths": {
+    "data_root": "data/part1-dl3dv-v2",
+    "initialization_root": "initialization/part1-dl3dv-v2",
+    "model_root": "outputs/part1-dl3dv-v2"
+  },
+  "split": {
+    "policy": "fixed-holdout",
+    "index": "zero-based original chronological RGB rank; never renumber",
+    "val_mod10": 8,
+    "test_mod10": 5,
+    "sparse_train_stride": 30,
+    "assignment": "Keep original validation/test anchor IDs fixed. Exclude only nominal training frames whose decoded RGB equals a held-out frame. Never move, expand or shrink validation/test sets. Reject val/test content conflicts or exclusion of protected sparse training inputs.",
+    "retain_all_original_files_and_frame_records": true,
+    "excluded_partition": "excluded",
+    "excluded_reason": "duplicate_of_heldout",
+    "within_training_duplicates": "retain; do not silently add a second training subsampling policy",
+    "expected_counts": {
+      "train": 245,
+      "val": 30,
+      "test": 31
+    },
+    "expected_excluded_count": 0,
+    "expected_raw_frame_count": 306,
+    "expected_unique_contents": 306,
+    "expected_unique_active_contents": {
+      "train": 245,
+      "val": 30,
+      "test": 31
+    },
+    "verify": "Read actual decoded RGB pixels and file bytes and record both hashes. Require zero cross-split active duplicate groups, unchanged original held-out IDs and retained protected sparse inputs. Verify expected counts against actual images before reconstruction."
+  },
+  "image_policy": {
+    "native_width": 256,
+    "native_height": 256,
+    "colmap_and_3dgs": "native resolution; no upsampling or super-resolution",
+    "network_preprocessing": "VGGT official crop preprocessing at 518; Omega official balanced preprocessing at 416; restore camera intrinsics to native pixels"
+  },
+  "initialization": {
+    "inputs": "Same 245 DL3DV training RGB frames only, no reference poses or numerical reference intrinsics supplied to any initializer.",
+    "seed": 42,
+    "max_points": 100000,
+    "confidence_drop": 0.2,
+    "world_gauge_normalization": "training-camera centroid at origin; camera extent 10; same similarity applied to points without reference poses",
+    "colmap": {
+      "pycolmap_version": "4.2.1",
+      "device": "cuda",
+      "camera_model": "SIMPLE_PINHOLE",
+      "initial_focal": "1.2 * max(width,height)",
+      "principal_point": "fixed image center in COLMAP convention",
+      "ba_refine_focal_length": true,
+      "ba_refine_principal_point": false,
+      "ba_refine_extra_params": false,
+      "seed": 42,
+      "max_num_features": 8192,
+      "sequential_overlap": 10,
+      "quadratic_overlap": true,
+      "loop_detection": false,
+      "loop_endpoints": 10,
+      "pairing_note": "Common quadratic temporal candidates plus the original DL3DV-specific first-10/last-10 training-image endpoint candidates; all geometrically verified. No reference poses used. This dataset-specific addition is disclosed rather than labelled identical to other scenes.",
+      "mapper_max_runtime_seconds": 1800,
+      "selection": "One prespecified adapted candidate; preserve failures. Do not sweep parameters or random seeds using final test metrics."
+    },
+    "vggt_and_omega": "Fresh initialization from the same 245 images; official VGGT 518 and Omega balanced 416; no BA, drop bottom per-image confidence quintile, spatially sample at most 100000 points."
+  },
+  "training": {
+    "iterations": 30000,
+    "seed": 42,
+    "sh_degree": 3,
+    "lambda_dssim": 0.2,
+    "densify_from_iter": 500,
+    "densify_until_iter": 15000,
+    "densification_interval": 100,
+    "validation_iterations": [
+      1000,
+      3000,
+      7000,
+      15000,
+      30000
+    ],
+    "pose_optimization": false,
+    "depth_supervision": false,
+    "exposure_optimization": false,
+    "same_base_protocol_for_all_methods": true
+  },
+  "evaluation": {
+    "default_split": "val",
+    "final_test_iteration": 30000,
+    "metrics": [
+      "PSNR",
+      "SSIM",
+      "LPIPS-VGG"
+    ],
+    "reference_usage": "One global similarity fitted on training cameras for evaluation; fixed reference held-out cameras; no per-test-view pose fitting",
+    "final_test": "Explicit test invocation only, at the fixed 30000-step checkpoint after corrections are frozen; no test-based tuning."
+  },
+  "resources": {
+    "gpu_limit": 1,
+    "gpu_guard_required": true,
+    "gpu_index": 0,
+    "cpu_threads": 4,
+    "cpu_preparation_cuda_visible_devices": ""
+  },
+  "reference_provenance": "Unmodified course cameras.json: OpenCV c2w, xyzw quaternion, normalized K scaled to native dimensions. Training-only reference geometry audit passed; no Waymo-specific extrinsic correction applied.",
+  "configuration_consistency": {
+    "same_training_as": [
+      "configs/part1-re10k-v2.json",
+      "configs/part1-waymo-v3.json"
+    ],
+    "same_common_colmap": "CUDA SIFT, 8192, seed 42, SIMPLE_PINHOLE, focal refined, principal point fixed, overlap10/quadratic, mapper cap1800s",
+    "scene_specific": [
+      "Native 256x256 instead of Waymo1920x1280",
+      "Original DL3DV endpoint candidates10; other scenes0",
+      "Course references unchanged; Waymo-specific correction not transferable"
+    ],
+    "no_test_based_tuning": true
+  },
+  "publication_note": "Final effective settings; superseded debugging narratives omitted. Original runtime evidence is retained separately."
+}
