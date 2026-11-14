@@ -238,6 +238,21 @@ def validate_compute_environment(args):
     return visible
 
 
+def validate_colmap_matching_mode(args):
+    """Keep exhaustive matching distinct from temporal/extra-pair policies."""
+    mode = getattr(args, "colmap_matching", "sequential")
+    if mode not in {"sequential", "exhaustive"}:
+        raise ValueError(f"Unknown COLMAP matching mode: {mode}")
+    if mode == "exhaustive":
+        if args.method != "colmap":
+            raise ValueError("--colmap-matching exhaustive applies only to COLMAP")
+        if args.quadratic_overlap or args.loop_endpoints or args.extra_pairs is not None:
+            raise ValueError("Exhaustive matching cannot combine with --quadratic-overlap, --loop-endpoints or --extra-pairs")
+        if args.overlap != 10:
+            raise ValueError("--overlap is only used by sequential matching; omit it for exhaustive matching")
+    return mode
+
+
 def colmap_frontend_options(pycolmap, args, width, height):
     """Configure the validated 4.2 API without changing other scenes' defaults.
 
@@ -246,6 +261,7 @@ def colmap_frontend_options(pycolmap, args, width, height):
     """
     if not hasattr(pycolmap, "FeatureExtractionOptions"):
         raise RuntimeError("This bounded runner requires the PyCOLMAP 4.2 API; use a separately timed runner for 3.12")
+    mode = validate_colmap_matching_mode(args)
     use_gpu = args.colmap_device == "cuda"
     extraction = pycolmap.FeatureExtractionOptions()
     extraction.num_threads = 4
@@ -257,14 +273,33 @@ def colmap_frontend_options(pycolmap, args, width, height):
     matching.num_threads = 4
     matching.use_gpu = use_gpu
     matching.gpu_index = "0"
-    pairing = pycolmap.SequentialPairingOptions()
-    pairing.overlap = args.overlap
-    pairing.quadratic_overlap = args.quadratic_overlap
-    pairing.loop_detection = False
+    if mode == "exhaustive":
+        pairing = pycolmap.ExhaustivePairingOptions()
+        pairing.block_size = 50  # Validated PyCOLMAP 4.2.1 default, explicitly frozen.
+    else:
+        pairing = pycolmap.SequentialPairingOptions()
+        pairing.overlap = args.overlap
+        pairing.quadratic_overlap = args.quadratic_overlap
+        pairing.loop_detection = False
     if hasattr(pairing, "num_threads"):
         pairing.num_threads = 4
     device = pycolmap.Device.cuda if use_gpu else pycolmap.Device.cpu
     return extraction, matching, pairing, device
+
+
+def colmap_pairing_policy(args, pairing, num_images):
+    mode = validate_colmap_matching_mode(args)
+    exhaustive = mode == "exhaustive"
+    return {"matching_mode": mode,
+            "pairing_options_type": "ExhaustivePairingOptions" if exhaustive else "SequentialPairingOptions",
+            "pairing_pattern": "all_training_image_pairs" if exhaustive else (
+                "powers_of_two_offsets" if args.quadratic_overlap else "consecutive_offsets"),
+            "sequential_overlap": None if exhaustive else args.overlap,
+            "quadratic_overlap": None if exhaustive else args.quadratic_overlap,
+            "loop_detection": False,
+            "exhaustive_block_size": pairing.block_size if exhaustive else None,
+            "exhaustive_candidate_pair_count": num_images * (num_images - 1) // 2 if exhaustive else None,
+            "reference_poses_used_for_pairing": False}
 
 
 def spatial_samples(mask, count, rng):
@@ -409,13 +444,12 @@ def colmap_initialize(args, frames, output, report):
     reader.camera_params, intrinsic_policy = colmap_intrinsic_parameters(args, frames)
     report["colmap_intrinsics"] = intrinsic_policy
     extraction, matching, pairing, device = colmap_frontend_options(pycolmap, args, w, h)
+    pairing_policy = colmap_pairing_policy(args, pairing, len(frames))
     report["colmap_frontend"] = {
         "device": args.colmap_device, "sift_max_num_features": extraction.sift.max_num_features,
         "feature_limit_note": "SIFT feature budget; multiple orientations can yield more descriptors",
         "max_image_size": extraction.max_image_size, "input_width": w, "input_height": h,
-        "sequential_overlap": args.overlap, "quadratic_overlap": args.quadratic_overlap,
-        "pairing_pattern": "powers_of_two_offsets" if args.quadratic_overlap else "consecutive_offsets",
-        "loop_detection": False, "random_seed": args.seed,
+        **pairing_policy, "random_seed": args.seed,
     }
     save_json(output / "status.json", report)
     begin = time.perf_counter()
@@ -429,11 +463,11 @@ def colmap_initialize(args, frames, output, report):
     if hasattr(verification.ransac, "random_seed"):
         verification.ransac.random_seed = args.seed
     begin = time.perf_counter()
-    progress("colmap_match", overlap=args.overlap, quadratic_overlap=args.quadratic_overlap,
-             device=args.colmap_device)
-    pycolmap.match_sequential(database_path=str(database), matching_options=matching,
-                             pairing_options=pairing, verification_options=verification,
-                             device=device)
+    progress("colmap_match", **pairing_policy, device=args.colmap_device)
+    matcher = (pycolmap.match_exhaustive if pairing_policy["matching_mode"] == "exhaustive"
+               else pycolmap.match_sequential)
+    matcher(database_path=str(database), matching_options=matching,
+            pairing_options=pairing, verification_options=verification, device=device)
     extra_pairs = endpoint_pairs(frames, args.loop_endpoints)
     if args.extra_pairs:
         names = {f["name"] for f in frames}
@@ -473,7 +507,7 @@ def colmap_initialize(args, frames, output, report):
     save_json(output / "colmap_options.json", {"reader": reader.todict(), "extraction": extraction.todict(),
               "matching": matching.todict(), "pairing": pairing.todict(), "mapping": mapping.todict(),
               "verification": verification.todict(), "intrinsic_policy": intrinsic_policy,
-              "initial_pair_policy": initial_pair_policy})
+              "initial_pair_policy": initial_pair_policy, "pairing_policy": pairing_policy})
     begin = time.perf_counter()
     progress("colmap_incremental_mapping")
     models = pycolmap.incremental_mapping(database_path=str(database), image_path=str(image_dir),
@@ -495,7 +529,7 @@ def colmap_initialize(args, frames, output, report):
                                        "auxiliary calibration-assisted comparison; no reference poses"),
                         "intrinsic_policy": intrinsic_policy,
                         "initial_pair_policy": initial_pair_policy,
-                        "sequential_overlap": args.overlap, "quadratic_overlap": args.quadratic_overlap,
+                        **pairing_policy,
                         "device": args.colmap_device, "sift_max_num_features": args.colmap_max_features,
                         "forced_loop_closure": False,
                         "loop_endpoint_candidate_count": args.loop_endpoints,
@@ -550,6 +584,8 @@ def parse_args(argv=None):
                         help="Use power-of-two temporal offsets instead of consecutive neighbors; default disabled")
     parser.add_argument("--colmap-device", choices=["cpu", "cuda"], default="cuda",
                         help="SIFT extraction and matching device; CPU mode requires CUDA_VISIBLE_DEVICES=")
+    parser.add_argument("--colmap-matching", choices=["sequential", "exhaustive"], default="sequential",
+                        help="Training pairs: temporal sequential or all-pairs exhaustive")
     parser.add_argument("--colmap-max-features", type=int, default=8192,
                         help="SIFT feature budget; 8192 preserves PyCOLMAP 4.2.1's existing default")
     parser.add_argument("--colmap-camera-model", choices=["SIMPLE_PINHOLE", "PINHOLE"],
@@ -572,6 +608,7 @@ def parse_args(argv=None):
 def main():
     args = parse_args()
     validate_colmap_intrinsics_mode(args)
+    validate_colmap_matching_mode(args)
     visible = validate_compute_environment(args)
     if not 0 <= args.confidence_drop < 1 or args.max_points < 1 or args.max_frames < 0:
         raise ValueError("Invalid filter, point count, or frame limit")

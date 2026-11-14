@@ -10,7 +10,7 @@ import time
 
 import numpy as np
 
-from p1_train_support import (build_camera, file_hash, offline_lpips_vgg, project_path, read_protocol,
+from p1_train_support import (build_camera, file_hash, initialization_context, offline_lpips_vgg, project_path, read_protocol,
                               reference_camera_in_prediction, require_single_gpu_environment, write_json)
 
 
@@ -22,6 +22,7 @@ def main():
     parser.add_argument("--repo", type=Path, default=Path("external/gaussian-splatting"))
     parser.add_argument("--iteration", type=int, default=30000)
     parser.add_argument("--split", choices=("val", "test"), default="test")
+    parser.add_argument("--cpu-threads", type=int, choices=(1, 2, 3, 4), default=4)
     args = parser.parse_args()
     require_single_gpu_environment()
     args.manifest = project_path(args.manifest, "manifest")
@@ -35,8 +36,8 @@ def main():
     from gaussian_renderer import render
     from scene import GaussianModel
     from utils.loss_utils import ssim
-    torch.set_num_threads(4)
-    torch.set_num_interop_threads(4)
+    torch.set_num_threads(args.cpu_threads)
+    torch.set_num_interop_threads(args.cpu_threads)
     torch.cuda.set_device(0)
     torch.cuda.reset_peak_memory_stats()
     started = time.perf_counter()
@@ -47,6 +48,9 @@ def main():
         raise ValueError("Manifest changed after training")
     if training_protocol["cameras_sha256"] != file_hash(args.initialization / "cameras.json"):
         raise ValueError("Initialization changed after training")
+    context = initialization_context(args.initialization, args.manifest)
+    if context != training_protocol.get("initialization_context"):
+        raise ValueError("Initialization context changed after training")
     model = GaussianModel(3, "default")
     point_cloud_path = project_path(args.model / "point_cloud" / f"iteration_{args.iteration}" / "point_cloud.ply", "trained point cloud")
     model.load_ply(str(point_cloud_path), False)
@@ -113,6 +117,9 @@ def main():
                "peak_allocated_bytes": torch.cuda.max_memory_allocated(), "peak_reserved_bytes": torch.cuda.max_memory_reserved(),
                "protocol": "Full native-resolution RGB; fixed reference K and poses transformed by one train-fitted Sim3; no test pose/exposure optimization.",
                "gaussian_count": len(model.get_xyz)}
+    if context is not None:
+        metrics["initialization_context"] = context
+        metrics["protocol"] += " Reference-K-assisted initialization with re-backprojected predicted depth before training; predicted poses retained and normal train-only alignment."
     write_json(output / "metrics.json", metrics)
     print("PART1_METRICS " + json.dumps({k: v for k, v in metrics.items() if k not in ("per_view", "pose_alignment")}), flush=True)
 

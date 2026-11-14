@@ -15,7 +15,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from p1_colmap_io import (normalize_scene_gauge, preprocess_transform, unproject_selected,
                           w2c_to_c2w, write_colmap_text, write_ply)
 from p1_initialize import (colmap_frontend_options, endpoint_pairs, parse_args, project_path,
-                           spatial_samples, train_frames, validate_compute_environment)
+                           spatial_samples, train_frames, validate_compute_environment,
+                           colmap_pairing_policy, validate_colmap_matching_mode)
 
 TEST_TEMP = Path(__file__).resolve().parents[1] / "tmp"
 TEST_TEMP.mkdir(exist_ok=True)
@@ -37,8 +38,14 @@ class GeometryTests(unittest.TestCase):
             def __init__(self):
                 self.num_threads = -1
 
+        class Exhaustive:
+            __slots__ = ("block_size", "num_threads")
+            def __init__(self):
+                self.num_threads = -1
+
         api = SimpleNamespace(FeatureExtractionOptions=Extraction, FeatureMatchingOptions=Matching,
-                              SequentialPairingOptions=Pairing, Device=SimpleNamespace(cpu="CPU", cuda="CUDA"))
+                              SequentialPairingOptions=Pairing, ExhaustivePairingOptions=Exhaustive,
+                              Device=SimpleNamespace(cpu="CPU", cuda="CUDA"))
         common = ["--scene", "unused.json", "--method", "colmap"]
         defaults = parse_args(common)
         self.assertEqual((defaults.colmap_device, defaults.colmap_max_features, defaults.seed), ("cuda",8192,42))
@@ -60,6 +67,16 @@ class GeometryTests(unittest.TestCase):
         self.assertEqual((candidate.seed,candidate.colmap_camera_model), (0,"SIMPLE_PINHOLE"))
         with self.assertRaisesRegex(RuntimeError,"separately timed runner"):
             colmap_frontend_options(SimpleNamespace(), candidate, 256,256)
+        exhaustive = parse_args(common + ["--colmap-matching", "exhaustive"])
+        ex, match, pairs, device = colmap_frontend_options(api, exhaustive, 1558, 1038)
+        self.assertEqual((device, pairs.block_size, pairs.num_threads), ("CUDA", 50, 4))
+        self.assertEqual(ex.sift.max_num_features, 8192)
+        policy = colmap_pairing_policy(exhaustive, pairs, 210)
+        self.assertEqual(policy["exhaustive_candidate_pair_count"], 21945)
+        self.assertIsNone(policy["sequential_overlap"])
+        for extra in (["--quadratic-overlap"], ["--loop-endpoints", "10"], ["--overlap", "4"]):
+            with self.subTest(extra=extra), self.assertRaises(ValueError):
+                validate_colmap_matching_mode(parse_args(common + ["--colmap-matching", "exhaustive"] + extra))
 
     def test_cpu_mode_cannot_expose_gpu_or_bypass_network_guard(self):
         cpu = parse_args(["--scene","unused.json","--method","colmap","--colmap-device","cpu"])

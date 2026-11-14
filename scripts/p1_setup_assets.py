@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify the three pinned P1 weights and prepare an offline metric cache.
+"""Verify the pinned P1 model files and metric weights and prepare an offline metric cache.
 
 Run without --download after copying the files named in part1-assets-lock.json.
 Optional downloading respects the upstream Omega access gate via HF_TOKEN.
@@ -44,7 +44,7 @@ def prepare(root, download=False):
                 raise RuntimeError('Insufficient free disk space for download plus independent copy')
             target.parent.mkdir(parents=True, exist_ok=True)
             partial = target.with_suffix(target.suffix+'.partial')
-            if item['repo'].startswith('facebook/'):
+            if item['repo'].startswith(('facebook/', 'depth-anything/')):
                 from huggingface_hub import hf_hub_download
                 source = hf_hub_download(item['repo'], item['file'], revision=item['revision'],
                     cache_dir=str(root/'cache/huggingface/hub'), token=os.environ.get('HF_TOKEN'))

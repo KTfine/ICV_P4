@@ -2,7 +2,8 @@
 
 Geometry helpers import no torch and can be tested without a GPU. Predicted
 cameras and points always stay in their estimated coordinate system. Reference
-poses are used ONLY for a train-fitted global evaluation alignment.
+poses are used only for a train-fitted global evaluation alignment. The explicit
+camera-depth diagnostic additionally uses training reference K before step zero.
 """
 from __future__ import annotations
 
@@ -221,7 +222,9 @@ verified. Actual RGB hashes catch equal pixels with different file encodings.
             remember(actual_pixels, integrity["image_pixel_sha256"], frame, "decoded RGB")
         actual_frames.append({**frame, **integrity})
 
-    if fixed_holdout:
+    audited_rule = fixed_holdout or (isinstance(split_protocol, dict)
+                                    and split_protocol.get("policy") == "llff-holdout")
+    if audited_rule:
         # Recompute the published rule from actual pixels, not exclusion flags.
         # This also rejects missing/reordered original ranks and protected sparse
         # conflicts; held-out IDs cannot be shifted to make a run look valid.
@@ -231,7 +234,64 @@ verified. Actual RGB hashes catch equal pixels with different file encodings.
         for actual, rebuilt in zip(actual_frames, expected):
             for field in fields:
                 if actual.get(field) != rebuilt.get(field):
-                    raise ValueError(f"Frame disagrees with frozen fixed-holdout rule ({field}): {actual['name']}")
+                    raise ValueError(f"Frame disagrees with frozen {split_protocol['policy']} rule ({field}): {actual['name']}")
+
+
+def initialization_context(initialization, manifest_path, *, project_root=PROJECT_ROOT):
+    """Validate optional controls without changing the original baseline path."""
+    initialization = project_path(initialization, "initialization", root=project_root)
+    manifest_path = project_path(manifest_path, "manifest", root=project_root)
+    sidecar = initialization / "training-context.json"
+    if not sidecar.exists():
+        return None
+    sidecar = project_path(sidecar, "initialization context", root=project_root)
+    context = json.loads(sidecar.read_text(encoding="utf-8"))
+    kind = context.get("kind")
+    if context.get("schema_version") != 1 or kind != "camera-depth-oracle":
+        raise ValueError("Unsupported initialization context")
+    if context.get("variant") not in {"pred-k-pred-pose", "ref-k-pred-pose"}:
+        raise ValueError("Unsupported camera-depth diagnostic variant")
+
+    def resolve(value, label):
+        value = Path(value)
+        return project_path(value if value.is_absolute() else Path(project_root) / value,
+                            label, root=project_root)
+
+    original = resolve(context["baseline_initialization"], "context baseline")
+    model = resolve(context["baseline_model"], "context baseline model")
+    config = resolve(context.get("config_path", context.get("config", "")), "context config")
+    checks = [(manifest_path, "manifest_sha256"), (config, "config_sha256"),
+              (initialization / "cameras.json", "cameras_sha256"),
+              (initialization / "points.ply", "points_sha256"),
+              (original / "cameras.json", "baseline_cameras_sha256"),
+              (original / "points.ply", "baseline_points_sha256")]
+    for path, key in checks:
+        path = project_path(path, key, root=project_root)
+        if file_hash(path) != context.get(key):
+            raise ValueError(f"Initialization context input changed: {key}")
+    baseline_protocol = json.loads(project_path(model / "training_protocol.json", "baseline protocol",
+                                               root=project_root).read_text())
+    for field, source in (("manifest_sha256", "manifest_sha256"),
+                          ("cameras_sha256", "baseline_cameras_sha256"),
+                          ("points_sha256", "baseline_points_sha256")):
+        if baseline_protocol[field] != context[source]:
+            raise ValueError(f"Context does not match trained baseline: {field}")
+    manifest = json.loads(manifest_path.read_text())
+    names = [f["name"] for f in manifest["frames"] if f["split"] == "train"]
+    original_cameras = json.loads((original / "cameras.json").read_text())["cameras"]
+    if [c["name"] for c in original_cameras] != names:
+        raise ValueError("Context baseline must cover all training cameras in order")
+    if (context.get("cameras_extent_policy") != "normal" or
+        context.get("evaluation_alignment_policy") != "normal_train_fit" or
+        "fixed_cameras_extent" in context or "fixed_evaluation_alignment" in context):
+        raise ValueError("Coherent initialization must use normal scale and evaluation alignment")
+    expected_usage = {"training_K": context["variant"] == "ref-k-pred-pose",
+                      "training_pose": False, "heldout_fit_or_optimization": False}
+    if context.get("reference_usage") != expected_usage:
+        raise ValueError("Diagnostic permits training reference K only; no reference pose inputs")
+    result = dict(context)
+    result.update(kind=kind, sidecar_sha256=file_hash(sidecar), sidecar_name=sidecar.name)
+    return result
 
 
 def read_protocol(manifest_path, initialization, *, project_root=PROJECT_ROOT):
@@ -263,6 +323,9 @@ def read_protocol(manifest_path, initialization, *, project_root=PROJECT_ROOT):
     registration = {"requested_training_cameras": len(train_names), "registered_training_cameras": len(predicted),
                     "registration_rate": len(predicted) / len(train_names),
                     "missing_training_names": sorted(train_names - set(predicted))}
+    context = initialization_context(initialization, manifest_path, project_root=project_root)
+    if context is not None:
+        registration["initialization_context_kind"] = context["kind"]
     return manifest, predicted, train_frames, alignment, registration
 
 

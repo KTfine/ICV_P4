@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-13",
+  "scope": "Published Part 1: Counter and Stump, four methods, fixed 30000-step training.",
+  "dataset": "Mip-NeRF 360",
+  "scenes": [
+    "mip360-counter",
+    "mip360-stump"
+  ],
+  "methods": [
+    "colmap",
+    "vggt",
+    "omega",
+    "da3"
+  ],
+  "selection": "One indoor and one outdoor 360-degree capture, selected before any new model inference or scores. These are additional coursework scenes, not a claim of a foundation-model pretraining-disjoint benchmark.",
+  "source": {
+    "project_page": "https://jonbarron.info/mipnerf360/",
+    "archive": "https://storage.googleapis.com/gresearch/refraw360/360_v2.zip",
+    "archive_bytes": 12535427936,
+    "archive_etag": "cef2ef3aeaf0c062dbe65130bc249870",
+    "acquisition": "HTTP-range extraction of selected official image files and cameras.bin/images.bin, CRC32 and SHA256 verified. No supplied points3D used.",
+    "root": "data/extra/mipnerf360"
+  },
+  "paths": {
+    "data_root": "data/part1-mip360-v1",
+    "initialization_root": "initialization/part1-mip360-v1",
+    "model_root": "outputs/part1-mip360-v1",
+    "da3_initialization_root": "initialization/part1-mip360-ray-v1",
+    "da3_model_root": "outputs/part1-mip360-ray-v1"
+  },
+  "scene_settings": {
+    "mip360-counter": {
+      "source_scene": "counter",
+      "image_dir": "images_2",
+      "raw_frames": 240,
+      "train": 210,
+      "val": 0,
+      "test": 30
+    },
+    "mip360-stump": {
+      "source_scene": "stump",
+      "image_dir": "images_4",
+      "raw_frames": 125,
+      "train": 109,
+      "val": 0,
+      "test": 16
+    }
+  },
+  "split": {
+    "policy": "llff-holdout",
+    "index": "zero-based rank of lexicographically sorted registered image filenames",
+    "test": "rank % 8 == 0",
+    "train": "all other images",
+    "val": "none; frozen configuration and final 30000-step checkpoint, no test-based tuning",
+    "duplicates": "reject any active cross-split duplicate RGB, never silently alter canonical test membership",
+    "initialization_inputs": "training RGB only; reference cameras and reference points are not initializer inputs"
+  },
+  "image_policy": {
+    "source": "Official counter/images_2 and stump/images_4, matching conventional indoor/outdoor Mip-NeRF360 evaluation image scales",
+    "preparation": "Byte-preserving independent image copies; PINHOLE reference cameras required. Scale K by actual image/source dimensions, then subtract 0.5 from COLMAP principal points to use integer pixel centers. Invert w2c, with no NeRF axis flip.",
+    "gs_resolution": 1,
+    "additional_downsampling": false
+  },
+  "initialization": {
+    "seed": 42,
+    "max_points": 100000,
+    "confidence_drop": 0.2,
+    "all_train_frames": true,
+    "chunked_inference": false,
+    "colmap": {
+      "device": "cuda",
+      "features": 8192,
+      "camera_model": "SIMPLE_PINHOLE",
+      "intrinsics": "estimate",
+      "matching": "exhaustive",
+      "block_size": 50,
+      "mapper_max_runtime_seconds": 1800,
+      "rationale": "Frozen before inference: exhaustive matching is the official recommendation for photo collections of a few hundred images. Match all training pairs only, without assumptions about filename adjacency; geometric verification required. No supplied calibration, poses or tracks."
+    },
+    "vggt": {
+      "resolution": 518,
+      "preprocess": "official crop",
+      "bundle_adjustment": false
+    },
+    "omega": {
+      "resolution": 416,
+      "preprocess": "official balanced reproduction",
+      "bundle_adjustment": false
+    },
+    "da3": {
+      "model": "depth-anything/DA3-GIANT-1.1",
+      "source_assets_lock": "configs/part1-da3-source-assets.json",
+      "process_res": 504,
+      "process_res_method": "upper_bound_resize",
+      "ref_view_strategy": "saddle_balanced",
+      "use_ray_pose": true,
+      "infer_gs": false,
+      "bundle_adjustment": false,
+      "rationale": "Before any new inference, use the pinned official general-photo reference strategy for these photo collections; completed course video runs retain middle. All other frozen DA3 geometry settings are retained. This is not its direct learned-Gaussian branch.",
+      "reference_strategy_source": "https://github.com/ByteDance-Seed/Depth-Anything-3/blob/3d835ec1a5802d64a8b8b15f817a1ab54809bfe4/docs/funcs/ref_view_strategy.md"
+    }
+  },
+  "training": {
+    "iterations": 30000,
+    "validation_iterations": [
+      1000,
+      3000,
+      7000,
+      15000,
+      30000
+    ],
+    "validation_note": "Checkpoint nodes retained for monitoring; validation view list is empty and validation metrics are null, never test scores.",
+    "seed": 42,
+    "sh_degree": 3,
+    "lambda_dssim": 0.2,
+    "densify_from_iter": 500,
+    "densify_until_iter": 15000,
+    "densification_interval": 100,
+    "pose_optimization": false,
+    "depth_supervision": false,
+    "exposure_optimization": false
+  },
+  "evaluation": {
+    "final_test_iteration": 30000,
+    "render_metrics": [
+      "PSNR",
+      "SSIM",
+      "LPIPS-VGG"
+    ],
+    "pose_metrics": [
+      "ATE in reference units",
+      "nATE relative to reference training-center RMS radius",
+      "mean/median rotation error in degrees",
+      "registration coverage"
+    ],
+    "alignment": "One global Sim3 fit on training cameras only, existing orientation rule for collinear reference trajectories; fixed reference heldout K and poses",
+    "test_pose_refinement": false,
+    "reference_provenance": "Official dataset COLMAP reconstruction; estimated reference rather than independently measured sensor ground truth. It may use all capture images, but no reference camera/point enters our initializer.",
+    "comparison_claim": "Additional-scene unknown-camera pipeline comparison, not a reproduction of the supplied-camera/point-cloud 3DGS paper benchmark"
+  },
+  "failure_policy": "Check numerical and structural initialization validity and training-only geometry before training. Watch own training for nonfinite losses/nonpositive point counts. Halt and investigate unexplained collapse; preserve failed attempts. No hidden model/resolution/frame-count retries or final-test parameter selection.",
+  "resources": {
+    "max_gpus": 1,
+    "guard": "scripts/run_gpu.sh",
+    "cpu_threads": 4,
+    "cpu_preparation_cuda_visible_devices": "",
+    "allocator": "PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True"
+  }
+}

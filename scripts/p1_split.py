@@ -29,6 +29,18 @@ def image_integrity(path):
 
 
 def split_protocol(policy='fixed-holdout', val_mod10=8, sparse_stride=30):
+    if policy == 'llff-holdout':
+        if val_mod10 != 8 or sparse_stride != 30:
+            raise ValueError('LLFF holdout has no validation or protected sparse-input options')
+        return {'version': 1, 'policy': policy,
+                'index': 'zero-based lexicographic filename rank',
+                'test_stride': 8, 'test_offset': 0,
+                'validation': 'none', 'sparse_inputs': 'none',
+                'content_key': 'image_pixel_sha256',
+                'group_rule': ('every eighth lexicographically sorted filename is test; '
+                               'remaining images are train; reject cross-split RGB duplicates; '
+                               'no validation or protected sparse inputs'),
+                'pixel_hash_algorithm': PIXEL_HASH_ALGORITHM}
     if policy not in ('fixed-holdout', 'content-groups', 'legacy'):
         raise ValueError('Unknown split policy')
     if val_mod10 not in range(10) or val_mod10 == 5:
@@ -48,6 +60,11 @@ def split_protocol(policy='fixed-holdout', val_mod10=8, sparse_stride=30):
             'sparse_offset': 0, 'content_key': 'image_pixel_sha256',
             'group_rule': rules[policy],
             'pixel_hash_algorithm': PIXEL_HASH_ALGORITHM}
+
+
+def llff_split_protocol():
+    """Frozen P1-only benchmark split: every eighth filename, no validation."""
+    return split_protocol('llff-holdout')
 
 
 def _validate_hashes(frames):
@@ -102,22 +119,38 @@ def assign_splits(frames, protocol):
 
     Fixed-holdout keeps every original frame record and all uniform heldout IDs;
     only training duplicates of heldout are excluded from active use.
+    LLFF holdout requires filename-sorted inputs and reserves ranks 0, 8, 16, ...
+    for testing. It never moves or excludes duplicate frames to change that split.
     The legacy option is diagnostic compatibility only: it is still rejected if
     it would place the same image content in different partitions.
     """
-    expected = split_protocol(protocol['policy'], protocol['val_mod10'], protocol['sparse_stride'])
-    if protocol != expected:
+    llff_holdout = protocol['policy'] == 'llff-holdout'
+    expected = (split_protocol('llff-holdout') if llff_holdout else
+                split_protocol(protocol['policy'], protocol['val_mod10'], protocol['sparse_stride']))
+    if protocol != expected or (llff_holdout and any(
+            type(protocol[key]) is not type(value) for key, value in expected.items())):
         raise ValueError('Unsupported or modified split protocol')
     _validate_hashes(frames)
     if [f['frame_id'] for f in frames] != list(range(len(frames))):
         raise ValueError('All original ranks must be present in unchanged time order')
+    if llff_holdout:
+        names = [f['name'] for f in frames]
+        if any(not isinstance(name, str) for name in names) or names != sorted(names):
+            raise ValueError('LLFF holdout requires lexicographically sorted filenames')
+        if any(type(f['frame_id']) is not int for f in frames):
+            raise ValueError('LLFF holdout requires integer filename ranks')
     result, by_content = [], defaultdict(list)
     for frame in frames:
         item = dict(frame)
         rank = item['frame_id']
-        item['sparse_input'] = rank % protocol['sparse_stride'] == 0
-        item['nominal_split'] = ('test' if rank % 10 == 5 else
-                                 'val' if rank % 10 == protocol['val_mod10'] else 'train')
+        if llff_holdout:
+            item['sparse_input'] = False
+            item['nominal_split'] = ('test' if rank % protocol['test_stride'] == protocol['test_offset']
+                                     else 'train')
+        else:
+            item['sparse_input'] = rank % protocol['sparse_stride'] == 0
+            item['nominal_split'] = ('test' if rank % 10 == 5 else
+                                     'val' if rank % 10 == protocol['val_mod10'] else 'train')
         if protocol['policy'] == 'content-groups' and item['sparse_input']:
             item['nominal_split'] = 'train'
         item['split'] = item['nominal_split']

@@ -13,5 +13,11 @@
     "commit": "54c035f7834b564019656c3e3fcc3646292f727d",
     "remote": "https://github.com/graphdeco-inria/gaussian-splatting.git",
     "submodules": "d8856f60c5384cc1975439193bb627d77d917d77 SIBR_viewers (d8856f6)\n 9c5c2028f6fbee2be239bc4c9421ff894fe4fbe0 submodules/diff-gaussian-rasterization (9c5c202)\n 5c46b9c07008ae65cb81ab79cd677ecc1934b903 submodules/diff-gaussian-rasterization/third_party/glm (5c46b9c)\n 1272e21a282342e89537159e4bad508b19b34157 submodules/fused-ssim (1272e21)\n 86710c2d4b46680c02301765dd79e465819c8f19 submodules/simple-knn (heads/main)"
+  },
+  "depth-anything-3": {
+    "commit": "3d835ec1a5802d64a8b8b15f817a1ab54809bfe4",
+    "remote": "https://github.com/ByteDance-Seed/Depth-Anything-3.git",
+    "submodules": "",
+    "note": "src imported directly; streaming submodule and direct Gaussian head are unused"
   }
 }

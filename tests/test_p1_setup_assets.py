@@ -15,8 +15,10 @@ class AssetTests(unittest.TestCase):
         items = []
         for repo, filename in [('facebook/VGGT-1B','model.safetensors'),
                                ('facebook/VGGT-Omega','vggt_omega_1b_416_reproduce.pt'),
+                               ('depth-anything/DA3-GIANT-1.1','config.json'),
+                               ('depth-anything/DA3-GIANT-1.1','model.safetensors'),
                                ('torchvision/VGG16','vgg16-397923af.pth')]:
-            path = root/'checkpoints'/filename
+            path = root/'checkpoints'/repo.replace('/', '--')/filename
             path.parent.mkdir(parents=True, exist_ok=True)
             data = ('fixture '+filename).encode()
             path.write_bytes(data)

@@ -18,7 +18,8 @@ import traceback
 
 import numpy as np
 
-from p1_train_support import file_hash, make_scene_class, project_path, require_single_gpu_environment, write_json
+from p1_train_support import (file_hash, initialization_context, make_scene_class, project_path,
+                              require_single_gpu_environment, write_json)
 
 
 def validate_expected_training(expected, *, iterations, seed, model, optimizer, checkpoints):
@@ -61,6 +62,23 @@ def validate_expected_training(expected, *, iterations, seed, model, optimizer, 
     return actual
 
 
+def validate_baseline_recipe(context, *, model, optimizer, pipeline, seed, resolved):
+    """Paired follow-ups must retain every resolved optimizer/pipeline setting."""
+    from p1_train_support import PROJECT_ROOT
+    baseline = project_path(PROJECT_ROOT / context["baseline_model"] / "training_protocol.json", "paired baseline protocol")
+    old = json.loads(baseline.read_text())
+    checks = {"optimization": (vars(optimizer), old["optimization"]),
+              "pipeline": (vars(pipeline), old["pipeline"]),
+              "seed": (seed, old["seed"]),
+              "resolved_training_configuration": (resolved, old["resolved_training_configuration"])}
+    ignored = {"source_path", "model_path"}
+    checks["model"] = ({k:v for k,v in vars(model).items() if k not in ignored},
+                       {k:v for k,v in old["model"].items() if k not in ignored})
+    for name, (actual, expected) in checks.items():
+        if actual != expected:
+            raise ValueError(f"Paired baseline full training recipe changed: {name}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, required=True)
@@ -69,6 +87,7 @@ def main():
     parser.add_argument("--repo", type=Path, default=Path("external/gaussian-splatting"))
     parser.add_argument("--iterations", type=int, default=30000)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--cpu-threads", type=int, choices=(1, 2, 3, 4), default=4)
     parser.add_argument("--checkpoint", type=Path)
     parser.add_argument("--expected-protocol", type=Path,
                         help="Frozen experiment JSON; fail if resolved training defaults disagree")
@@ -112,14 +131,20 @@ def main():
     checkpoints = sorted({value for value in (1000, 3000, 7000, 15000, 30000, args.iterations) if value <= args.iterations})
     resolved_training = (validate_expected_training(expected, iterations=args.iterations, seed=args.seed,
                          model=model, optimizer=optimizer, checkpoints=checkpoints) if expected is not None else None)
+    context = initialization_context(args.initialization, args.manifest)
+    if context is not None:
+        if args.checkpoint:
+            raise ValueError("Paired follow-ups require uninterrupted fresh training")
+        validate_baseline_recipe(context, model=model, optimizer=optimizer, pipeline=pipe,
+                                 seed=args.seed, resolved=resolved_training)
     # Validate the actual upstream defaults before importing its CUDA backend or
     # creating outputs. Device initialization remains inside the external guard.
     import torch
     import train as upstream
     from utils.loss_utils import ssim
     args.output.mkdir(parents=True, exist_ok=True)
-    torch.set_num_threads(4)
-    torch.set_num_interop_threads(4)
+    torch.set_num_threads(args.cpu_threads)
+    torch.set_num_interop_threads(args.cpu_threads)
     random.seed(args.seed)
     np.random.seed(args.seed)
     torch.manual_seed(args.seed)
@@ -153,6 +178,12 @@ def main():
         "gpu_timing_scope": "Upstream CUDA events cover learning-rate update/render/loss/backward, excluding optimizer and densification; wall timings cover the complete process.",
         "resume_rng": "A resumed checkpoint restores optimizer/model but restarts frame sampling from the seed; it is not bitwise equivalent to an uninterrupted run.",
     }
+    protocol["cpu_threads"] = args.cpu_threads
+    if context is not None:
+        protocol["initialization_context"] = context
+        protocol["reference_pose_usage"] = "Reference training K used before step zero to backproject predicted depths; predicted training poses retained; normal train-only evaluation alignment"
+        protocol["training_reference_usage"] = context["reference_usage"]
+        protocol["cameras_extent_policy"] = "Normal camera extent after jointly normalizing cameras and reconstructed points"
     write_json(args.output / "training_protocol.json", protocol)
 
     def report(tb_writer, iteration, Ll1, loss, l1_loss, elapsed, testing_iterations, scene, render_func, render_args, train_test_exp):
