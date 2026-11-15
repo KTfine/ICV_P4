@@ -1,0 +1,2857 @@
+{
+  "schema_version": 1,
+  "study": "early_training_diagnostic",
+  "training_cap": 3000,
+  "observation_steps": [
+    100,
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900,
+    1000,
+    1200,
+    1400,
+    1600,
+    1800,
+    2000,
+    2200,
+    2400,
+    2600,
+    2800,
+    3000
+  ],
+  "runs": [
+    {
+      "scene": "re10k-1",
+      "method": "colmap",
+      "status": "complete",
+      "observed_nodes": 20,
+      "saved_checkpoints": 20,
+      "last_observed_iteration": 3000,
+      "best_observed_iteration": 3000,
+      "best_observed_validation_psnr": 16.654254368373326,
+      "best_observed_gs_seconds": 21.437042340170592,
+      "fixed3k_test": {
+        "psnr": 16.75559765951974,
+        "ssim": 0.6233421127711024,
+        "lpips_vgg": 0.15267982121024812
+      },
+      "validation_selected_test": {
+        "psnr": 16.75559765951974,
+        "ssim": 0.6233421127711024,
+        "lpips_vgg": 0.15267982121024812
+      },
+      "selected_iteration": 3000,
+      "runtime3k": {
+        "initialization_seconds": 54.42692424822599,
+        "gs_seconds": 21.458811797667295,
+        "final_save_seconds": 1.6387464702129364,
+        "total_seconds": 77.52448251610622
+      },
+      "fixed15k_test": {
+        "psnr": 16.739098072052002,
+        "ssim": 0.6242557849202838,
+        "lpips_vgg": 0.13993271041129315
+      },
+      "runtime15k": {
+        "initialization_seconds": 54.42692424822599,
+        "gs_seconds": 160.42073221877217,
+        "final_save_seconds": 2.193553840275854,
+        "total_seconds": 217.041210307274
+      }
+    },
+    {
+      "scene": "re10k-1",
+      "method": "vggt",
+      "status": "stopped",
+      "observed_nodes": 6,
+      "saved_checkpoints": 6,
+      "last_observed_iteration": 600,
+      "best_observed_iteration": 500,
+      "best_observed_validation_psnr": 11.433254650660924,
+      "best_observed_gs_seconds": 4.409233003854752,
+      "fixed3k_test": null,
+      "validation_selected_test": null,
+      "selected_iteration": null,
+      "runtime3k": null,
+      "fixed15k_test": {
+        "psnr": 11.367103202002388,
+        "ssim": 0.31745273619890213,
+        "lpips_vgg": 0.4972735749823706
+      },
+      "runtime15k": {
+        "initialization_seconds": 89.04950073035434,
+        "gs_seconds": 243.35201636934653,
+        "final_save_seconds": 4.184770596213639,
+        "total_seconds": 336.5862876959145
+      },
+      "stop_reason": "early_plateau"
+    },
+    {
+      "scene": "re10k-1",
+      "method": "omega",
+      "status": "complete",
+      "observed_nodes": 20,
+      "saved_checkpoints": 20,
+      "last_observed_iteration": 3000,
+      "best_observed_iteration": 2600,
+      "best_observed_validation_psnr": 18.990921872002737,
+      "best_observed_gs_seconds": 21.806042594835162,
+      "fixed3k_test": {
+        "psnr": 18.73359251022339,
+        "ssim": 0.6764430297272546,
+        "lpips_vgg": 0.13979213604969637
+      },
+      "validation_selected_test": {
+        "psnr": 18.788428136280604,
+        "ssim": 0.6791316334690366,
+        "lpips_vgg": 0.14022874140313693
+      },
+      "selected_iteration": 2600,
+      "runtime3k": {
+        "initialization_seconds": 36.8196027954109,
+        "gs_seconds": 26.478800490964204,
+        "final_save_seconds": 2.436755994800478,
+        "total_seconds": 65.73515928117558
+      },
+      "fixed15k_test": {
+        "psnr": 18.980323757444108,
+        "ssim": 0.6871226940836225,
+        "lpips_vgg": 0.11434286806200232
+      },
+      "runtime15k": {
+        "initialization_seconds": 36.8196027954109,
+        "gs_seconds": 203.95721626188606,
+        "final_save_seconds": 2.982301133684814,
+        "total_seconds": 243.75912019098178
+      }
+    },
+    {
+      "scene": "re10k-1",
+      "method": "da3",
+      "status": "stopped",
+      "observed_nodes": 7,
+      "saved_checkpoints": 6,
+      "last_observed_iteration": 700,
+      "best_observed_iteration": 100,
+      "best_observed_validation_psnr": 14.856587171554565,
+      "best_observed_gs_seconds": 2.325317518785596,
+      "fixed3k_test": null,
+      "validation_selected_test": null,
+      "selected_iteration": null,
+      "runtime3k": null,
+      "fixed15k_test": {
+        "psnr": 14.436353138514928,
+        "ssim": 0.49417668261698317,
+        "lpips_vgg": 0.23041494031037604
+      },
+      "runtime15k": {
+        "initialization_seconds": 80.59006995614618,
+        "gs_seconds": 203.0255584246479,
+        "final_save_seconds": 3.0354105099104345,
+        "total_seconds": 286.6510388907045
+      },
+      "stop_reason": "early_validation_decline"
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "colmap",
+      "status": "complete",
+      "observed_nodes": 20,
+      "saved_checkpoints": 20,
+      "last_observed_iteration": 3000,
+      "best_observed_iteration": 3000,
+      "best_observed_validation_psnr": 24.159706433614094,
+      "best_observed_gs_seconds": 20.469738884828985,
+      "fixed3k_test": {
+        "psnr": 24.181121580062374,
+        "ssim": 0.7908800090512922,
+        "lpips_vgg": 0.17737734221643017
+      },
+      "validation_selected_test": {
+        "psnr": 24.181121580062374,
+        "ssim": 0.7908800090512922,
+        "lpips_vgg": 0.17737734221643017
+      },
+      "selected_iteration": 3000,
+      "runtime3k": {
+        "initialization_seconds": 30.124299495946616,
+        "gs_seconds": 20.487263976596296,
+        "final_save_seconds": 1.3596075037494302,
+        "total_seconds": 51.97117097629234
+      },
+      "fixed15k_test": {
+        "psnr": 23.75436795142389,
+        "ssim": 0.7795433901971386,
+        "lpips_vgg": 0.1435904716772418
+      },
+      "runtime15k": {
+        "initialization_seconds": 30.124299495946616,
+        "gs_seconds": 162.02489843592048,
+        "final_save_seconds": 2.9064503461122513,
+        "total_seconds": 195.05564827797934
+      }
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "vggt",
+      "status": "complete",
+      "observed_nodes": 20,
+      "saved_checkpoints": 20,
+      "last_observed_iteration": 3000,
+      "best_observed_iteration": 1800,
+      "best_observed_validation_psnr": 19.647114117940266,
+      "best_observed_gs_seconds": 15.04314142651856,
+      "fixed3k_test": {
+        "psnr": 19.56610156643775,
+        "ssim": 0.5496372628596521,
+        "lpips_vgg": 0.2304843750692183
+      },
+      "validation_selected_test": {
+        "psnr": 19.646545533211,
+        "ssim": 0.5553530137385091,
+        "lpips_vgg": 0.2532678804089946
+      },
+      "selected_iteration": 1800,
+      "runtime3k": {
+        "initialization_seconds": 146.40571085875854,
+        "gs_seconds": 27.51400094339624,
+        "final_save_seconds": 2.3186618010513484,
+        "total_seconds": 176.23837360320613
+      },
+      "fixed15k_test": {
+        "psnr": 19.489336382958196,
+        "ssim": 0.5428129540335748,
+        "lpips_vgg": 0.20277347728129355
+      },
+      "runtime15k": {
+        "initialization_seconds": 146.40571085875854,
+        "gs_seconds": 205.53380134003237,
+        "final_save_seconds": 3.963643108960241,
+        "total_seconds": 355.90315530775115
+      }
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "omega",
+      "status": "complete",
+      "observed_nodes": 20,
+      "saved_checkpoints": 20,
+      "last_observed_iteration": 3000,
+      "best_observed_iteration": 2400,
+      "best_observed_validation_psnr": 22.60882987976074,
+      "best_observed_gs_seconds": 20.49307635705918,
+      "fixed3k_test": {
+        "psnr": 22.4320739623039,
+        "ssim": 0.7157535899070001,
+        "lpips_vgg": 0.14540677325379464
+      },
+      "validation_selected_test": {
+        "psnr": 22.58263594104398,
+        "ssim": 0.7206688715565589,
+        "lpips_vgg": 0.15288109764937433
+      },
+      "selected_iteration": 2400,
+      "runtime3k": {
+        "initialization_seconds": 49.997800703626126,
+        "gs_seconds": 26.730548990890384,
+        "final_save_seconds": 2.0898170731961727,
+        "total_seconds": 78.81816676771268
+      },
+      "fixed15k_test": {
+        "psnr": 21.65573267782888,
+        "ssim": 0.7058494014124717,
+        "lpips_vgg": 0.14982050320794504
+      },
+      "runtime15k": {
+        "initialization_seconds": 49.997800703626126,
+        "gs_seconds": 204.05935557419434,
+        "final_save_seconds": 3.5106038646772504,
+        "total_seconds": 257.5677601424977
+      }
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "da3",
+      "status": "complete",
+      "observed_nodes": 20,
+      "saved_checkpoints": 20,
+      "last_observed_iteration": 3000,
+      "best_observed_iteration": 2600,
+      "best_observed_validation_psnr": 23.923910649617515,
+      "best_observed_gs_seconds": 23.27596352575347,
+      "fixed3k_test": {
+        "psnr": 23.789133010372037,
+        "ssim": 0.7738710670701919,
+        "lpips_vgg": 0.2177871780530099
+      },
+      "validation_selected_test": {
+        "psnr": 23.793307950419763,
+        "ssim": 0.7776553707738076,
+        "lpips_vgg": 0.2246678764781644
+      },
+      "selected_iteration": 2600,
+      "runtime3k": {
+        "initialization_seconds": 131.06398200290278,
+        "gs_seconds": 27.744191151112318,
+        "final_save_seconds": 2.3019856261089444,
+        "total_seconds": 161.11015878012404
+      },
+      "fixed15k_test": {
+        "psnr": 23.869450415334395,
+        "ssim": 0.7741101384162903,
+        "lpips_vgg": 0.1743528330999036
+      },
+      "runtime15k": {
+        "initialization_seconds": 131.06398200290278,
+        "gs_seconds": 206.57826354494318,
+        "final_save_seconds": 4.2056272136978805,
+        "total_seconds": 341.84787276154384
+      }
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "colmap",
+      "status": "complete",
+      "observed_nodes": 20,
+      "saved_checkpoints": 20,
+      "last_observed_iteration": 3000,
+      "best_observed_iteration": 1800,
+      "best_observed_validation_psnr": 21.581988525390624,
+      "best_observed_gs_seconds": 125.25180199276656,
+      "fixed3k_test": {
+        "psnr": 21.450263881683348,
+        "ssim": 0.781900268793106,
+        "lpips_vgg": 0.4534707054495811
+      },
+      "validation_selected_test": {
+        "psnr": 21.562792587280274,
+        "ssim": 0.7858900338411331,
+        "lpips_vgg": 0.46363137662410736
+      },
+      "selected_iteration": 1800,
+      "runtime3k": {
+        "initialization_seconds": 272.62299480475485,
+        "gs_seconds": 205.47549553122371,
+        "final_save_seconds": 1.5856097927317023,
+        "total_seconds": 479.68410012871027
+      },
+      "fixed15k_test": {
+        "psnr": 21.16009521484375,
+        "ssim": 0.7621179819107056,
+        "lpips_vgg": 0.41181188970804217
+      },
+      "runtime15k": {
+        "initialization_seconds": 272.62299480475485,
+        "gs_seconds": 1552.1419301587157,
+        "final_save_seconds": 7.1228049751371145,
+        "total_seconds": 1831.8877299386077
+      }
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "vggt",
+      "status": "complete",
+      "observed_nodes": 20,
+      "saved_checkpoints": 20,
+      "last_observed_iteration": 3000,
+      "best_observed_iteration": 800,
+      "best_observed_validation_psnr": 19.152278995513917,
+      "best_observed_gs_seconds": 100.79786855308339,
+      "fixed3k_test": {
+        "psnr": 19.21275100708008,
+        "ssim": 0.7623966097831726,
+        "lpips_vgg": 0.5174107983708381
+      },
+      "validation_selected_test": {
+        "psnr": 19.340834045410155,
+        "ssim": 0.7685373008251191,
+        "lpips_vgg": 0.5208488315343857
+      },
+      "selected_iteration": 800,
+      "runtime3k": {
+        "initialization_seconds": 52.71825806470588,
+        "gs_seconds": 318.56751025887206,
+        "final_save_seconds": 1.1676759263500571,
+        "total_seconds": 372.453444249928
+      },
+      "fixed15k_test": {
+        "psnr": 19.039183139801025,
+        "ssim": 0.7518046289682389,
+        "lpips_vgg": 0.5005367547273636
+      },
+      "runtime15k": {
+        "initialization_seconds": 52.71825806470588,
+        "gs_seconds": 2026.4297991502099,
+        "final_save_seconds": 3.7548951180651784,
+        "total_seconds": 2082.902952332981
+      }
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "omega",
+      "status": "complete",
+      "observed_nodes": 20,
+      "saved_checkpoints": 20,
+      "last_observed_iteration": 3000,
+      "best_observed_iteration": 600,
+      "best_observed_validation_psnr": 21.260303688049316,
+      "best_observed_gs_seconds": 66.21218227175996,
+      "fixed3k_test": {
+        "psnr": 21.147875213623045,
+        "ssim": 0.7840885311365128,
+        "lpips_vgg": 0.485799640417099
+      },
+      "validation_selected_test": {
+        "psnr": 21.398601245880126,
+        "ssim": 0.7930302917957306,
+        "lpips_vgg": 0.5020209595561027
+      },
+      "selected_iteration": 600,
+      "runtime3k": {
+        "initialization_seconds": 43.246119861491024,
+        "gs_seconds": 271.30033134901896,
+        "final_save_seconds": 1.3940447550266981,
+        "total_seconds": 315.9404959655367
+      },
+      "fixed15k_test": {
+        "psnr": 21.107938861846925,
+        "ssim": 0.7723322123289108,
+        "lpips_vgg": 0.45408048927783967
+      },
+      "runtime15k": {
+        "initialization_seconds": 43.246119861491024,
+        "gs_seconds": 1960.005132639315,
+        "final_save_seconds": 5.618553293868899,
+        "total_seconds": 2008.869805794675
+      }
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "da3",
+      "status": "complete",
+      "observed_nodes": 20,
+      "saved_checkpoints": 20,
+      "last_observed_iteration": 3000,
+      "best_observed_iteration": 1800,
+      "best_observed_validation_psnr": 22.797677326202393,
+      "best_observed_gs_seconds": 198.27629371732473,
+      "fixed3k_test": {
+        "psnr": 22.640318393707275,
+        "ssim": 0.8034679889678955,
+        "lpips_vgg": 0.44807096719741824
+      },
+      "validation_selected_test": {
+        "psnr": 22.823758602142334,
+        "ssim": 0.8082720130681992,
+        "lpips_vgg": 0.4580850377678871
+      },
+      "selected_iteration": 1800,
+      "runtime3k": {
+        "initialization_seconds": 40.97268377384171,
+        "gs_seconds": 317.1937472005375,
+        "final_save_seconds": 1.6971605010330677,
+        "total_seconds": 359.86359147541225
+      },
+      "fixed15k_test": {
+        "psnr": 22.2791335105896,
+        "ssim": 0.7883168607950211,
+        "lpips_vgg": 0.39979603737592695
+      },
+      "runtime15k": {
+        "initialization_seconds": 40.97268377384171,
+        "gs_seconds": 2188.7186255580746,
+        "final_save_seconds": 7.1238950048573315,
+        "total_seconds": 2236.8152043367736
+      }
+    }
+  ],
+  "validation": [
+    {
+      "scene": "re10k-1",
+      "method": "colmap",
+      "iteration": 100,
+      "psnr": 14.132114716938563,
+      "ssim": 0.4801781475543976,
+      "gs_seconds": 2.333365126978606,
+      "gaussian_count": 1592,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "re10k-1",
+      "method": "colmap",
+      "iteration": 200,
+      "psnr": 15.687701668058123,
+      "ssim": 0.5233022645115852,
+      "gs_seconds": 2.885661267209798,
+      "gaussian_count": 1592,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "re10k-1",
+      "method": "colmap",
+      "iteration": 300,
+      "psnr": 16.140709945133754,
+      "ssim": 0.5470246736492429,
+      "gs_seconds": 3.4140276201069355,
+      "gaussian_count": 1592,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "re10k-1",
+      "method": "colmap",
+      "iteration": 400,
+      "psnr": 16.317671060562134,
+      "ssim": 0.5604552913989339,
+      "gs_seconds": 3.927107590250671,
+      "gaussian_count": 1592,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "re10k-1",
+      "method": "colmap",
+      "iteration": 500,
+      "psnr": 16.465593235833303,
+      "ssim": 0.5700446154390063,
+      "gs_seconds": 4.425389362499118,
+      "gaussian_count": 1592,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "re10k-1",
+      "method": "colmap",
+      "iteration": 600,
+      "psnr": 16.526112590517318,
+      "ssim": 0.5754354904804911,
+      "gs_seconds": 4.937343176454306,
+      "gaussian_count": 1592,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "re10k-1",
+      "method": "colmap",
+      "iteration": 700,
+      "psnr": 16.54674461909703,
+      "ssim": 0.5855607049805778,
+      "gs_seconds": 5.417419074103236,
+      "gaussian_count": 2453,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "re10k-1",
+      "method": "colmap",
+      "iteration": 800,
+      "psnr": 16.566399914877756,
+      "ssim": 0.5940731455172811,
+      "gs_seconds": 5.9009565082378685,
+      "gaussian_count": 4042,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "re10k-1",
+      "method": "colmap",
+      "iteration": 900,
+      "psnr": 16.615636314664567,
+      "ssim": 0.6092211306095123,
+      "gs_seconds": 6.384420750662684,
+      "gaussian_count": 6948,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "re10k-1",
+      "method": "colmap",
+      "iteration": 1000,
+      "psnr": 16.606045246124268,
+      "ssim": 0.6130052549498421,
+      "gs_seconds": 6.85919947270304,
+      "gaussian_count": 11845,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "re10k-1",
+      "method": "colmap",
+      "iteration": 1200,
+      "psnr": 16.561028480529785,
+      "ssim": 0.6145760150892394,
+      "gs_seconds": 7.824071227107197,
+      "gaussian_count": 30396,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "re10k-1",
+      "method": "colmap",
+      "iteration": 1400,
+      "psnr": 16.51480511256627,
+      "ssim": 0.6104242908103126,
+      "gs_seconds": 8.86898048594594,
+      "gaussian_count": 60076,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "re10k-1",
+      "method": "colmap",
+      "iteration": 1600,
+      "psnr": 16.598307950156077,
+      "ssim": 0.6173735037446022,
+      "gs_seconds": 10.039715947583318,
+      "gaussian_count": 94799,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "re10k-1",
+      "method": "colmap",
+      "iteration": 1800,
+      "psnr": 16.63191052845546,
+      "ssim": 0.6174093357154301,
+      "gs_seconds": 11.303750652819872,
+      "gaussian_count": 130743,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "re10k-1",
+      "method": "colmap",
+      "iteration": 2000,
+      "psnr": 16.55676163945879,
+      "ssim": 0.6149322379912648,
+      "gs_seconds": 12.749353774357587,
+      "gaussian_count": 162629,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "re10k-1",
+      "method": "colmap",
+      "iteration": 2200,
+      "psnr": 16.60164281300136,
+      "ssim": 0.6162583945052964,
+      "gs_seconds": 14.289818223565817,
+      "gaussian_count": 194500,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "re10k-1",
+      "method": "colmap",
+      "iteration": 2400,
+      "psnr": 16.6050158228193,
+      "ssim": 0.616667910345963,
+      "gs_seconds": 15.924967620056123,
+      "gaussian_count": 220796,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "re10k-1",
+      "method": "colmap",
+      "iteration": 2600,
+      "psnr": 16.64289150919233,
+      "ssim": 0.618438432259219,
+      "gs_seconds": 17.667587260250002,
+      "gaussian_count": 244482,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "re10k-1",
+      "method": "colmap",
+      "iteration": 2800,
+      "psnr": 16.586031470979965,
+      "ssim": 0.6129103302955627,
+      "gs_seconds": 19.528804992325604,
+      "gaussian_count": 266163,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "re10k-1",
+      "method": "colmap",
+      "iteration": 3000,
+      "psnr": 16.654254368373326,
+      "ssim": 0.6167363332850593,
+      "gs_seconds": 21.437042340170592,
+      "gaussian_count": 287032,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "re10k-1",
+      "method": "vggt",
+      "iteration": 100,
+      "psnr": 11.348885944911412,
+      "ssim": 0.33185248928410666,
+      "gs_seconds": 2.31775493407622,
+      "gaussian_count": 100000,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "re10k-1",
+      "method": "vggt",
+      "iteration": 200,
+      "psnr": 11.428983211517334,
+      "ssim": 0.32919173528041157,
+      "gs_seconds": 2.84769867034629,
+      "gaussian_count": 100000,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "re10k-1",
+      "method": "vggt",
+      "iteration": 300,
+      "psnr": 11.420809200831822,
+      "ssim": 0.32769390248826574,
+      "gs_seconds": 3.3619908071123064,
+      "gaussian_count": 100000,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "re10k-1",
+      "method": "vggt",
+      "iteration": 400,
+      "psnr": 11.401836054665702,
+      "ssim": 0.3253134691289493,
+      "gs_seconds": 3.870863222517073,
+      "gaussian_count": 100000,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "re10k-1",
+      "method": "vggt",
+      "iteration": 500,
+      "psnr": 11.433254650660924,
+      "ssim": 0.3264582779790674,
+      "gs_seconds": 4.409233003854752,
+      "gaussian_count": 100000,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "re10k-1",
+      "method": "vggt",
+      "iteration": 600,
+      "psnr": 11.383039917264666,
+      "ssim": 0.3232265827911241,
+      "gs_seconds": 4.9452232155017555,
+      "gaussian_count": 100000,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "re10k-1",
+      "method": "omega",
+      "iteration": 100,
+      "psnr": 17.48155096599034,
+      "ssim": 0.6583906923021589,
+      "gs_seconds": 2.2587238969281316,
+      "gaussian_count": 100000,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "re10k-1",
+      "method": "omega",
+      "iteration": 200,
+      "psnr": 18.254043374742782,
+      "ssim": 0.6743171044758388,
+      "gs_seconds": 2.7743877740576863,
+      "gaussian_count": 100000,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "re10k-1",
+      "method": "omega",
+      "iteration": 300,
+      "psnr": 18.396949086870467,
+      "ssim": 0.6748683282307216,
+      "gs_seconds": 3.2914044950157404,
+      "gaussian_count": 100000,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "re10k-1",
+      "method": "omega",
+      "iteration": 400,
+      "psnr": 18.511734587805613,
+      "ssim": 0.6778137769017901,
+      "gs_seconds": 3.7984589166007936,
+      "gaussian_count": 100000,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "re10k-1",
+      "method": "omega",
+      "iteration": 500,
+      "psnr": 18.58561042376927,
+      "ssim": 0.6782607393605369,
+      "gs_seconds": 4.334934477228671,
+      "gaussian_count": 100000,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "re10k-1",
+      "method": "omega",
+      "iteration": 600,
+      "psnr": 18.51423713139125,
+      "ssim": 0.6739268835101809,
+      "gs_seconds": 4.859910071827471,
+      "gaussian_count": 100000,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "re10k-1",
+      "method": "omega",
+      "iteration": 700,
+      "psnr": 18.58383458001273,
+      "ssim": 0.6765985850776944,
+      "gs_seconds": 5.4176560384221375,
+      "gaussian_count": 111236,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "re10k-1",
+      "method": "omega",
+      "iteration": 800,
+      "psnr": 18.761317559650966,
+      "ssim": 0.6839915812015533,
+      "gs_seconds": 5.996036079712212,
+      "gaussian_count": 125935,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "re10k-1",
+      "method": "omega",
+      "iteration": 900,
+      "psnr": 18.741997139794485,
+      "ssim": 0.6824522976364408,
+      "gs_seconds": 6.605769718065858,
+      "gaussian_count": 142137,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "re10k-1",
+      "method": "omega",
+      "iteration": 1000,
+      "psnr": 18.754234961100988,
+      "ssim": 0.6837507443768638,
+      "gs_seconds": 7.252117365598679,
+      "gaussian_count": 158393,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "re10k-1",
+      "method": "omega",
+      "iteration": 1200,
+      "psnr": 18.71845463344029,
+      "ssim": 0.6800696871110371,
+      "gs_seconds": 8.68995611416176,
+      "gaussian_count": 190750,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "re10k-1",
+      "method": "omega",
+      "iteration": 1400,
+      "psnr": 18.760749544416154,
+      "ssim": 0.6808747585330691,
+      "gs_seconds": 10.221905735321343,
+      "gaussian_count": 221325,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "re10k-1",
+      "method": "omega",
+      "iteration": 1600,
+      "psnr": 18.79690936633519,
+      "ssim": 0.6815352759190968,
+      "gs_seconds": 11.892273650504649,
+      "gaussian_count": 249833,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "re10k-1",
+      "method": "omega",
+      "iteration": 1800,
+      "psnr": 18.788657392774308,
+      "ssim": 0.6812850322042193,
+      "gs_seconds": 13.616601534653455,
+      "gaussian_count": 277721,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "re10k-1",
+      "method": "omega",
+      "iteration": 2000,
+      "psnr": 18.861709220068796,
+      "ssim": 0.6823416607720512,
+      "gs_seconds": 15.535055899061263,
+      "gaussian_count": 302333,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "re10k-1",
+      "method": "omega",
+      "iteration": 2200,
+      "psnr": 18.92984049660819,
+      "ssim": 0.6873112278325217,
+      "gs_seconds": 17.527874145191163,
+      "gaussian_count": 329533,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "re10k-1",
+      "method": "omega",
+      "iteration": 2400,
+      "psnr": 18.850700514657156,
+      "ssim": 0.683045893907547,
+      "gs_seconds": 19.621443880721927,
+      "gaussian_count": 351130,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "re10k-1",
+      "method": "omega",
+      "iteration": 2600,
+      "psnr": 18.990921872002737,
+      "ssim": 0.6877540967294148,
+      "gs_seconds": 21.806042594835162,
+      "gaussian_count": 371645,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "re10k-1",
+      "method": "omega",
+      "iteration": 2800,
+      "psnr": 18.936504908970424,
+      "ssim": 0.6863307697432381,
+      "gs_seconds": 24.131658541038632,
+      "gaussian_count": 390488,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "re10k-1",
+      "method": "omega",
+      "iteration": 3000,
+      "psnr": 18.924378429140365,
+      "ssim": 0.6840462344033378,
+      "gs_seconds": 26.45501328492537,
+      "gaussian_count": 409956,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "re10k-1",
+      "method": "da3",
+      "iteration": 100,
+      "psnr": 14.856587171554565,
+      "ssim": 0.516603627375194,
+      "gs_seconds": 2.325317518785596,
+      "gaussian_count": 100000,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "re10k-1",
+      "method": "da3",
+      "iteration": 200,
+      "psnr": 14.648554904120308,
+      "ssim": 0.510915991451059,
+      "gs_seconds": 2.8567143185064197,
+      "gaussian_count": 100000,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "re10k-1",
+      "method": "da3",
+      "iteration": 300,
+      "psnr": 14.609896183013916,
+      "ssim": 0.5120650785309928,
+      "gs_seconds": 3.381010570563376,
+      "gaussian_count": 100000,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "re10k-1",
+      "method": "da3",
+      "iteration": 400,
+      "psnr": 14.558559962681361,
+      "ssim": 0.50926509393113,
+      "gs_seconds": 3.8971336386166513,
+      "gaussian_count": 100000,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "re10k-1",
+      "method": "da3",
+      "iteration": 500,
+      "psnr": 14.507711955479213,
+      "ssim": 0.5078736916184425,
+      "gs_seconds": 4.427209312561899,
+      "gaussian_count": 100000,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "re10k-1",
+      "method": "da3",
+      "iteration": 600,
+      "psnr": 14.454289504459926,
+      "ssim": 0.5025671273469925,
+      "gs_seconds": 4.955071218311787,
+      "gaussian_count": 100000,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "re10k-1",
+      "method": "da3",
+      "iteration": 700,
+      "psnr": 14.384023530142647,
+      "ssim": 0.49728938724313465,
+      "gs_seconds": 5.51333393715322,
+      "gaussian_count": 112262,
+      "checkpoint_saved": false
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "colmap",
+      "iteration": 100,
+      "psnr": 15.57734718322754,
+      "ssim": 0.4933332363764445,
+      "gs_seconds": 2.4860329548828304,
+      "gaussian_count": 4728,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "colmap",
+      "iteration": 200,
+      "psnr": 17.12902412414551,
+      "ssim": 0.5562594870726267,
+      "gs_seconds": 3.0243558106012642,
+      "gaussian_count": 4728,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "colmap",
+      "iteration": 300,
+      "psnr": 17.727580706278484,
+      "ssim": 0.5805945734182993,
+      "gs_seconds": 3.5474872863851488,
+      "gaussian_count": 4728,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "colmap",
+      "iteration": 400,
+      "psnr": 18.19148171742757,
+      "ssim": 0.597739597161611,
+      "gs_seconds": 4.05263587879017,
+      "gaussian_count": 4728,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "colmap",
+      "iteration": 500,
+      "psnr": 18.54296703338623,
+      "ssim": 0.6077063282330831,
+      "gs_seconds": 4.546892345417291,
+      "gaussian_count": 4728,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "colmap",
+      "iteration": 600,
+      "psnr": 18.91762549082438,
+      "ssim": 0.6205595513184865,
+      "gs_seconds": 5.040298867970705,
+      "gaussian_count": 4728,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "colmap",
+      "iteration": 700,
+      "psnr": 20.135053316752117,
+      "ssim": 0.6408771773179373,
+      "gs_seconds": 5.560262988787144,
+      "gaussian_count": 6810,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "colmap",
+      "iteration": 800,
+      "psnr": 20.829853121439616,
+      "ssim": 0.6574146429697673,
+      "gs_seconds": 6.0641260840930045,
+      "gaussian_count": 10628,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "colmap",
+      "iteration": 900,
+      "psnr": 21.399111557006837,
+      "ssim": 0.6734144369761149,
+      "gs_seconds": 6.572007586248219,
+      "gaussian_count": 16220,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "colmap",
+      "iteration": 1000,
+      "psnr": 21.842387835184734,
+      "ssim": 0.6882753590742747,
+      "gs_seconds": 7.100734882056713,
+      "gaussian_count": 23049,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "colmap",
+      "iteration": 1200,
+      "psnr": 22.54056822458903,
+      "ssim": 0.7197093327840169,
+      "gs_seconds": 8.116521794348955,
+      "gaussian_count": 39398,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "colmap",
+      "iteration": 1400,
+      "psnr": 23.28381830851237,
+      "ssim": 0.754354061683019,
+      "gs_seconds": 9.169732478447258,
+      "gaussian_count": 57582,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "colmap",
+      "iteration": 1600,
+      "psnr": 23.535949007670084,
+      "ssim": 0.7676645239194234,
+      "gs_seconds": 10.251614479813725,
+      "gaussian_count": 78459,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "colmap",
+      "iteration": 1800,
+      "psnr": 23.747539710998534,
+      "ssim": 0.7739551405111949,
+      "gs_seconds": 11.417378841899335,
+      "gaussian_count": 103033,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "colmap",
+      "iteration": 2000,
+      "psnr": 23.82248001098633,
+      "ssim": 0.7775472819805145,
+      "gs_seconds": 12.697262336034328,
+      "gaussian_count": 129736,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "colmap",
+      "iteration": 2200,
+      "psnr": 24.032930692036945,
+      "ssim": 0.7846262613932292,
+      "gs_seconds": 14.103954154066741,
+      "gaussian_count": 157142,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "colmap",
+      "iteration": 2400,
+      "psnr": 23.94069633483887,
+      "ssim": 0.7831457416216533,
+      "gs_seconds": 15.589705871418118,
+      "gaussian_count": 181721,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "colmap",
+      "iteration": 2600,
+      "psnr": 24.11290340423584,
+      "ssim": 0.7874506493409474,
+      "gs_seconds": 17.12861563358456,
+      "gaussian_count": 203176,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "colmap",
+      "iteration": 2800,
+      "psnr": 24.01201400756836,
+      "ssim": 0.78327863017718,
+      "gs_seconds": 18.77539778361097,
+      "gaussian_count": 221524,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "colmap",
+      "iteration": 3000,
+      "psnr": 24.159706433614094,
+      "ssim": 0.7888365626335144,
+      "gs_seconds": 20.469738884828985,
+      "gaussian_count": 237640,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "vggt",
+      "iteration": 100,
+      "psnr": 17.5732479095459,
+      "ssim": 0.5621307015419006,
+      "gs_seconds": 2.7234014491550624,
+      "gaussian_count": 100000,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "vggt",
+      "iteration": 200,
+      "psnr": 18.922963015238444,
+      "ssim": 0.562625390291214,
+      "gs_seconds": 3.384189634118229,
+      "gaussian_count": 100000,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "vggt",
+      "iteration": 300,
+      "psnr": 19.307596079508464,
+      "ssim": 0.56389928261439,
+      "gs_seconds": 4.026428673416376,
+      "gaussian_count": 100000,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "vggt",
+      "iteration": 400,
+      "psnr": 19.39780108133952,
+      "ssim": 0.5582533419132233,
+      "gs_seconds": 4.653134168125689,
+      "gaussian_count": 100000,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "vggt",
+      "iteration": 500,
+      "psnr": 19.440553665161133,
+      "ssim": 0.5510069072246552,
+      "gs_seconds": 5.263236936181784,
+      "gaussian_count": 100000,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "vggt",
+      "iteration": 600,
+      "psnr": 19.369851493835448,
+      "ssim": 0.5459162066380183,
+      "gs_seconds": 5.8503249804489315,
+      "gaussian_count": 100000,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "vggt",
+      "iteration": 700,
+      "psnr": 19.50735886891683,
+      "ssim": 0.551287450393041,
+      "gs_seconds": 6.4653054173104465,
+      "gaussian_count": 105661,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "vggt",
+      "iteration": 800,
+      "psnr": 19.441558202107746,
+      "ssim": 0.5476641784111659,
+      "gs_seconds": 7.108856659848243,
+      "gaussian_count": 117781,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "vggt",
+      "iteration": 900,
+      "psnr": 19.503038851420083,
+      "ssim": 0.5508216510216395,
+      "gs_seconds": 7.770219745114446,
+      "gaussian_count": 132501,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "vggt",
+      "iteration": 1000,
+      "psnr": 19.580613390604654,
+      "ssim": 0.555261970559756,
+      "gs_seconds": 8.465187207330018,
+      "gaussian_count": 147962,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "vggt",
+      "iteration": 1200,
+      "psnr": 19.47462552388509,
+      "ssim": 0.5481713821490606,
+      "gs_seconds": 9.9531298619695,
+      "gaussian_count": 182160,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "vggt",
+      "iteration": 1400,
+      "psnr": 19.549151102701824,
+      "ssim": 0.5518842667341233,
+      "gs_seconds": 11.549229964613914,
+      "gaussian_count": 216797,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "vggt",
+      "iteration": 1600,
+      "psnr": 19.551625188191732,
+      "ssim": 0.5487341860930125,
+      "gs_seconds": 13.260101104155183,
+      "gaussian_count": 247506,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "vggt",
+      "iteration": 1800,
+      "psnr": 19.647114117940266,
+      "ssim": 0.5553620894749959,
+      "gs_seconds": 15.04314142651856,
+      "gaussian_count": 274831,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "vggt",
+      "iteration": 2000,
+      "psnr": 19.512505467732748,
+      "ssim": 0.5466633915901185,
+      "gs_seconds": 16.92956172162667,
+      "gaussian_count": 298472,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "vggt",
+      "iteration": 2200,
+      "psnr": 19.43395080566406,
+      "ssim": 0.5412174115578333,
+      "gs_seconds": 18.88427854143083,
+      "gaussian_count": 321407,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "vggt",
+      "iteration": 2400,
+      "psnr": 19.52069861094157,
+      "ssim": 0.5474317272504171,
+      "gs_seconds": 20.917557349428535,
+      "gaussian_count": 343149,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "vggt",
+      "iteration": 2600,
+      "psnr": 19.431183115641275,
+      "ssim": 0.5408280342817307,
+      "gs_seconds": 23.04313653940335,
+      "gaussian_count": 363957,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "vggt",
+      "iteration": 2800,
+      "psnr": 19.555805714925132,
+      "ssim": 0.5493194391330083,
+      "gs_seconds": 25.247295521199703,
+      "gaussian_count": 383882,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "vggt",
+      "iteration": 3000,
+      "psnr": 19.564386304219564,
+      "ssim": 0.5495323350032171,
+      "gs_seconds": 27.485848309937865,
+      "gaussian_count": 402059,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "omega",
+      "iteration": 100,
+      "psnr": 18.151515197753906,
+      "ssim": 0.6288218398888906,
+      "gs_seconds": 2.635315298102796,
+      "gaussian_count": 100000,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "omega",
+      "iteration": 200,
+      "psnr": 20.82315756479899,
+      "ssim": 0.6867434899012248,
+      "gs_seconds": 3.2963001634925604,
+      "gaussian_count": 100000,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "omega",
+      "iteration": 300,
+      "psnr": 21.888811365763345,
+      "ssim": 0.7083452403545379,
+      "gs_seconds": 3.9303769189864397,
+      "gaussian_count": 100000,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "omega",
+      "iteration": 400,
+      "psnr": 22.188567797342937,
+      "ssim": 0.7134413758913676,
+      "gs_seconds": 4.5651493882760406,
+      "gaussian_count": 100000,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "omega",
+      "iteration": 500,
+      "psnr": 22.32256940205892,
+      "ssim": 0.7136296590169271,
+      "gs_seconds": 5.197114435955882,
+      "gaussian_count": 100000,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "omega",
+      "iteration": 600,
+      "psnr": 22.282391166687013,
+      "ssim": 0.7127455373605093,
+      "gs_seconds": 5.815574608743191,
+      "gaussian_count": 100000,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "omega",
+      "iteration": 700,
+      "psnr": 22.345808474222817,
+      "ssim": 0.7131951411565145,
+      "gs_seconds": 6.449675525072962,
+      "gaussian_count": 107227,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "omega",
+      "iteration": 800,
+      "psnr": 22.358854420979817,
+      "ssim": 0.7142001509666442,
+      "gs_seconds": 7.0809652102179825,
+      "gaussian_count": 120168,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "omega",
+      "iteration": 900,
+      "psnr": 22.253985532124837,
+      "ssim": 0.7066320697466533,
+      "gs_seconds": 7.731423350982368,
+      "gaussian_count": 135059,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "omega",
+      "iteration": 1000,
+      "psnr": 22.36667823791504,
+      "ssim": 0.7143885652224223,
+      "gs_seconds": 8.416531412862241,
+      "gaussian_count": 149719,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "omega",
+      "iteration": 1200,
+      "psnr": 22.484596506754556,
+      "ssim": 0.7191066642602285,
+      "gs_seconds": 9.87828231556341,
+      "gaussian_count": 178923,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "omega",
+      "iteration": 1400,
+      "psnr": 22.356764221191405,
+      "ssim": 0.7135257124900818,
+      "gs_seconds": 11.467041972558945,
+      "gaussian_count": 206107,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "omega",
+      "iteration": 1600,
+      "psnr": 22.51489346822103,
+      "ssim": 0.7169363876183827,
+      "gs_seconds": 13.114791666157544,
+      "gaussian_count": 229804,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "omega",
+      "iteration": 1800,
+      "psnr": 22.3186367670695,
+      "ssim": 0.7102540930112203,
+      "gs_seconds": 14.827549201902002,
+      "gaussian_count": 250978,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "omega",
+      "iteration": 2000,
+      "psnr": 22.442215220133463,
+      "ssim": 0.7158776521682739,
+      "gs_seconds": 16.637894672341645,
+      "gaussian_count": 269575,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "omega",
+      "iteration": 2200,
+      "psnr": 22.50908457438151,
+      "ssim": 0.7169724583625794,
+      "gs_seconds": 18.523809756152332,
+      "gaussian_count": 287264,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "omega",
+      "iteration": 2400,
+      "psnr": 22.60882987976074,
+      "ssim": 0.7217445532480876,
+      "gs_seconds": 20.49307635705918,
+      "gaussian_count": 304390,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "omega",
+      "iteration": 2600,
+      "psnr": 22.510684204101562,
+      "ssim": 0.7187000870704651,
+      "gs_seconds": 22.48991961730644,
+      "gaussian_count": 320521,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "omega",
+      "iteration": 2800,
+      "psnr": 22.464328575134278,
+      "ssim": 0.7164802789688111,
+      "gs_seconds": 24.573319415561855,
+      "gaussian_count": 335364,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "omega",
+      "iteration": 3000,
+      "psnr": 22.444953409830728,
+      "ssim": 0.7167116026083629,
+      "gs_seconds": 26.712614628951997,
+      "gaussian_count": 349826,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "da3",
+      "iteration": 100,
+      "psnr": 18.29545669555664,
+      "ssim": 0.6044022937615713,
+      "gs_seconds": 2.6942155566066504,
+      "gaussian_count": 100000,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "da3",
+      "iteration": 200,
+      "psnr": 19.891056251525878,
+      "ssim": 0.6639617661635081,
+      "gs_seconds": 3.4051989801228046,
+      "gaussian_count": 100000,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "da3",
+      "iteration": 300,
+      "psnr": 20.776602617899577,
+      "ssim": 0.6955847124258677,
+      "gs_seconds": 4.087841087952256,
+      "gaussian_count": 100000,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "da3",
+      "iteration": 400,
+      "psnr": 21.347905540466307,
+      "ssim": 0.7117320477962494,
+      "gs_seconds": 4.760081293992698,
+      "gaussian_count": 100000,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "da3",
+      "iteration": 500,
+      "psnr": 21.83937791188558,
+      "ssim": 0.7277710815270741,
+      "gs_seconds": 5.426884757820517,
+      "gaussian_count": 100000,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "da3",
+      "iteration": 600,
+      "psnr": 22.19932041168213,
+      "ssim": 0.7353611707687377,
+      "gs_seconds": 6.075289696920663,
+      "gaussian_count": 100000,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "da3",
+      "iteration": 700,
+      "psnr": 22.327146911621092,
+      "ssim": 0.7390562097231547,
+      "gs_seconds": 6.738781037274748,
+      "gaussian_count": 102445,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "da3",
+      "iteration": 800,
+      "psnr": 22.683318519592284,
+      "ssim": 0.7528343478838603,
+      "gs_seconds": 7.401662564370781,
+      "gaussian_count": 112174,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "da3",
+      "iteration": 900,
+      "psnr": 22.79713554382324,
+      "ssim": 0.7519563535849253,
+      "gs_seconds": 8.078442576806992,
+      "gaussian_count": 124489,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "da3",
+      "iteration": 1000,
+      "psnr": 22.762975947062174,
+      "ssim": 0.7498492499192556,
+      "gs_seconds": 8.781737657729536,
+      "gaussian_count": 138167,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "da3",
+      "iteration": 1200,
+      "psnr": 23.095870971679688,
+      "ssim": 0.7603467186292012,
+      "gs_seconds": 10.268925426062196,
+      "gaussian_count": 170420,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "da3",
+      "iteration": 1400,
+      "psnr": 23.23059819539388,
+      "ssim": 0.7662279546260834,
+      "gs_seconds": 11.880395017564297,
+      "gaussian_count": 204097,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "da3",
+      "iteration": 1600,
+      "psnr": 23.47483386993408,
+      "ssim": 0.7730876664320628,
+      "gs_seconds": 13.56617127917707,
+      "gaussian_count": 235509,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "da3",
+      "iteration": 1800,
+      "psnr": 23.50365727742513,
+      "ssim": 0.7755351642767588,
+      "gs_seconds": 15.350916331168264,
+      "gaussian_count": 263962,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "da3",
+      "iteration": 2000,
+      "psnr": 23.61518809000651,
+      "ssim": 0.7756605962912242,
+      "gs_seconds": 17.228391755837947,
+      "gaussian_count": 288763,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "da3",
+      "iteration": 2200,
+      "psnr": 23.83890546162923,
+      "ssim": 0.7843860626220703,
+      "gs_seconds": 19.1972251906991,
+      "gaussian_count": 313462,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "da3",
+      "iteration": 2400,
+      "psnr": 23.59923241933187,
+      "ssim": 0.7732231835524241,
+      "gs_seconds": 21.21687963884324,
+      "gaussian_count": 336741,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "da3",
+      "iteration": 2600,
+      "psnr": 23.923910649617515,
+      "ssim": 0.7860000193119049,
+      "gs_seconds": 23.27596352575347,
+      "gaussian_count": 358832,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "da3",
+      "iteration": 2800,
+      "psnr": 23.917105038960774,
+      "ssim": 0.7838726917902629,
+      "gs_seconds": 25.482591977808625,
+      "gaussian_count": 379582,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "da3",
+      "iteration": 3000,
+      "psnr": 23.921055603027344,
+      "ssim": 0.7827985485394796,
+      "gs_seconds": 27.72102116700262,
+      "gaussian_count": 399543,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "colmap",
+      "iteration": 100,
+      "psnr": 16.443990659713744,
+      "ssim": 0.7316014379262924,
+      "gs_seconds": 20.369901589117944,
+      "gaussian_count": 38008,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "colmap",
+      "iteration": 200,
+      "psnr": 19.323302888870238,
+      "ssim": 0.7711624532938004,
+      "gs_seconds": 27.082492530345917,
+      "gaussian_count": 38008,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "colmap",
+      "iteration": 300,
+      "psnr": 20.69400930404663,
+      "ssim": 0.7861994653940201,
+      "gs_seconds": 33.53895564004779,
+      "gaussian_count": 38008,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "colmap",
+      "iteration": 400,
+      "psnr": 21.18622770309448,
+      "ssim": 0.7898643702268601,
+      "gs_seconds": 39.407396217342466,
+      "gaussian_count": 38008,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "colmap",
+      "iteration": 500,
+      "psnr": 21.47745885848999,
+      "ssim": 0.7924119800329208,
+      "gs_seconds": 45.23725271085277,
+      "gaussian_count": 38008,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "colmap",
+      "iteration": 600,
+      "psnr": 21.568539714813234,
+      "ssim": 0.7917565196752548,
+      "gs_seconds": 50.84977308521047,
+      "gaussian_count": 38008,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "colmap",
+      "iteration": 700,
+      "psnr": 21.570981884002684,
+      "ssim": 0.7910534501075744,
+      "gs_seconds": 57.14833681797609,
+      "gaussian_count": 41631,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "colmap",
+      "iteration": 800,
+      "psnr": 21.534979915618898,
+      "ssim": 0.7903106689453125,
+      "gs_seconds": 63.37039186572656,
+      "gaussian_count": 49275,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "colmap",
+      "iteration": 900,
+      "psnr": 21.54998369216919,
+      "ssim": 0.7903792023658752,
+      "gs_seconds": 69.46838639723137,
+      "gaussian_count": 57343,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "colmap",
+      "iteration": 1000,
+      "psnr": 21.52598171234131,
+      "ssim": 0.7893816351890564,
+      "gs_seconds": 75.53863288136199,
+      "gaussian_count": 66096,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "colmap",
+      "iteration": 1200,
+      "psnr": 21.521342945098876,
+      "ssim": 0.7891752332448959,
+      "gs_seconds": 87.70368104754016,
+      "gaussian_count": 85285,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "colmap",
+      "iteration": 1400,
+      "psnr": 21.556095695495607,
+      "ssim": 0.7880255073308945,
+      "gs_seconds": 100.08091600472108,
+      "gaussian_count": 105535,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "colmap",
+      "iteration": 1600,
+      "psnr": 21.552231121063233,
+      "ssim": 0.7869946241378785,
+      "gs_seconds": 112.61261638998985,
+      "gaussian_count": 126638,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "colmap",
+      "iteration": 1800,
+      "psnr": 21.581988525390624,
+      "ssim": 0.7876053184270859,
+      "gs_seconds": 125.25180199276656,
+      "gaussian_count": 147961,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "colmap",
+      "iteration": 2000,
+      "psnr": 21.515073394775392,
+      "ssim": 0.7861933171749115,
+      "gs_seconds": 138.1583299166523,
+      "gaussian_count": 170504,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "colmap",
+      "iteration": 2200,
+      "psnr": 21.570692920684813,
+      "ssim": 0.7862212598323822,
+      "gs_seconds": 151.4010854321532,
+      "gaussian_count": 193367,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "colmap",
+      "iteration": 2400,
+      "psnr": 21.41922264099121,
+      "ssim": 0.7840106129646301,
+      "gs_seconds": 164.6277848794125,
+      "gaussian_count": 217126,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "colmap",
+      "iteration": 2600,
+      "psnr": 21.510007476806642,
+      "ssim": 0.7845026463270187,
+      "gs_seconds": 178.0833676001057,
+      "gaussian_count": 240291,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "colmap",
+      "iteration": 2800,
+      "psnr": 21.446841335296632,
+      "ssim": 0.7839976161718368,
+      "gs_seconds": 191.78192244144157,
+      "gaussian_count": 264953,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "colmap",
+      "iteration": 3000,
+      "psnr": 21.46051654815674,
+      "ssim": 0.7830558031797409,
+      "gs_seconds": 205.4321902319789,
+      "gaussian_count": 289396,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "vggt",
+      "iteration": 100,
+      "psnr": 18.964702320098876,
+      "ssim": 0.7720742642879486,
+      "gs_seconds": 25.268169563729316,
+      "gaussian_count": 100000,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "vggt",
+      "iteration": 200,
+      "psnr": 19.010622596740724,
+      "ssim": 0.7694355070590972,
+      "gs_seconds": 36.761840970255435,
+      "gaussian_count": 100000,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "vggt",
+      "iteration": 300,
+      "psnr": 18.965724086761476,
+      "ssim": 0.7687261641025543,
+      "gs_seconds": 48.157472856808454,
+      "gaussian_count": 100000,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "vggt",
+      "iteration": 400,
+      "psnr": 19.08380084037781,
+      "ssim": 0.7693253695964813,
+      "gs_seconds": 58.90465591987595,
+      "gaussian_count": 100000,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "vggt",
+      "iteration": 500,
+      "psnr": 19.141127395629884,
+      "ssim": 0.7700807452201843,
+      "gs_seconds": 69.67889082990587,
+      "gaussian_count": 100000,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "vggt",
+      "iteration": 600,
+      "psnr": 19.02461919784546,
+      "ssim": 0.7669319868087768,
+      "gs_seconds": 80.10948422783986,
+      "gaussian_count": 100000,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "vggt",
+      "iteration": 700,
+      "psnr": 19.05390348434448,
+      "ssim": 0.7674867957830429,
+      "gs_seconds": 90.52959564514458,
+      "gaussian_count": 100983,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "vggt",
+      "iteration": 800,
+      "psnr": 19.152278995513917,
+      "ssim": 0.7668425768613816,
+      "gs_seconds": 100.79786855308339,
+      "gaussian_count": 103565,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "vggt",
+      "iteration": 900,
+      "psnr": 19.03726816177368,
+      "ssim": 0.765950283408165,
+      "gs_seconds": 110.97159346425906,
+      "gaussian_count": 106397,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "vggt",
+      "iteration": 1000,
+      "psnr": 19.139300537109374,
+      "ssim": 0.7664702415466309,
+      "gs_seconds": 121.22629060363397,
+      "gaussian_count": 109672,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "vggt",
+      "iteration": 1200,
+      "psnr": 19.03420763015747,
+      "ssim": 0.7642959445714951,
+      "gs_seconds": 141.34307899372652,
+      "gaussian_count": 116800,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "vggt",
+      "iteration": 1400,
+      "psnr": 19.065802574157715,
+      "ssim": 0.7635867327451706,
+      "gs_seconds": 161.4244229318574,
+      "gaussian_count": 124781,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "vggt",
+      "iteration": 1600,
+      "psnr": 19.11086778640747,
+      "ssim": 0.763776832818985,
+      "gs_seconds": 181.25061289034784,
+      "gaussian_count": 133586,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "vggt",
+      "iteration": 1800,
+      "psnr": 19.11934928894043,
+      "ssim": 0.7634396374225616,
+      "gs_seconds": 200.88490223092958,
+      "gaussian_count": 143234,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "vggt",
+      "iteration": 2000,
+      "psnr": 19.11231098175049,
+      "ssim": 0.7634513050317764,
+      "gs_seconds": 220.5863349204883,
+      "gaussian_count": 152991,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "vggt",
+      "iteration": 2200,
+      "psnr": 19.064925575256346,
+      "ssim": 0.7625309973955154,
+      "gs_seconds": 240.17108007706702,
+      "gaussian_count": 163151,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "vggt",
+      "iteration": 2400,
+      "psnr": 18.93625545501709,
+      "ssim": 0.7597837805747986,
+      "gs_seconds": 259.88485349947587,
+      "gaussian_count": 173710,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "vggt",
+      "iteration": 2600,
+      "psnr": 19.096801662445067,
+      "ssim": 0.7612711757421493,
+      "gs_seconds": 279.35633352119476,
+      "gaussian_count": 184297,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "vggt",
+      "iteration": 2800,
+      "psnr": 18.996876335144044,
+      "ssim": 0.7601828783750534,
+      "gs_seconds": 299.12029460677877,
+      "gaussian_count": 195654,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "vggt",
+      "iteration": 3000,
+      "psnr": 19.033098125457762,
+      "ssim": 0.7603789567947388,
+      "gs_seconds": 318.5336886611767,
+      "gaussian_count": 206751,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "omega",
+      "iteration": 100,
+      "psnr": 20.699577426910402,
+      "ssim": 0.7881229817867279,
+      "gs_seconds": 22.41585860773921,
+      "gaussian_count": 100000,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "omega",
+      "iteration": 200,
+      "psnr": 21.093714332580568,
+      "ssim": 0.7915198057889938,
+      "gs_seconds": 31.46329061081633,
+      "gaussian_count": 100000,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "omega",
+      "iteration": 300,
+      "psnr": 21.06348009109497,
+      "ssim": 0.7911137521266938,
+      "gs_seconds": 40.36433837516233,
+      "gaussian_count": 100000,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "omega",
+      "iteration": 400,
+      "psnr": 21.11994457244873,
+      "ssim": 0.789580175280571,
+      "gs_seconds": 49.12294944142923,
+      "gaussian_count": 100000,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "omega",
+      "iteration": 500,
+      "psnr": 21.17289113998413,
+      "ssim": 0.7917369723320007,
+      "gs_seconds": 57.70210141967982,
+      "gaussian_count": 100000,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "omega",
+      "iteration": 600,
+      "psnr": 21.260303688049316,
+      "ssim": 0.7920736938714981,
+      "gs_seconds": 66.21218227175996,
+      "gaussian_count": 100000,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "omega",
+      "iteration": 700,
+      "psnr": 21.222274208068846,
+      "ssim": 0.7898418754339218,
+      "gs_seconds": 74.80499992473051,
+      "gaussian_count": 101724,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "omega",
+      "iteration": 800,
+      "psnr": 21.25876302719116,
+      "ssim": 0.7915020912885666,
+      "gs_seconds": 83.20272264210507,
+      "gaussian_count": 105648,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "omega",
+      "iteration": 900,
+      "psnr": 21.14490623474121,
+      "ssim": 0.7895805299282074,
+      "gs_seconds": 91.66066742222756,
+      "gaussian_count": 109821,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "omega",
+      "iteration": 1000,
+      "psnr": 21.133781814575194,
+      "ssim": 0.7884553134441376,
+      "gs_seconds": 100.22459497768432,
+      "gaussian_count": 114737,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "omega",
+      "iteration": 1200,
+      "psnr": 21.085125160217284,
+      "ssim": 0.787412765622139,
+      "gs_seconds": 117.03279066178948,
+      "gaussian_count": 125342,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "omega",
+      "iteration": 1400,
+      "psnr": 21.05702781677246,
+      "ssim": 0.7865841448307037,
+      "gs_seconds": 133.9654951528646,
+      "gaussian_count": 136850,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "omega",
+      "iteration": 1600,
+      "psnr": 21.089573192596436,
+      "ssim": 0.7855803817510605,
+      "gs_seconds": 151.0182431456633,
+      "gaussian_count": 149165,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "omega",
+      "iteration": 1800,
+      "psnr": 20.875606346130372,
+      "ssim": 0.7822442710399627,
+      "gs_seconds": 167.85375959333032,
+      "gaussian_count": 162222,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "omega",
+      "iteration": 2000,
+      "psnr": 21.093335723876955,
+      "ssim": 0.786015048623085,
+      "gs_seconds": 185.02889442117885,
+      "gaussian_count": 175905,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "omega",
+      "iteration": 2200,
+      "psnr": 20.990867710113527,
+      "ssim": 0.7839436620473862,
+      "gs_seconds": 201.97836967464536,
+      "gaussian_count": 190223,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "omega",
+      "iteration": 2400,
+      "psnr": 21.039396286010742,
+      "ssim": 0.7834691375494003,
+      "gs_seconds": 219.3070216467604,
+      "gaussian_count": 205198,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "omega",
+      "iteration": 2600,
+      "psnr": 21.018568420410155,
+      "ssim": 0.7826698750257493,
+      "gs_seconds": 236.61043217452243,
+      "gaussian_count": 220073,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "omega",
+      "iteration": 2800,
+      "psnr": 21.06986837387085,
+      "ssim": 0.7827155530452728,
+      "gs_seconds": 253.86248839832842,
+      "gaussian_count": 236011,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "omega",
+      "iteration": 3000,
+      "psnr": 20.976968002319335,
+      "ssim": 0.7822303801774979,
+      "gs_seconds": 271.2619151091203,
+      "gaussian_count": 251761,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "da3",
+      "iteration": 100,
+      "psnr": 21.46990909576416,
+      "ssim": 0.7944469720125198,
+      "gs_seconds": 24.97525065485388,
+      "gaussian_count": 100000,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "da3",
+      "iteration": 200,
+      "psnr": 22.20706272125244,
+      "ssim": 0.8024653702974319,
+      "gs_seconds": 36.27695357520133,
+      "gaussian_count": 100000,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "da3",
+      "iteration": 300,
+      "psnr": 22.40066614151001,
+      "ssim": 0.8049469113349914,
+      "gs_seconds": 47.24122147867456,
+      "gaussian_count": 100000,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "da3",
+      "iteration": 400,
+      "psnr": 22.636183071136475,
+      "ssim": 0.8076406031847,
+      "gs_seconds": 57.76642423449084,
+      "gaussian_count": 100000,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "da3",
+      "iteration": 500,
+      "psnr": 22.65481843948364,
+      "ssim": 0.80851309299469,
+      "gs_seconds": 68.15545884193853,
+      "gaussian_count": 100000,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "da3",
+      "iteration": 600,
+      "psnr": 22.695253467559816,
+      "ssim": 0.8083106219768524,
+      "gs_seconds": 78.34974536765367,
+      "gaussian_count": 100000,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "da3",
+      "iteration": 700,
+      "psnr": 22.640122985839845,
+      "ssim": 0.8083973318338394,
+      "gs_seconds": 88.53660880448297,
+      "gaussian_count": 101681,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "da3",
+      "iteration": 800,
+      "psnr": 22.70011463165283,
+      "ssim": 0.8090356886386871,
+      "gs_seconds": 98.59756936598569,
+      "gaussian_count": 105923,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "da3",
+      "iteration": 900,
+      "psnr": 22.73166427612305,
+      "ssim": 0.8077116519212723,
+      "gs_seconds": 108.57383346417919,
+      "gaussian_count": 110898,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "da3",
+      "iteration": 1000,
+      "psnr": 22.635284519195558,
+      "ssim": 0.8077974706888199,
+      "gs_seconds": 118.69826149521396,
+      "gaussian_count": 116684,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "da3",
+      "iteration": 1200,
+      "psnr": 22.708700752258302,
+      "ssim": 0.8082900702953338,
+      "gs_seconds": 138.850086749997,
+      "gaussian_count": 130232,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "da3",
+      "iteration": 1400,
+      "psnr": 22.784142303466798,
+      "ssim": 0.80885049700737,
+      "gs_seconds": 158.62787838513032,
+      "gaussian_count": 145991,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "da3",
+      "iteration": 1600,
+      "psnr": 22.553762340545653,
+      "ssim": 0.8050043553113937,
+      "gs_seconds": 178.4774141390808,
+      "gaussian_count": 163026,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "da3",
+      "iteration": 1800,
+      "psnr": 22.797677326202393,
+      "ssim": 0.8093429118394851,
+      "gs_seconds": 198.27629371732473,
+      "gaussian_count": 180968,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "da3",
+      "iteration": 2000,
+      "psnr": 22.709106636047363,
+      "ssim": 0.8057914584875107,
+      "gs_seconds": 218.07993367919698,
+      "gaussian_count": 200149,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "da3",
+      "iteration": 2200,
+      "psnr": 22.650951957702638,
+      "ssim": 0.8057085663080216,
+      "gs_seconds": 237.8627270180732,
+      "gaussian_count": 219956,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "da3",
+      "iteration": 2400,
+      "psnr": 22.684511852264404,
+      "ssim": 0.8051936984062195,
+      "gs_seconds": 257.7033391809091,
+      "gaussian_count": 240554,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "da3",
+      "iteration": 2600,
+      "psnr": 22.708946800231935,
+      "ssim": 0.806239303946495,
+      "gs_seconds": 277.4541161782108,
+      "gaussian_count": 261265,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "da3",
+      "iteration": 2800,
+      "psnr": 22.573181533813475,
+      "ssim": 0.8030452758073807,
+      "gs_seconds": 297.3220495763235,
+      "gaussian_count": 283112,
+      "checkpoint_saved": true
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "da3",
+      "iteration": 3000,
+      "psnr": 22.595889949798583,
+      "ssim": 0.8034767985343934,
+      "gs_seconds": 317.15537544107065,
+      "gaussian_count": 305096,
+      "checkpoint_saved": true
+    }
+  ],
+  "stage_views": [
+    {
+      "scene": "re10k-1",
+      "method": "vggt",
+      "validation_view": "00138.png",
+      "display_steps": [
+        100,
+        200,
+        600
+      ]
+    },
+    {
+      "scene": "re10k-1",
+      "method": "da3",
+      "validation_view": "00138.png",
+      "display_steps": [
+        100,
+        200,
+        700
+      ]
+    }
+  ],
+  "protocol": {
+    "main_comparison": "Twelve fixed-15k runs; this diagnostic keeps ten completed 3k runs and two early-stopped examples.",
+    "training": "Fresh training from the same initialization, splits, seed and optimization schedule as the 15k study; only the execution cap and observation nodes change.",
+    "stopped_groups": "Re10k VGGT and DA3 stop at their actual observed nodes and illustrate a low early plateau and an early decline. No 3k test result is inferred for them.",
+    "checkpoint_selection": "Validation PSNR chooses a node from the full twenty observations of each completed 3k run; test scores are reported afterwards.",
+    "timing": "3k training and final-save times are newly measured. Initialization time is reused from the fixed-15k study. Total is the sum of these components, excluding validation, intermediate saves, logs, extra checks, test evaluation and GPU waiting.",
+    "repeatability": "The 3k and 15k curves come from separate runs and are not joined as one training trajectory.",
+    "stage_images": "Existing same-view validation renders; labels on the image plate are per-view PSNR, while the curves use validation-set means."
+  },
+  "comparison": [
+    {
+      "scene": "re10k-1",
+      "method": "colmap",
+      "selected_iteration": 3000,
+      "fixed3k_psnr": 16.75559765951974,
+      "fixed15k_psnr": 16.739098072052002,
+      "fixed3k_minus_15k_psnr": 0.016499587467738053,
+      "selected_psnr": 16.75559765951974,
+      "fixed3k_ssim": 0.6233421127711024,
+      "fixed15k_ssim": 0.6242557849202838,
+      "fixed3k_minus_15k_ssim": -0.000913672149181366,
+      "selected_ssim": 0.6233421127711024,
+      "fixed3k_lpips_vgg": 0.15267982121024812,
+      "fixed15k_lpips_vgg": 0.13993271041129315,
+      "fixed3k_minus_15k_lpips_vgg": 0.012747110798954964,
+      "selected_lpips_vgg": 0.15267982121024812
+    },
+    {
+      "scene": "re10k-1",
+      "method": "omega",
+      "selected_iteration": 2600,
+      "fixed3k_psnr": 18.73359251022339,
+      "fixed15k_psnr": 18.980323757444108,
+      "fixed3k_minus_15k_psnr": -0.24673124722071904,
+      "selected_psnr": 18.788428136280604,
+      "fixed3k_ssim": 0.6764430297272546,
+      "fixed15k_ssim": 0.6871226940836225,
+      "fixed3k_minus_15k_ssim": -0.010679664356367913,
+      "selected_ssim": 0.6791316334690366,
+      "fixed3k_lpips_vgg": 0.13979213604969637,
+      "fixed15k_lpips_vgg": 0.11434286806200232,
+      "fixed3k_minus_15k_lpips_vgg": 0.02544926798769405,
+      "selected_lpips_vgg": 0.14022874140313693
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "colmap",
+      "selected_iteration": 3000,
+      "fixed3k_psnr": 24.181121580062374,
+      "fixed15k_psnr": 23.75436795142389,
+      "fixed3k_minus_15k_psnr": 0.4267536286384832,
+      "selected_psnr": 24.181121580062374,
+      "fixed3k_ssim": 0.7908800090512922,
+      "fixed15k_ssim": 0.7795433901971386,
+      "fixed3k_minus_15k_ssim": 0.011336618854153602,
+      "selected_ssim": 0.7908800090512922,
+      "fixed3k_lpips_vgg": 0.17737734221643017,
+      "fixed15k_lpips_vgg": 0.1435904716772418,
+      "fixed3k_minus_15k_lpips_vgg": 0.033786870539188385,
+      "selected_lpips_vgg": 0.17737734221643017
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "vggt",
+      "selected_iteration": 1800,
+      "fixed3k_psnr": 19.56610156643775,
+      "fixed15k_psnr": 19.489336382958196,
+      "fixed3k_minus_15k_psnr": 0.07676518347955508,
+      "selected_psnr": 19.646545533211,
+      "fixed3k_ssim": 0.5496372628596521,
+      "fixed15k_ssim": 0.5428129540335748,
+      "fixed3k_minus_15k_ssim": 0.006824308826077319,
+      "selected_ssim": 0.5553530137385091,
+      "fixed3k_lpips_vgg": 0.2304843750692183,
+      "fixed15k_lpips_vgg": 0.20277347728129355,
+      "fixed3k_minus_15k_lpips_vgg": 0.027710897787924738,
+      "selected_lpips_vgg": 0.2532678804089946
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "omega",
+      "selected_iteration": 2400,
+      "fixed3k_psnr": 22.4320739623039,
+      "fixed15k_psnr": 21.65573267782888,
+      "fixed3k_minus_15k_psnr": 0.7763412844750199,
+      "selected_psnr": 22.58263594104398,
+      "fixed3k_ssim": 0.7157535899070001,
+      "fixed15k_ssim": 0.7058494014124717,
+      "fixed3k_minus_15k_ssim": 0.009904188494528454,
+      "selected_ssim": 0.7206688715565589,
+      "fixed3k_lpips_vgg": 0.14540677325379464,
+      "fixed15k_lpips_vgg": 0.14982050320794504,
+      "fixed3k_minus_15k_lpips_vgg": -0.004413729954150403,
+      "selected_lpips_vgg": 0.15288109764937433
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "da3",
+      "selected_iteration": 2600,
+      "fixed3k_psnr": 23.789133010372037,
+      "fixed15k_psnr": 23.869450415334395,
+      "fixed3k_minus_15k_psnr": -0.08031740496235784,
+      "selected_psnr": 23.793307950419763,
+      "fixed3k_ssim": 0.7738710670701919,
+      "fixed15k_ssim": 0.7741101384162903,
+      "fixed3k_minus_15k_ssim": -0.0002390713460983518,
+      "selected_ssim": 0.7776553707738076,
+      "fixed3k_lpips_vgg": 0.2177871780530099,
+      "fixed15k_lpips_vgg": 0.1743528330999036,
+      "fixed3k_minus_15k_lpips_vgg": 0.0434343449531063,
+      "selected_lpips_vgg": 0.2246678764781644
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "colmap",
+      "selected_iteration": 1800,
+      "fixed3k_psnr": 21.450263881683348,
+      "fixed15k_psnr": 21.16009521484375,
+      "fixed3k_minus_15k_psnr": 0.2901686668395982,
+      "selected_psnr": 21.562792587280274,
+      "fixed3k_ssim": 0.781900268793106,
+      "fixed15k_ssim": 0.7621179819107056,
+      "fixed3k_minus_15k_ssim": 0.01978228688240047,
+      "selected_ssim": 0.7858900338411331,
+      "fixed3k_lpips_vgg": 0.4534707054495811,
+      "fixed15k_lpips_vgg": 0.41181188970804217,
+      "fixed3k_minus_15k_lpips_vgg": 0.04165881574153896,
+      "selected_lpips_vgg": 0.46363137662410736
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "vggt",
+      "selected_iteration": 800,
+      "fixed3k_psnr": 19.21275100708008,
+      "fixed15k_psnr": 19.039183139801025,
+      "fixed3k_minus_15k_psnr": 0.17356786727905416,
+      "selected_psnr": 19.340834045410155,
+      "fixed3k_ssim": 0.7623966097831726,
+      "fixed15k_ssim": 0.7518046289682389,
+      "fixed3k_minus_15k_ssim": 0.010591980814933732,
+      "selected_ssim": 0.7685373008251191,
+      "fixed3k_lpips_vgg": 0.5174107983708381,
+      "fixed15k_lpips_vgg": 0.5005367547273636,
+      "fixed3k_minus_15k_lpips_vgg": 0.016874043643474557,
+      "selected_lpips_vgg": 0.5208488315343857
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "omega",
+      "selected_iteration": 600,
+      "fixed3k_psnr": 21.147875213623045,
+      "fixed15k_psnr": 21.107938861846925,
+      "fixed3k_minus_15k_psnr": 0.039936351776120205,
+      "selected_psnr": 21.398601245880126,
+      "fixed3k_ssim": 0.7840885311365128,
+      "fixed15k_ssim": 0.7723322123289108,
+      "fixed3k_minus_15k_ssim": 0.011756318807601973,
+      "selected_ssim": 0.7930302917957306,
+      "fixed3k_lpips_vgg": 0.485799640417099,
+      "fixed15k_lpips_vgg": 0.45408048927783967,
+      "fixed3k_minus_15k_lpips_vgg": 0.03171915113925933,
+      "selected_lpips_vgg": 0.5020209595561027
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "da3",
+      "selected_iteration": 1800,
+      "fixed3k_psnr": 22.640318393707275,
+      "fixed15k_psnr": 22.2791335105896,
+      "fixed3k_minus_15k_psnr": 0.3611848831176765,
+      "selected_psnr": 22.823758602142334,
+      "fixed3k_ssim": 0.8034679889678955,
+      "fixed15k_ssim": 0.7883168607950211,
+      "fixed3k_minus_15k_ssim": 0.01515112817287445,
+      "selected_ssim": 0.8082720130681992,
+      "fixed3k_lpips_vgg": 0.44807096719741824,
+      "fixed15k_lpips_vgg": 0.39979603737592695,
+      "fixed3k_minus_15k_lpips_vgg": 0.048274929821491286,
+      "selected_lpips_vgg": 0.4580850377678871
+    }
+  ],
+  "counts": {
+    "complete": 10,
+    "stopped": 2,
+    "observed_nodes": 213,
+    "saved_checkpoints": 212,
+    "fixed3k_better_than_15k": {
+      "psnr": 8,
+      "ssim": 7,
+      "lpips_vgg": 1
+    }
+  },
+  "stage_plate_views": [
+    {
+      "method": "vggt",
+      "iteration": 100,
+      "psnr": 11.200437545776367,
+      "render": "vggt_100.png"
+    },
+    {
+      "method": "vggt",
+      "iteration": 200,
+      "psnr": 11.27566146850586,
+      "render": "vggt_200.png"
+    },
+    {
+      "method": "vggt",
+      "iteration": 600,
+      "psnr": 11.328021049499512,
+      "render": "vggt_600.png"
+    },
+    {
+      "method": "da3",
+      "iteration": 100,
+      "psnr": 15.336376190185547,
+      "render": "da3_100.png"
+    },
+    {
+      "method": "da3",
+      "iteration": 200,
+      "psnr": 15.05517864227295,
+      "render": "da3_200.png"
+    },
+    {
+      "method": "da3",
+      "iteration": 700,
+      "psnr": 14.734450340270996,
+      "render": "da3_700.png"
+    }
+  ]
+}

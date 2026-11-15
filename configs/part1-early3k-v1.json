@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-15",
+  "experiment_id": "part1-early3k-v1",
+  "purpose": "Observe early convergence from step zero to3k: every100 steps through1k, then every200 steps through3k. Reuse matching completed15k initializations; retain15k comparison. Presentation budget decision follows validation and quality review.",
+  "methods": [
+    "colmap",
+    "vggt",
+    "omega",
+    "da3"
+  ],
+  "initializer_repetitions": 0,
+  "training_repetitions": 1,
+  "training_initialization_repeat": 0,
+  "seed": 42,
+  "iterations": 3000,
+  "max_points": 100000,
+  "confidence_drop": 0.2,
+  "initialization_root": "initialization/part1-runtime15-v1",
+  "model_root": "outputs/part1-early3k-v1",
+  "resources": {
+    "max_concurrent_gpu_jobs": 2,
+    "gpu": "explicit_per_worker",
+    "cpu_threads": 4,
+    "minimum_free_gib": 20,
+    "settle_seconds": 5
+  },
+  "measurement_policy": {
+    "initialization": "Reuse initialization/part1-runtime15-v1 without rerunning or modifying it. Initialization time is taken from the completed 15k study records; do not label it a fresh measurement.",
+    "training": "Same synchronized clean GS timer: input/Gaussian setup and full optimization; validation, intermediate saves, logs and final tests excluded.",
+    "final_save": "Final3k model export measured separately and included in usable-model total.",
+    "intermediate_save": "Nineteen pre-3k model exports recorded separately and excluded from core runtime.",
+    "total": "Previously measured initialization + new complete3k GS + final3k save; component-combined runtime, not a newly measured end-to-end process.",
+    "best_validation": "Maximum validation PSNR among twenty prespecified nodes:100..1000 every100,1200..3000 every200. Earliest tie; select only after full3k. Fixed3k and selected-checkpoint tests separate.",
+    "schedule": "Same position_lr_max_steps=30000 and densify_until_iter=15000 as completed15k study; only execution cap and observation/save nodes change.",
+    "scheduling": "At most two explicit idle GPUs, unchanged guard each foreground task, four CPU threads, fixed5s settle. No automatic retry after guard refusal.",
+    "presentation": "The main display budget is decided after validation curves and quality review. Do not use test scores to choose per-run checkpoints or claim a low-quality plateau is convergence."
+  },
+  "scenes": [
+    {
+      "scene": "re10k-1",
+      "manifest": "data/part1-re10k-v2/re10k-1/scene.json",
+      "expected_protocol": "configs/part1-early3k-re10k.json",
+      "baseline_protocols": {
+        "colmap": "outputs/part1-runtime15-v1/re10k-1/colmap/repeat_00/training_protocol.json",
+        "vggt": "outputs/part1-runtime15-v1/re10k-1/vggt/repeat_00/training_protocol.json",
+        "omega": "outputs/part1-runtime15-v1/re10k-1/omega/repeat_00/training_protocol.json",
+        "da3": "outputs/part1-runtime15-v1/re10k-1/da3/repeat_00/training_protocol.json"
+      },
+      "counts": {
+        "train": 185,
+        "val": 28,
+        "test": 28
+      },
+      "colmap_matching": "sequential",
+      "loop_endpoints": 0,
+      "da3_ref_view_strategy": "middle",
+      "baseline_expected_protocol": "configs/part1-budget15-re10k.json"
+    },
+    {
+      "scene": "dl3dv-2",
+      "manifest": "data/part1-dl3dv-v2/dl3dv-2/scene.json",
+      "expected_protocol": "configs/part1-early3k-dl3dv.json",
+      "baseline_protocols": {
+        "colmap": "outputs/part1-runtime15-v1/dl3dv-2/colmap/repeat_00/training_protocol.json",
+        "vggt": "outputs/part1-runtime15-v1/dl3dv-2/vggt/repeat_00/training_protocol.json",
+        "omega": "outputs/part1-runtime15-v1/dl3dv-2/omega/repeat_00/training_protocol.json",
+        "da3": "outputs/part1-runtime15-v1/dl3dv-2/da3/repeat_00/training_protocol.json"
+      },
+      "counts": {
+        "train": 245,
+        "val": 30,
+        "test": 31
+      },
+      "colmap_matching": "sequential",
+      "loop_endpoints": 10,
+      "da3_ref_view_strategy": "middle",
+      "baseline_expected_protocol": "configs/part1-budget15-dl3dv.json"
+    },
+    {
+      "scene": "waymo-405841",
+      "manifest": "data/part1-waymo-v3/waymo-405841/scene.json",
+      "expected_protocol": "configs/part1-early3k-waymo.json",
+      "baseline_protocols": {
+        "colmap": "outputs/part1-runtime15-v1/waymo-405841/colmap/repeat_00/training_protocol.json",
+        "vggt": "outputs/part1-runtime15-v1/waymo-405841/vggt/repeat_00/training_protocol.json",
+        "omega": "outputs/part1-runtime15-v1/waymo-405841/omega/repeat_00/training_protocol.json",
+        "da3": "outputs/part1-runtime15-v1/waymo-405841/da3/repeat_00/training_protocol.json"
+      },
+      "counts": {
+        "train": 159,
+        "val": 20,
+        "test": 20
+      },
+      "colmap_matching": "sequential",
+      "loop_endpoints": 0,
+      "da3_ref_view_strategy": "middle",
+      "baseline_expected_protocol": "configs/part1-budget15-waymo.json"
+    }
+  ],
+  "checkpoints": [
+    100,
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900,
+    1000,
+    1200,
+    1400,
+    1600,
+    1800,
+    2000,
+    2200,
+    2400,
+    2600,
+    2800,
+    3000
+  ],
+  "reuse_evaluations": []
+}
