@@ -1,25 +1,21 @@
 # Part 1 结果与展示素材
 
-结果分为两部分：[budget15](budget15/) 是三个课程场景 × 四方法的统一 15k 主比较，[early3k](early3k/) 用较密的节点观察前 3k 的变化。Mip360 质量补充与 VGGT 参考内参诊断仍使用 15k。
+当前主结果在 [main3k](main3k/)：三个课程场景、四种方法的 12 个统一 3k 检查点及配对的参考 K 3k 诊断。主模型统一来自原完整批次，3k 与 15k 的预算补充比较使用同一训练轨迹。
 
-早期实验中 10 组完成到 3k；Re10k 的 VGGT 和 DA3 分别观察到 600、700 步后停止，直接用于分析早期平台和下降。它们没有新的固定 3k 测试结果，因此 3k 与 15k 的预算对照包含其余 10 组。
+[early3k](early3k/) 是独立的密集观察实验，用来分析前期变化；其中 10 组完成，Re10k 的 VGGT 和 DA3 提前停止。它们的停止不影响主批次 12 组的 3k 测试齐全。[budget15](budget15/) 保留延长训练数据及 Mip360 的 15k 场景补充。
 
 | 内容 | 素材 |
 | --- | --- |
-| 主实验数字与来源 | [main_summary.csv](budget15/main_summary.csv)、[public_data.json](budget15/public_data.json) |
-| 初始化与完整重建耗时 | [runtime_15k.png](budget15/runtime_15k.png) |
-| 到验证最佳节点的时间 | [time_to_validation_best.png](budget15/time_to_validation_best.png) |
-| 固定 15k 测试质量 | [quality_15k.png](budget15/quality_15k.png)、[同视角与裁剪](budget15/renders/) |
-| 前 3k 的训练变化 | [步数曲线](early3k/validation_steps.png)、[时间曲线](early3k/validation_time.png)、[节点表](early3k/validation.csv)、[汇总](early3k/summary.csv) |
-| 两组早期平台或下降 | [局部曲线](early3k/held_detail.png)、[同视角阶段图](early3k/held_stages.png) |
-| 固定 3k 与 15k 的画质取舍 | [三指标对照图](early3k/budget_comparison.png)、[逐组对照表](early3k/comparison.csv) |
-| 继续到 15k 的变化 | [步数曲线](budget15/validation_steps.png)、[时间曲线](budget15/validation_time.png)、[节点表](budget15/validation.csv)、[验证选择与15k](budget15/selected_vs_15k.png)、[阶段图](budget15/stages/) |
-| 主场景相机误差 | [camera_errors.png](budget15/camera_errors.png) |
-| Mip360 简短补充 | [mip360_quality_15k.png](budget15/mip360_quality_15k.png)、[mip360_summary.csv](budget15/mip360_summary.csv) |
-| 独立参考 K 诊断 | [reference_k_15k.png](budget15/reference_k_15k.png)、[reference_k_summary.csv](budget15/reference_k_summary.csv) |
+| 固定 3k 主结果与来源 | [main_summary.csv](main3k/main_summary.csv)、[public_data.json](main3k/public_data.json) |
+| 初始化与到 3k 的耗时 | [runtime_3k.png](main3k/runtime_3k.png) |
+| 固定 3k 测试质量 | [quality_3k.png](main3k/quality_3k.png)、[同视角与裁剪](main3k/renders/) |
+| 前 3k 的密集观察 | [步数曲线](early3k/validation_steps.png)、[时间曲线](early3k/validation_time.png)、[节点及时间](early3k/summary.csv) |
+| 早期平台与下降 | [局部曲线](early3k/held_detail.png)、[同视角阶段图](early3k/held_stages.png) |
+| 同一批 12 组延长到 15k | [收益与成本](main3k/budget_extension.png)、[逐组对照表](main3k/comparison_3k_15k.csv) |
+| 主场景相机误差 | [camera_errors.png](main3k/camera_errors.png) |
+| VGGT 参考 K 的 3k 配对诊断 | [reference_k_3k.png](main3k/reference_k_3k.png)、[reference_k_summary.csv](main3k/reference_k_summary.csv) |
+| Mip360 15k 场景补充 | [质量图](budget15/mip360_quality_15k.png)、[结果表](budget15/mip360_summary.csv) |
 
-两个目录各自的 `public_data.json` 保存对应图表数据。完整渲染图与中心裁剪采用同一固定选图规则；阶段图使用同一验证视角，供观察优化过程。早期实验和 15k 实验独立训练，分别画曲线。
-
-**黄色框表示局部放大的来源区域。** 在带框的测试渲染拼图中，上行是完整图像，下行是框内中心区域的放大图；所有方法的裁剪位置和大小一致。裁剪只用于展示细节，PSNR、SSIM、LPIPS 都在完整测试图像上计算。图上的 PSNR 是该张完整图像的分数，结果表是全部测试图像的平均分。
+**黄色框表示局部放大的来源区域。** 带框拼图的上行是完整图，下行是框内中心区域的放大图；所有方法的裁剪位置和大小一致。PSNR、SSIM、LPIPS 在完整测试图像上计算；图上 PSNR 为单张完整图的分数，结果表为全部测试图的平均分。
 
 返回 [Part 1 正文](../README.md) 或 [视频提纲](../video-plan.md)。

@@ -1,0 +1,62 @@
+[
+  {
+    "path": "budget_extension.png",
+    "bytes": 151165,
+    "sha256": "4ae10ae8349adade4610ad3e6a470d1db87246d9097f5a976c18f351f2f5c0e9"
+  },
+  {
+    "path": "camera_errors.png",
+    "bytes": 193270,
+    "sha256": "c7d33b8703b769febdb513f93ec1e5fbe73663b12fa03e0d1cfdf4aa9310f1c1"
+  },
+  {
+    "path": "comparison_3k_15k.csv",
+    "bytes": 3458,
+    "sha256": "dd48f9ce92c4bbd713f5cccf4710ea2fb66d0f0d7457ab6f4435e5e61a0b8b76"
+  },
+  {
+    "path": "main_summary.csv",
+    "bytes": 3925,
+    "sha256": "9c5be6c8ad8ab65025f53c2ebf045053e6485c0389851550bafe0966211bd88e"
+  },
+  {
+    "path": "public_data.json",
+    "bytes": 38951,
+    "sha256": "ec7968f197fa61ac2726dd290080f147b123dfa9dafe0edd9fbbaffcc1ddde47"
+  },
+  {
+    "path": "quality_3k.png",
+    "bytes": 193756,
+    "sha256": "b8ab99024f294c145c80b4205d4b5e04b9144e33de7d864066bc551e0ff815d0"
+  },
+  {
+    "path": "reference_k_3k.png",
+    "bytes": 864565,
+    "sha256": "28d7d653471202318ac9f5907e3e2bf532ddf60029b4e5916ad019ad7b5009ff"
+  },
+  {
+    "path": "reference_k_summary.csv",
+    "bytes": 262,
+    "sha256": "ff3b7f84d658b854a3a34ef92d866a1287e147cb4ef33a439fbd896e3caf66c5"
+  },
+  {
+    "path": "renders/dl3dv-2.png",
+    "bytes": 4338892,
+    "sha256": "06513f5720e19f8cb6c85e1f2745a10174c263994ab33ff450482a07ef27dedf"
+  },
+  {
+    "path": "renders/re10k-1.png",
+    "bytes": 3867034,
+    "sha256": "7dfd69b0f72069f15843ef6dea66c09a9f0dd98cbb524bb923f08d36ffd6a1cd"
+  },
+  {
+    "path": "renders/waymo-405841.png",
+    "bytes": 4012718,
+    "sha256": "6869a5bd0acabcedcdd48e5a5fc7f029eba61b9ee079ce3fcb5fe29f3de55811"
+  },
+  {
+    "path": "runtime_3k.png",
+    "bytes": 177748,
+    "sha256": "68c550dcdc0e31662d01a14671016d7041b8b76bd1f9f25313787c9033aed7d6"
+  }
+]

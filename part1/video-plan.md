@@ -1,19 +1,17 @@
 # Part 1 视频计划
 
-围绕一个问题展开：**同样训练 3DGS，初始相机和点云不同，会怎样影响速度、画质和训练过程？**
+围绕“初始化如何影响 3DGS 的速度、画质与训练过程”展开。主线统一使用三个课程场景、四种方法的 **3k** 结果；15k 只作延长训练补充，Mip360 单独标明使用 15k。
 
-主线使用三个课程场景、四种方法的统一 15k 结果；前 3k 的密集观察用于解释训练变化，Mip360 只在质量部分简短补充。数字来源：[15k 主结果](results/budget15/public_data.json) · [早期训练结果](results/early3k/public_data.json)。
-
-| 顺序 | 这一段要讲清什么 | 建议展示的画面 | 讲述重点与过渡 |
+| 顺序 | 要讲清什么 | 建议画面 | 讲述重点与过渡 |
 | --- | --- | --- | --- |
-| 1 设置 | 我们比较的是不同初始化对同一 3DGS 的影响。 | 正文四方法、三场景配置表 | COLMAP 使用标准 SfM 与 BA；冻结的 VGGT、Omega、DA3 不加额外 BA。之后相机固定、同样训练 15k。简述数据划分、分辨率和点数上限，DA3 使用 ray-pose。 |
-| 2 时间 | 初始化更快，完整重建也更快吗？ | [耗时图](results/budget15/runtime_15k.png) | 先说清初始化、训练和最终保存三个部分。Waymo 的学习初始化更快，但三个主场景的 15k 总耗时都是 COLMAP 最短。接着问：这些时间换来了什么画质？ |
-| 3 质量 | 哪些场景适合哪些方法，失败在哪里？ | [指标图](results/budget15/quality_15k.png)、[同视角渲染](results/budget15/renders/) | Re10k 中 Omega 领先；DL3DV 中 DA3 与 COLMAP 各有优势；Waymo 中 DA3 领先。放大 VGGT 的错位位置，再用 [Mip360 图](results/budget15/mip360_quality_15k.png) 补充 COLMAP 的优势。 |
-| 4 训练过程 | 好结果何时出现，继续训练是否值得？ | [前3k曲线](results/early3k/validation_steps.png)、[按时间的曲线](results/early3k/validation_time.png)、[两组早期问题](results/early3k/held_detail.png)、[3k与15k比较](results/early3k/budget_comparison.png) | 前 1k 每 100 步记录，之后每 200 步。10 组完成，Re10k 的 VGGT、DA3 出现早期平台或下降后停止，用作问题分析。10 组中 3k 的 PSNR 有 8 组更高，但 15k 的 LPIPS 有 9 组更好，所以保留 15k 主比较。 |
-| 5 相机误差 | VGGT 的较差表现是否伴随相机不准？ | [相机误差图](results/budget15/camera_errors.png) | 分开讲焦距、朝向和位置。VGGT 在三个主场景中的三项误差都较大，Re10k 的焦距偏差尤其明显。由此引出：如果提供准确内参会怎样？ |
-| 6 参考内参 | 让 VGGT 的内参更准，能改善多少？ | [参考K两组渲染](results/budget15/reference_k_15k.png) 与正文两行指标表 | 预测位姿保留，参考 K 在训练前用于重新反投影深度，形成匹配点云。两组都看 15k：PSNR 提高 1.802 dB，另外两项也改善；深度仍由 VGGT 预测。 |
-| 7 讨论 | 两条路线各带来什么，进一步扩大规模能带来什么？ | 正文 Omega−VGGT 差值表，回看速度与失败图 | 经典路线利用当前图像的匹配和几何约束，学习路线利用预训练中学到的规律。Omega 在五个场景中四个优于 VGGT，Stump 例外；两者均为 1B 级，架构、训练方法和输入也有差别。 |
+| 1 设置 | 比较不同初始化对同一 3DGS 的影响 | 正文四方法、三场景表 | COLMAP 保留标准 SfM/BA，三个冻结网络不加额外 BA；相机固定，主结果看统一 3k。说明数据划分、分辨率、点数上限与 DA3 ray-pose。 |
+| 2 时间 | 得到 3k 重建需要多久 | [耗时图](results/main3k/runtime_3k.png) | 分开讲初始化、到 3k 的训练、模型保存，比较各场景初始化最快与合计最快的方法。 |
+| 3 质量 | 同预算下哪些方法更好 | [指标图](results/main3k/quality_3k.png)、[同视角渲染](results/main3k/renders/) | 按场景介绍优势与失败。解释黄色框对应下一行放大图，分数仍按完整测试图计算；Mip360 用一张 [15k 补充图](results/budget15/mip360_quality_15k.png) 简短带过。 |
+| 4 训练过程 | 较好结果何时出现，继续训练带来什么 | [步数曲线](results/early3k/validation_steps.png)、[时间曲线](results/early3k/validation_time.png)、[早期问题](results/early3k/held_detail.png)、[15k 补充](results/main3k/budget_extension.png) | 密集观察为独立实验：10 组完成，Re10k 两组早期平台或下降后停止。回到主批次 12 组，3k 的 PSNR 有 8 组更高，15k 的 LPIPS 有 11 组更低；训练时间增至约 6.2–8.7 倍。 |
+| 5 相机误差 | 较差画质是否伴随相机不准 | [相机误差图](results/main3k/camera_errors.png) | 分开讲焦距、朝向、位置。VGGT 在三个主场景的误差都较大，Re10k 焦距问题尤其突出，引出参考 K 实验。 |
+| 6 参考内参 | 内参更准能改善多少 | [3k 配对渲染](results/main3k/reference_k_3k.png) 和两行指标表 | 参考 K 在训练前用于重新反投影深度，得到匹配点云；原预测位姿保留，两个条件都新训练到 3k。PSNR 提高 1.868 dB，深度仍由 VGGT 预测。 |
+| 7 讨论 | 经典几何、学习先验和 scaling 的作用 | 正文 Omega−VGGT 表，回看速度与失败图 | 经典路线利用当前图像对应与几何约束，学习路线利用预训练规律。主 3k 场景与额外 15k 场景分别说；两模型均为 1B 级，还存在训练方法和输入差异。 |
 
-讲第 4 段时，可用三个短句串起结果：“更早就能得到较高分数”“很早变平也可能停在较差画质”“更长训练对感知质量仍有收益”。配合 [同视角早期画面](results/early3k/held_stages.png) 和 [1k–15k 阶段图](results/budget15/stages/)，指向具体的结构、边缘和纹理，避免只读分数。
+第 4 段配合 [早期同视角画面](results/early3k/held_stages.png)，讲清曲线变平可能停在较差画质，而继续训练也可能改善感知细节。结尾说明没有一种初始化在所有场景最好，3k 是时间与质量的折中，再简短交代场景与种子数量限制。
 
-结尾回到实验回答的问题：没有一种初始化在所有场景都最好；训练预算要结合时间和画质指标选择；Omega 带来了多场景改进，也仍有失败场景。最后简短说明场景数量和单次运行的限制，下一步可以增加场景与种子，并控制输入尺寸等因素继续比较。
+数据来源：[3k 主结果](results/main3k/public_data.json) · [独立早期观察](results/early3k/public_data.json)。

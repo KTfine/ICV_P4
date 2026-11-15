@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-15",
+  "scene": "re10k-1",
+  "purpose": "Fresh matched 3k diagnostic from the retained predicted-K and reference-K initializations; no new inference or BA.",
+  "manifest": "data/part1-re10k-v2/re10k-1/scene.json",
+  "model_root": "outputs/part1-referencek3k-v1/re10k-1",
+  "cpu_threads": 4,
+  "arms": {
+    "pred-k-pred-pose": {
+      "initialization": "initialization/part1-re10k-v2/re10k-1/vggt",
+      "baseline_model": "outputs/part1-re10k-v2/re10k-1/vggt"
+    },
+    "ref-k-pred-pose": {
+      "initialization": "initialization/part1-camera-depth-oracle-v1/re10k-1/ref-k-pred-pose",
+      "baseline_model": "outputs/part1-camera-depth-oracle-v1/re10k-1/ref-k-pred-pose"
+    }
+  },
+  "training": {
+    "iterations": 3000,
+    "seed": 42,
+    "sh_degree": 3,
+    "validation_iterations": [1000, 3000],
+    "pose_optimization": false,
+    "depth_supervision": false,
+    "exposure_optimization": false,
+    "lambda_dssim": 0.2,
+    "densify_from_iter": 500,
+    "densify_until_iter": 15000,
+    "densification_interval": 100
+  },
+  "original_optimization": {
+    "iterations": 30000,
+    "position_lr_init": 0.00016,
+    "position_lr_final": 0.0000016,
+    "position_lr_delay_mult": 0.01,
+    "position_lr_max_steps": 30000,
+    "feature_lr": 0.0025,
+    "opacity_lr": 0.025,
+    "scaling_lr": 0.005,
+    "rotation_lr": 0.001,
+    "exposure_lr_init": 0.0,
+    "exposure_lr_final": 0.0,
+    "exposure_lr_delay_steps": 0,
+    "exposure_lr_delay_mult": 0.0,
+    "percent_dense": 0.01,
+    "lambda_dssim": 0.2,
+    "densification_interval": 100,
+    "opacity_reset_interval": 3000,
+    "densify_from_iter": 500,
+    "densify_until_iter": 15000,
+    "densify_grad_threshold": 0.0002,
+    "depth_l1_weight_init": 0.0,
+    "depth_l1_weight_final": 0.0,
+    "random_background": false,
+    "optimizer_type": "default"
+  },
+  "pipeline": {
+    "convert_SHs_python": false,
+    "compute_cov3D_python": false,
+    "debug": false,
+    "antialiasing": false
+  },
+  "controls": {
+    "initialization": "Use the two retained original inputs with their exact point and camera files; reference K was applied to predicted-depth backprojection before training.",
+    "reference_conditioned_depth_prediction": false,
+    "normalization": "Normal independent camera+point normalization and train-only evaluation alignment for each arm.",
+    "budget_change": "Only execution cap and validation/save nodes change from the common original recipe. Learning-rate schedule remains 30000; densification schedule remains 500..15000.",
+    "runtime": "Quality diagnostic only; these training wall times are not part of the clean main-runtime comparison."
+  }
+}

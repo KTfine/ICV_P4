@@ -1,6 +1,6 @@
 # Part 1 复现
 
-当前主比较是三个课程场景、四种默认初始化、固定 15k。每组只有一次初始化，保存 1k、3k、5k、7k、9k、11k、13k、15k 八个模型。另有前 3k 的密集观察，用来分析较早的好结果、平台和下降。初始化后固定相机训练，DA3 使用 ray-pose。下面给出环境、权重、数据准备、实验运行和公开图表重画方法。
+当前主比较是三个课程场景、四种默认初始化、固定 **3k**。全部 12 个模型取自同一批完整训练；同批次的 15k 模型用于延长训练补充。另有独立的前 3k 密集观察，以及新训练到 3k 的参考内参配对诊断。初始化后固定相机训练，DA3 使用 ray-pose。下面给出环境、权重、数据准备、实验运行和公开图表重画方法。
 
 命令面向 Linux，从仓库根目录执行；需已安装 Conda、Git、C++ 编译工具、CUDA Toolkit 12.4 和兼容的 NVIDIA 驱动。
 
@@ -116,11 +116,13 @@ CUDA_VISIBLE_DEVICES= python scripts/p1_mip360_prepare.py \
 
 Counter 预期 **210 / 0 / 30**，Stump 预期 **109 / 0 / 16**。两者按字典序文件名每 8 张留 1 张测试，没有验证集；使用 15k 模型评估，不在测试集上选择检查点。[公开划分文件](../configs/splits/) 可用于核对实际准备结果。图像在准备与 3DGS 中不再缩小；模型各自的网络输入缩放不改变 3DGS 的输出分辨率。
 
-## 4 本次 15k 批次
+## 4 主比较的 3k 模型与 15k 延长训练
 
-统一配置是 [part1-budget15-v1.json](../configs/part1-budget15-v1.json)，三个场景配置分别为 [Re10k](../configs/part1-budget15-re10k.json)、[DL3DV](../configs/part1-budget15-dl3dv.json)、[Waymo](../configs/part1-budget15-waymo.json)。最大执行 15k 步，学习率调度使用 `position_lr_max_steps=30000`，增密在 15k 结束；调度长度不等于实际训练步数。
+训练配置是 [part1-budget15-v1.json](../configs/part1-budget15-v1.json)，三个场景配置分别为 [Re10k](../configs/part1-budget15-re10k.json)、[DL3DV](../configs/part1-budget15-dl3dv.json)、[Waymo](../configs/part1-budget15-waymo.json)。这一批实际训练到 15k，并保存 1k、3k、5k、7k、9k、11k、13k、15k 八个节点。主比较统一选其中的 3k，配置见 [part1-main3k-v1.json](../configs/part1-main3k-v1.json)；3k 与 15k 来自同一次训练，不混入独立密集观察的模型。
 
-批次顺序为一次新初始化 → 15k 训练与八次保存/验证 → 固定 15k 测试 → 验证选出的节点测试。选择规则是验证 PSNR 最大、相同时取较早节点，训练过程不早停。若最佳恰为 15k，复用该次测试评估。
+学习率调度保持 `position_lr_max_steps=30000`，增密设置保持 500–15000 步；报告较短预算时不缩短这些调度。初始化和训练输出保留 `runtime15` 名称，表示原始批次来源。
+
+复现完整批次的顺序为一次新初始化 → 15k 训练与八次保存/验证 → 固定 15k 测试及验证选点测试 → 补齐固定 3k 测试。主表使用所有方法共同的 3k，不逐方法选择最佳测试分数。验证选点采用验证 PSNR 最大、相同时取较早节点的规则。
 
 每个 GPU 子任务都通过 `scripts/run_gpu.sh` 的空闲检查和 UUID 锁。最多两个分片各用一张空闲卡；任务结束后的短暂等待、验证、日志、中途模型保存和最终测试评估不计入核心时间。初始化、完整优化、最终保存分别记录，CPU 与 GPU 工作均使用同步墙钟计时。报告中的 `initialization_seconds` 从原始初始化时间扣除了 VGGT 额外且单独实测的输入 RGB 核对；`initialization_raw_seconds` 和 `initialization_input_plan_excluded_seconds` 保留原值和扣除项，网络实际预处理仍计入。
 
@@ -148,9 +150,21 @@ CUDA_VISIBLE_DEVICES= python scripts/p1_budget15_batch.py \
 
 训练结果包括 `point_cloud/iteration_N` 的八个模型、`validation/iteration_N.json`、三组固定验证视角图、`training_curve.jsonl`、`best_validation.json`、`checkpoint_runtime.json` 和 `runtime.json`。后者将 `gs_seconds`、`intermediate_save_seconds`、`final_save_seconds` 和 `excluded_diagnostics_seconds` 分开，四项合计与训练墙钟闭合。测试指标在 `evaluation/test_N/metrics.json`。
 
+已有完整批次后，以下入口只补齐 12 组保存模型的 3k 测试和渲染，不重新初始化或训练：
+
+```bash
+CUDA_VISIBLE_DEVICES= python scripts/p1_main3k_evaluate_batch.py \
+  --run-id main3k-reproduction \
+  --shard-count 1 --shard-index 0 --gpu auto --dry-run
+
+# 核对后去掉 --dry-run；每个 GPU 评估仍通过 guard。
+```
+
+3k 计时直接使用 `checkpoint_runtime.json` 中第 3000 步的 `gs_seconds_at_save` 与 `model_save_seconds`，再加该组实测的干净初始化时间。这是得到所展示 3k 模型的累计计算和保存时间，不按步数比例折算 15k 墙钟时间。3k 模型保存后继续训练的计算不会计入。
+
 ## 5 前 3k 的密集观察
 
-完成 15k 主实验后，复用其相机和初始点云，从第零步重新训练。配置见 [part1-early3k-v1.json](../configs/part1-early3k-v1.json)。前 1k 每 100 步记录一次，之后每 200 步记录到 3k，共 20 个计划节点。学习率、增密、随机种子、输入和数据划分沿用主实验，新增验证保持训练随机状态。
+完成原始完整批次后，复用其相机和初始点云，从第零步独立训练。配置见 [part1-early3k-v1.json](../configs/part1-early3k-v1.json)。前 1k 每 100 步记录一次，之后每 200 步记录到 3k，共 20 个计划节点。学习率、增密、随机种子、输入和数据划分沿用主实验，新增验证保持训练随机状态。
 
 ```bash
 source scripts/activate.sh
@@ -163,39 +177,64 @@ CUDA_VISIBLE_DEVICES= python scripts/p1_early3k_batch.py \
 
 入口检查对应 15k 训练已完成，并核对相机、点云与数据清单。新模型写入 `outputs/part1-early3k-v1`，不覆盖 15k。公开批次默认执行完整 3k；本次实际运行另观察早期平台：获得至少 100–600 步的验证结果后，若已观察到的最高 PSNR 比 100/200 步中的较好值提高不超过 0.05 dB，则停止该组检查。Re10k 的 VGGT 和 DA3 分别在 600、700 步后停止，最终作为问题分析，未继续加密实验。其余 10 组完整训练到 3k。
 
-完整组分别评估固定 3k，以及 20 个节点中验证 PSNR 最高的模型；测试集不用于选点。两组停止实验只展示已有验证曲线和阶段图，不提供新的 3k 测试值。3k 与 15k 独立训练，曲线分别展示。
+完整组分别评估固定 3k，以及 20 个节点中验证 PSNR 最高的模型；测试集不用于选点。两组停止实验只展示已有验证曲线和阶段图，不提供该密集观察实验的 3k 测试值。主表的 12 个 3k 模型来自上一节的完整批次，因此不受这两组停止影响。
 
-训练计时与 15k 使用相同范围。`gs_seconds` 包含输入准备、增密和优化，验证、日志、中途保存与测试排除；最终保存另列。若汇总 3k 总时间，使用**此前实测的初始化时间 + 新实测的 3k 训练 + 最终保存**。初始化没有重跑，这个合计由分项相加获得。
+训练计时使用相同范围。`gs_seconds` 包含输入准备、增密和优化，验证、日志、中途保存与测试排除；最终保存另列。密集观察的曲线使用它自身的累计训练时间，与主表计时分开展示。公开数据同时记录验证最高节点的步数和累计秒数。
 
-## 6 两个补充部分
+## 6 参考内参 3k 诊断与 Mip360 补充
 
-Mip360 评估 Counter/Stump 各四方法的 15k 模型，评估时指定 `--iteration 15000`，仅用于质量比较。
+参考内参诊断比较 Re10k 的预测 K + 预测位姿，以及参考 K + 预测位姿。两组使用原来保留的配对初始化，从第零步重新训练到 **3k**。参考 K 在训练前用于反投影预测深度，生成匹配的点云；深度网络没有加入参考相机条件。两组各自使用正常的相机和点云归一化、训练相机对齐及测试流程。它有自己的配对对照组，与主表 VGGT 的初始化批次不同。
 
-参考内参诊断比较 Re10k 的预测 K + 预测位姿，以及参考 K + 预测位姿，两组均评估 15k 检查点。参考 K 在训练前用于反投影预测深度，生成一致点云；深度网络没有加入参考相机条件。
+配置见 [part1-referencek3k-v1.json](../configs/part1-referencek3k-v1.json)。该入口需要配置中保留的相机、点云及原始训练协议；这些完整运行产物不随 Git 分发。具备这些输入时，可先进行 CPU 核对，再通过 guard 训练。下面展示预测内参一组；参考内参一组将 `--condition` 改为 `ref-k-pred-pose`。
 
-这两部分使用已保存的 15k 模型，来源见公开 `public_data.json` 的 `source_paths`。模型本体不随 Git 分发；公开批次默认运行 12 组主实验，补充部分不纳入统一计时和八节点曲线。
+```bash
+CUDA_VISIBLE_DEVICES= python scripts/p1_referencek3k_train.py \
+  --config configs/part1-referencek3k-v1.json \
+  --condition pred-k-pred-pose --check
+
+bash scripts/run_gpu.sh -- python scripts/p1_referencek3k_train.py \
+  --config configs/part1-referencek3k-v1.json \
+  --condition pred-k-pred-pose
+
+bash scripts/run_gpu.sh -- python scripts/p1_evaluate.py \
+  --manifest data/part1-re10k-v2/re10k-1/scene.json \
+  --initialization initialization/part1-re10k-v2/re10k-1/vggt \
+  --model outputs/part1-referencek3k-v1/re10k-1/pred-k-pred-pose \
+  --iteration 3000 --split test --cpu-threads 4
+```
+
+参考内参一组评估时，`--initialization` 改为 `initialization/part1-camera-depth-oracle-v1/re10k-1/ref-k-pred-pose`，`--model` 的末级目录也改为 `ref-k-pred-pose`。两组结果只用于质量诊断，不加入主实验的统一耗时表。
+
+Mip360 复用 Counter/Stump 各四方法的 15k 模型，评估时指定 `--iteration 15000`，仅用于额外场景的质量比较。这部分没有新增初始化或训练，来源见 [原批次公开数据](../part1/results/budget15/public_data.json) 中的 `mip360`；主实验与参考 K 的新来源见 [3k 公开数据](../part1/results/main3k/public_data.json) 的 `source_paths`。
 
 ## 7 从结果生成图表
 
-完成公开配置的 12 组主实验后，可直接生成主结果图表：
+完成自己的 12 组训练、固定 3k 测试及参考 K 配对诊断后，先汇总同一批次的 15k，再生成 3k 主结果。这样图表使用本次运行的实测时间和分数：
 
 ```bash
 CUDA_VISIBLE_DEVICES= python scripts/p1_budget15_report.py \
   --source-root . --config configs/part1-budget15-v1.json --main-only \
-  --output-root outputs/part1-budget15-report-main
+  --output-root outputs/part1-budget15-report
+
+CUDA_VISIBLE_DEVICES= python scripts/p1_main3k_report.py \
+  --source-root . --config configs/part1-main3k-v1.json \
+  --late-public outputs/part1-budget15-report/public_data.json \
+  --output-root outputs/part1-main3k-report
 ```
 
-该命令检查 12 组训练与测试、96 个验证节点和计时记录，生成主实验图、`main_summary.csv`、`validation.csv` 与 `public_data.json`。
+该命令检查原训练、3k 测试、相机误差与分段计时，生成主指标图、耗时图、同视角拼图、参考 K 配对图及 `main_summary.csv`、`comparison_3k_15k.csv`、`reference_k_summary.csv`、`public_data.json`。`--late-public` 必须对应同一次运行，不能用仓库已发表的时间替代新的实测时间。
+
+完整产物审核还核对运行时源码记录。复核本仓库已发表的原实验，应在保留原运行源码与文件的实验目录执行；公开代码用于新的复现运行。只查看或重画已发表数字时，使用下面的入口即可。
 
 仅重画数值图无需 GPU、原始图像或模型：
 
 ```bash
-CUDA_VISIBLE_DEVICES= python scripts/p1_budget15_report.py \
-  --redraw-public-data part1/results/budget15/public_data.json \
-  --output-root outputs/part1-budget15-redraw
+CUDA_VISIBLE_DEVICES= python scripts/p1_main3k_report.py \
+  --redraw-public-data part1/results/main3k/public_data.json \
+  --output-root outputs/part1-main3k-redraw
 ```
 
-这会重画指标、耗时、验证曲线和相机误差等数值图。公开的渲染拼图直接读取 `part1/results/budget15/renders/`、`stages/` 与参考 K 图；重画图表不构成新训练或新的测速。
+这会重画指标、耗时、相机误差和延长训练收益等数值图。公开的渲染拼图直接读取 `part1/results/main3k/renders/` 与参考 K 图；重画图表不构成新训练或新的测速。
 
 早期训练的公开数据记录 10 组完整结果和两组停止结果，可单独重画：
 
@@ -207,7 +246,7 @@ CUDA_VISIBLE_DEVICES= python scripts/p1_early3k_study_report.py \
 
 该文件包含实际观察到的节点、固定 3k 与验证选点的测试结果、对应 15k 结果和计时。停止组缺少的后续节点保持为空。同视角阶段拼图另见 `part1/results/early3k/held_stages.png`。
 
-拥有完整实验产物时，可使用 [完整结果配置](../configs/part1-budget15-experiment.json) 生成整套报告，其中包括十项补充评估：
+如需重建原完整批次的 15k 汇总，可使用 [完整结果配置](../configs/part1-budget15-experiment.json)：
 
 ```bash
 CUDA_VISIBLE_DEVICES= python scripts/p1_budget15_report.py \
@@ -215,13 +254,15 @@ CUDA_VISIBLE_DEVICES= python scripts/p1_budget15_report.py \
   --output-root outputs/part1-budget15-report
 ```
 
-配置记录设置与来源路径，完整报告需要 12 组主实验、8 个 Mip360 模型与两组参考 K 结果。脚本核对训练设置、指标均值、八个验证节点与计时，再用已保存的 PNG 制作渲染图。
+该历史批次汇总需要 12 组完整训练、8 个 Mip360 模型与原两组 15k 参考 K 结果。当前正文从中使用同批次的延长训练数据与 Mip360 补充，参考 K 则使用新 3k 诊断。
 
 针对本次改动的 CPU 检查：
 
 ```bash
 CUDA_VISIBLE_DEVICES= python -m unittest discover -s tests -p 'test_p1_budget15*.py'
 CUDA_VISIBLE_DEVICES= python -m unittest discover -s tests -p 'test_p1_early3k*.py'
+CUDA_VISIBLE_DEVICES= python -m unittest discover -s tests -p 'test_p1_main3k*.py'
+CUDA_VISIBLE_DEVICES= python -m unittest discover -s tests -p 'test_p1_referencek3k*.py'
 ```
 
 第三方代码、模型、数据与引用见 [third-party.md](third-party.md)。

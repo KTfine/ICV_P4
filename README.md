@@ -1,42 +1,40 @@
 # ICV Project 4 Generative Sparse View 3D Reconstruction
 
-本仓库按课程的三个部分组织实验。当前 Part 1 比较 COLMAP、VGGT、VGGT-Omega 和 DA3 的相机与点云初始化，再用统一设置训练 3DGS。
+本仓库按课程三个部分组织实验。Part 1 比较 COLMAP、VGGT、VGGT-Omega 和 DA3 的相机与点云初始化，再用统一 3DGS 设置重建。
 
-Part 1 围绕三个问题展开：**哪种初始化更快、最终重建更好？训练多久合适？相机预测误差能解释哪些失败？**
-
-主比较为 **Re10k-1、DL3DV-2、Waymo-405841 × 四方法，共 12 组 15k 训练**。补充前 3k 的密集观察：10 组完成到 3k，Re10k 的 VGGT 和 DA3 在早期出现平台或下降，保留为问题分析。Counter、Stump 提供额外场景的 15k 质量结果；VGGT 参考内参实验进一步检查焦距相关问题。
+**主比较是三个课程场景 × 四种方法，共 12 组固定 3k 结果。** 重点回答哪种初始化更快、画质更好，以及初始相机怎样影响训练。密集的前 3k 观察解释早期变化，15k 只作延长训练补充；另有 Mip360 15k 场景补充和 VGGT 参考内参的 3k 配对诊断。
 
 | 部分 | 内容 | 当前状态 |
 | --- | --- | --- |
-| [Part 1](part1/README.md) | 四种初始化与 3DGS 比较 | 已整理：统一耗时与质量、早期训练、相机诊断和规模扩展讨论 |
+| [Part 1](part1/README.md) | 四种初始化与 3DGS 比较 | 已完成 3k 主比较、耗时、收敛与相机诊断 |
 | Part 2 | 稀疏视图重建与 full-view / sparse-view 对照 | 待开展 |
 | Part 3 | 生成辅助重建及迭代比较 | 待开展 |
 
 ## Part 1 主要结果
 
-下面是固定 15k 的测试 PSNR（dB，越高越好）。完整 SSIM、LPIPS、耗时、收敛与相机诊断见 [Part 1](part1/README.md)。
+固定 3k 的测试 PSNR（dB，越高越好）：
 
 | 主实验场景 | COLMAP | VGGT | Omega | DA3 |
 | --- | ---: | ---: | ---: | ---: |
-| Re10k-1 | 16.7391 | 11.3671 | **18.9803** | 14.4364 |
-| DL3DV-2 | 23.7544 | 19.4893 | 21.6557 | **23.8695** |
-| Waymo-405841 | 21.1601 | 19.0392 | 21.1079 | **22.2791** |
+| Re10k-1 | 16.7396 | 11.3538 | **18.7534** | 14.4293 |
+| DL3DV-2 | **24.1430** | 19.5751 | 22.4402 | 23.7905 |
+| Waymo-405841 | 21.4567 | 19.2227 | 21.1628 | **22.6532** |
 
-Omega 在 Re10k 的三项指标领先，DA3 在 Waymo 的三项指标领先；DL3DV 则由 DA3 和 COLMAP 各有优势。学习方法的初始化速度也因场景而异。
+Re10k-1 的三项测试指标均由 Omega 领先。DL3DV-2 中，COLMAP 的 PSNR 和 SSIM 最高，Omega 的 LPIPS 最低。Waymo-405841 的三项测试指标均由 DA3 领先。
 
-**更早的结果值得看，继续训练也有收益。** 在完成短预算实验的 10 组中，3k 的测试 PSNR 有 8 组高于 15k，但 15k 的 LPIPS 有 9 组更好。因此保留统一 15k 主比较，用密集的早期曲线补充说明训练时间与画质的取舍。需要选择检查点时，仅依据验证集。
+主实验采用统一的较短预算比较效率。延长到 15k 仍能改善部分感知质量，同时显著增加训练时间；具体取舍见 [Part 1 第 4 节](part1/README.md#4-训练过程较早的好结果与继续训练的收益)。
 
 ## 阅读与复现
 
-- [实验设置 图表与七节分析](part1/README.md)
+- [实验设置、图表与七节分析](part1/README.md)
 - [视频提纲](part1/video-plan.md)
-- [主实验汇总](part1/results/budget15/main_summary.csv)
-- [早期训练与两种预算的对照](part1/results/early3k/summary.csv)
-- [环境 运行与图表复现](docs/part1-reproduction.md)
+- [3k 主结果](part1/results/main3k/main_summary.csv)
+- [同一批次 3k 与 15k 对照](part1/results/main3k/comparison_3k_15k.csv)
+- [环境、运行与图表复现](docs/part1-reproduction.md)
 - [数据划分与参考相机](docs/part1-data.md)
 - [结果素材目录](part1/results/README.md)
 
-`scripts/` 保存实验入口，`configs/` 保存设置、版本与划分，`part1/results/` 保存精选结果。原始数据、权重、完整模型与日志不随 Git 仓库分发。
+`scripts/` 保存实验入口，`configs/` 保存设置与版本，`part1/results/` 保存精选结果。原始数据、权重、完整模型与日志不随 Git 分发。
 
 ## 依赖与致谢
 
