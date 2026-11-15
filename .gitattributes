@@ -3,3 +3,5 @@
 *.py text eol=lf
 *.png binary
 *.pdf binary
+# Preserve generated report bytes across Windows and Linux checkouts.
+part1/results/budget15/** -text

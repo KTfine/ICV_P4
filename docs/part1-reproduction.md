@@ -1,12 +1,14 @@
 # Part 1 复现
 
-以下命令面向 Linux、Conda 和 CUDA GPU，从仓库根目录执行。公开版沿用正式实验的算法、相对目录和参数，仅把机器专属路径改为环境变量，并提供权重获取/校验入口。原始图像与训练模型不在 Git 中；只有完成数据和权重准备后才能运行四方法 × 五场景的 20 组正式实验。另列 VGGT 在 Re10k 上的 reference-K 诊断；它不计入未知相机主对照。
+当前主比较是三个课程场景、四种默认初始化、固定 15k。每组只有一次初始化，保存 1k、3k、5k、7k、9k、11k、13k、15k 八个模型。初始化后固定相机训练，DA3 使用 ray-pose。下面给出环境、权重、数据准备、主实验运行和公开图表重画方法。
+
+命令面向 Linux，从仓库根目录执行；需已安装 Conda、Git、C++ 编译工具、CUDA Toolkit 12.4 和兼容的 NVIDIA 驱动。
 
 ## 1. 建立独立环境
 
-已验证的主要组合：Python 3.10.22、PyTorch 2.6.0+cu124、torchvision 0.21.0+cu124、CUDA Toolkit 12.4、NumPy 1.26.4、PyCOLMAP CUDA 4.2.1。原三方法环境见 [依赖约束](../configs/constraints-part1-resolved.txt)；DA3 增量由 [已解析依赖](../configs/requirements-part1-da3-additions-resolved.txt) 和 [共同依赖约束](../configs/constraints-part1-da3-resolved.txt) 固定。源码见 [源码版本锁](../configs/part1-source-lock.json)。不要用上游模型 README 中另一套 Torch 版本覆盖此环境。
+已验证的主要组合：Python 3.10.22、PyTorch 2.6.0+cu124、torchvision 0.21.0+cu124、CUDA Toolkit 12.4、NumPy 1.26.4、PyCOLMAP CUDA 4.2.1。基础依赖见 [依赖约束](../configs/constraints-part1-resolved.txt)；DA3 增量由 [已解析依赖](../configs/requirements-part1-da3-additions-resolved.txt) 和 [共同依赖约束](../configs/constraints-part1-da3-resolved.txt) 固定。源码见 [源码版本锁](../configs/part1-source-lock.json)。不要用上游模型 README 中另一套 Torch 版本覆盖此环境。
 
-本次使用 RTX A6000；整组 VGGT 推理的显存需求显著高于双图 demo，DL3DV 运行的 PyTorch reserved 峰值约 35 GB。建议使用 48 GB 显存 GPU 复现完整视图设置。该数字是 PyTorch 的 reserved 口径，不是统一测量的整卡峰值。
+实验使用 48 GB RTX A6000；复现完整视图设置建议使用相同显存容量。
 
 ```bash
 git clone https://github.com/KTfine/ICV_P4.git
@@ -36,7 +38,7 @@ python -m pip check
 
 `activate.sh` 保持 Conda 管理的 PATH。新环境尚无 `nvcc` 时，系统的 `which nvcc` 可能仍指向另一版本，所以安装前直接检查 `$CUDACXX`。`p1_install.sh` 会在环境缺少 `bin/nvcc` 时建立包装脚本，指向指定的 CUDA 12.4 编译器；随后严格核验环境内入口与版本，再编译扩展，不修改系统 CUDA。
 
-`p1_install.sh` 检出固定版本的 VGGT、VGGT-Omega、Depth Anything 3 和 3DGS，递归获取 CUDA 扩展所需的 GLM，并针对当前 Torch / CUDA 编译 `simple_knn` 与 `diff_gaussian_rasterization`。它还安装已锁定的 DA3 相机/深度推理依赖，从 `external/depth-anything-3/src` 导入模型；不安装其网页应用、streaming 或直接 Gaussian 分支。CPU/编译并行度限制为 4。不要复制其他环境的 `site-packages`，也不要通过旧项目的符号链接提供依赖。
+`p1_install.sh` 检出固定版本的 VGGT、VGGT-Omega、Depth Anything 3 和 3DGS，递归获取 CUDA 扩展所需的 GLM，并针对当前 Torch / CUDA 编译 `simple_knn` 与 `diff_gaussian_rasterization`。它还安装已锁定的 DA3 相机/深度推理依赖，从 `external/depth-anything-3/src` 导入模型；不安装其网页应用、streaming 或直接 Gaussian 分支。CPU/编译并行度限制为 4。
 
 重新打开终端时，设置相同的 `P4_ENV`、`CONDA_BASE`、`P4_CUDA_HOME`，然后再次 `source scripts/activate.sh`。嵌套 shell 使用 `bash --noprofile --norc`，避免个人启动脚本切换环境。
 
@@ -53,9 +55,9 @@ python -m pip check
 
 目标相对路径、版本和内容摘要记录在 [`configs/part1-assets-lock.json`](../configs/part1-assets-lock.json)。获取前检查磁盘空间，并遵循对应模型许可。
 
-**Omega 需要先在 [官方 Hugging Face 模型页](https://huggingface.co/facebook/VGGT-Omega) 申请并获准访问。** 下载脚本遵守该访问控制；需要认证时，通过当前 shell 的 `HF_TOKEN` 环境变量提供已获授权账户的令牌，不把令牌写入脚本、配置或 Git。此处没有将本地已持有权重视为其他账户的下载授权。
+**Omega 需要先在 [官方 Hugging Face 模型页](https://huggingface.co/facebook/VGGT-Omega) 申请并获准访问。** 下载脚本遵守该访问控制；需要认证时，通过当前 shell 的 `HF_TOKEN` 环境变量提供已获授权账户的令牌，不把令牌写入脚本、配置或 Git。
 
-Omega 使用 **416 reproduction** 检查点。其下载入口当前为 `revision=main`，但文件必须通过固定的完整 SHA-256 `e900833330eb0e570e10543e6108d0dd704fa7c8dbc32738a645987875298896` 校验。目标目录中的 `1041e80...` 只是本地沿用的目录标签，不能作为已经核实的官方 revision。若上游 `main` 将来指向另一内容，脚本会因摘要不符停止，不会静默替换实验权重。
+Omega 使用 **416 reproduction** 检查点，下载入口为 `revision=main`，文件内容以权重锁中固定的 SHA-256 为准；校验不符时停止。
 
 ```bash
 source scripts/activate.sh
@@ -68,9 +70,9 @@ CUDA_VISIBLE_DEVICES= python scripts/p1_setup_assets.py --download
 CUDA_VISIBLE_DEVICES= python scripts/p1_setup_assets.py
 ```
 
-成功后脚本生成当前工作目录专用的 `configs/reusable-assets.json`，并准备 `cache/torch/hub/checkpoints/` 中的 VGG16 缓存。模型推理与 LPIPS 评估使用本项目内的校验副本；不依赖外部旧项目或临时在线下载。权重登记不表示已完成任何正式实验。
+成功后脚本生成当前工作目录专用的 `configs/reusable-assets.json`，并准备 `cache/torch/hub/checkpoints/` 中的 VGG16 缓存。模型推理与 LPIPS 评估使用本项目内的校验副本。
 
-## 3. 准备五个场景
+## 3. 准备三个主场景
 
 按 [数据说明](part1-data.md) 将课程三个子场景放到 `data/course/`，保持原目录、文件名和元数据。以下步骤仅使用 CPU：
 
@@ -98,9 +100,9 @@ python scripts/p1_waymo_reference_fix.py \
 
 预期训练 / 验证 / 测试数依次为 Re10k **185 / 28 / 28**、DL3DV **245 / 30 / 31**、Waymo **159 / 20 / 20**。Re10k 另外排除 38 张与留出内容重复的训练帧。生成的 `scene.json` 保留原始帧序号、划分、像素内容摘要和参考相机；请在初始化前核对计数。
 
-Waymo 的 `v2` 与 `v3` 目录是固定管线的两个阶段：`v2` 保存共同图像准备结果，`v3` 保存固定外参修正后的参考。初始化输出仍使用 `initialization/part1-waymo-v2` 路径；初始化器不读取参考相机数值，故该命名不表示使用另一套主实验设置。
+Waymo 的 `v2` 与 `v3` 目录是固定管线的两个阶段：`v2` 保存共同图像准备结果，`v3` 保存固定外参修正后的参考。本轮初始化统一写入 `initialization/part1-runtime15-v1`；初始化器不读取参考相机数值。
 
-Mip-NeRF 360 使用官方 Counter 的 `images_2` 与 Stump 的 `images_4`。下载器只获取这些图像和 `cameras.bin/images.bin` 参考，不使用官方 `points3D`。也可从官方压缩包手动独立复制相同文件到下列目录，然后执行 prepare。两种方式均需遵循数据源条款。
+以下 Mip360 数据准备为可选，运行上述 12 组主实验不需要执行。Mip360 使用官方 Counter 的 `images_2` 与 Stump 的 `images_4`。下载器只获取这些图像和 `cameras.bin/images.bin` 参考，不使用官方 `points3D`。也可从官方压缩包手动独立复制相同文件到下列目录，然后执行 prepare。两种方式均需遵循数据源条款。
 
 ```bash
 CUDA_VISIBLE_DEVICES= python scripts/p1_mip360_assets.py --root "$P4_ROOT" --workers 4
@@ -112,194 +114,84 @@ CUDA_VISIBLE_DEVICES= python scripts/p1_mip360_prepare.py \
   --scene mip360-stump --output data/part1-mip360-v1/mip360-stump
 ```
 
-Counter 预期 **210 / 0 / 30**，Stump 预期 **109 / 0 / 16**。两者按字典序文件名每 8 张留 1 张测试，没有验证集；固定训练 30k，不在测试集上选择检查点。[公开划分文件](../configs/splits/) 可用于核对实际准备结果。图像在准备与 3DGS 中不再缩小；模型各自的网络输入缩放不改变 3DGS 的输出分辨率。
+Counter 预期 **210 / 0 / 30**，Stump 预期 **109 / 0 / 16**。两者按字典序文件名每 8 张留 1 张测试，没有验证集；使用 15k 模型评估，不在测试集上选择检查点。[公开划分文件](../configs/splits/) 可用于核对实际准备结果。图像在准备与 3DGS 中不再缩小；模型各自的网络输入缩放不改变 3DGS 的输出分辨率。
 
-## 4. 在一张空闲 GPU 上依次运行
+## 4 本次 15k 批次
 
-所有 GPU 操作，包括 COLMAP 特征提取/匹配，都经 `scripts/run_gpu.sh`。它连续三次采样、间隔两秒，要求利用率为零、显存占用不超过 64 MiB、没有计算进程，并在命令前台执行期间持有 GPU UUID 锁。如果没有满足条件的 GPU，命令停止；等待资源空闲后再启动，不能跳过 guard。
+统一配置是 [part1-budget15-v1.json](../configs/part1-budget15-v1.json)，三个场景配置分别为 [Re10k](../configs/part1-budget15-re10k.json)、[DL3DV](../configs/part1-budget15-dl3dv.json)、[Waymo](../configs/part1-budget15-waymo.json)。最大执行 15k 步，学习率调度使用 `position_lr_max_steps=30000`，增密在 15k 结束；调度长度不等于实际训练步数。
 
-共享机器可设置共同的 `P4_GPU_LOCK_DIR`，让本管线的协作进程使用同一个锁目录。该锁不替代服务器调度器，也不能阻止其他用户另行启动作业。
+批次顺序为一次新初始化 → 15k 训练与八次保存/验证 → 固定 15k 测试 → 验证选出的节点测试。选择规则是验证 PSNR 最大、相同时取较早节点，训练过程不早停。若最佳恰为 15k，复用该次测试评估。
 
-下面先运行 COLMAP、VGGT 与 Omega，再补 DA3，共 20 组。课程视频用 sequential matching，`endpoint_pairs` 只有 DL3DV 为 10；Counter/Stump 用 exhaustive matching。VGGT 518 crop 和 Omega 416 balanced 保持原始前馈设置，三种学习模型均不加 BA。每个阶段完成后才进入下一阶段，任一步失败即返回，不自动重试或覆盖已存在的模型。
+每个 GPU 子任务都通过 `scripts/run_gpu.sh` 的空闲检查和 UUID 锁。最多两个分片各用一张空闲卡；任务结束后的短暂等待、验证、日志、中途模型保存和最终测试评估不计入核心时间。初始化、完整优化、最终保存分别记录，CPU 与 GPU 工作均使用同步墙钟计时。报告中的 `initialization_seconds` 从原始初始化时间扣除了 VGGT 额外且单独实测的输入 RGB 核对；`initialization_raw_seconds` 和 `initialization_input_plan_excluded_seconds` 保留原值和扣除项，网络实际预处理仍计入。
 
-```bash
-source scripts/activate.sh
+DL3DV 的 DA3 初始化自动设置 `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True` 以减轻显存碎片；全部 245 帧、504 输入设置、数值精度和 ray-pose 模型保持一致。
 
-run_scene() {
-  local scene="$1" data_root="$2" init_root="$3" model_root="$4"
-  local config="$5" endpoint_pairs="$6" matching="$7"
-  local method
-  local -a colmap_args
-  for method in colmap vggt omega; do
-    colmap_args=()
-    if [[ "$method" == colmap ]]; then
-      colmap_args=(--colmap-device cuda --colmap-camera-model SIMPLE_PINHOLE
-        --colmap-max-features 8192 --colmap-max-runtime-seconds 1800
-        --colmap-matching "$matching")
-      if [[ "$matching" == sequential ]]; then
-        colmap_args+=(--overlap 10 --quadratic-overlap --loop-endpoints "$endpoint_pairs")
-      fi
-    fi
-    bash --noprofile --norc scripts/run_gpu.sh -- \
-      python scripts/p1_initialize.py \
-      --scene "$data_root/$scene/scene.json" --method "$method" \
-      --output "$init_root/$scene/$method" --seed 42 \
-      --max-points 100000 --confidence-drop 0.2 "${colmap_args[@]}" || return
-
-    bash --noprofile --norc scripts/run_gpu.sh -- \
-      python scripts/p1_train.py \
-      --manifest "$data_root/$scene/scene.json" \
-      --initialization "$init_root/$scene/$method" \
-      --output "$model_root/$scene/$method" \
-      --iterations 30000 --seed 42 --expected-protocol "$config" || return
-
-    bash --noprofile --norc scripts/run_gpu.sh -- \
-      python scripts/p1_evaluate.py \
-      --manifest "$data_root/$scene/scene.json" \
-      --initialization "$init_root/$scene/$method" \
-      --model "$model_root/$scene/$method" \
-      --split test --iteration 30000 || return
-  done
-}
-
-run_scene re10k-1 data/part1-re10k-v2 initialization/part1-re10k-v2 \
-  outputs/part1-re10k-v2 configs/part1-re10k-v2.json 0 sequential &&
-run_scene waymo-405841 data/part1-waymo-v3 initialization/part1-waymo-v2 \
-  outputs/part1-waymo-v3 configs/part1-waymo-v3.json 0 sequential &&
-run_scene dl3dv-2 data/part1-dl3dv-v2 initialization/part1-dl3dv-v2 \
-  outputs/part1-dl3dv-v2 configs/part1-dl3dv-v2.json 10 sequential &&
-run_scene mip360-counter data/part1-mip360-v1 initialization/part1-mip360-v1 \
-  outputs/part1-mip360-v1 configs/part1-mip360-v1.json 0 exhaustive &&
-run_scene mip360-stump data/part1-mip360-v1 initialization/part1-mip360-v1 \
-  outputs/part1-mip360-v1 configs/part1-mip360-v1.json 0 exhaustive
-```
-
-DA3 必须显式传 `--pose-decoder ray`；公开成绩不对应脚本兼容保留的 `camera` 默认选项。课程视频使用 `middle`，Counter/Stump 使用预先固定的 `saddle_balanced`。共同设置为 `process_res=504`、`upper_bound_resize`、全训练帧一次输入、相机+深度反投影、100k 点预算及每帧置信度底部 20% 排除；`infer_gs=False`，随后仍训练同一个 3DGS。
-
-```bash
-run_da3() {
-  local scene="$1" data_root="$2" init_root="$3" model_root="$4"
-  local config="$5" strategy="$6"
-  bash --noprofile --norc scripts/run_gpu.sh -- \
-    python scripts/p1_da3_initialize.py \
-    --scene "$data_root/$scene/scene.json" --output "$init_root/$scene/da3" \
-    --checkpoint checkpoints/hf/depth-anything--DA3-GIANT-1.1/72ee9f89ce4e50d704e9d55ee9c646ec8dc25a19 \
-    --checkpoint-lock configs/part1-da3-source-assets.json \
-    --pose-decoder ray --ref-view-strategy "$strategy" || return
-  bash --noprofile --norc scripts/run_gpu.sh -- \
-    python scripts/p1_train.py --manifest "$data_root/$scene/scene.json" \
-    --initialization "$init_root/$scene/da3" --output "$model_root/$scene/da3" \
-    --iterations 30000 --seed 42 --expected-protocol "$config" || return
-  bash --noprofile --norc scripts/run_gpu.sh -- \
-    python scripts/p1_evaluate.py --manifest "$data_root/$scene/scene.json" \
-    --initialization "$init_root/$scene/da3" --model "$model_root/$scene/da3" \
-    --split test --iteration 30000 || return
-}
-run_da3 re10k-1 data/part1-re10k-v2 initialization/part1-da3-ray-v1 \
-  outputs/part1-da3-ray-v1 configs/part1-da3-ray-protocol.json middle &&
-run_da3 waymo-405841 data/part1-waymo-v3 initialization/part1-da3-ray-v1 \
-  outputs/part1-da3-ray-v1 configs/part1-da3-ray-protocol.json middle &&
-run_da3 dl3dv-2 data/part1-dl3dv-v2 initialization/part1-da3-ray-v1 \
-  outputs/part1-da3-ray-v1 configs/part1-da3-ray-protocol.json middle &&
-run_da3 mip360-counter data/part1-mip360-v1 initialization/part1-mip360-ray-v1 \
-  outputs/part1-mip360-ray-v1 configs/part1-mip360-v1.json saddle_balanced &&
-run_da3 mip360-stump data/part1-mip360-v1 initialization/part1-mip360-ray-v1 \
-  outputs/part1-mip360-ray-v1 configs/part1-mip360-v1.json saddle_balanced
-```
-
-运行期间保存预测相机/点云、1k/3k/7k/15k/30k 检查点、高斯点云、训练曲线和最终逐图测试指标。课程三场景记录验证指标；Counter/Stump 的验证集为空，对应指标为空值，不代入测试分数。此处保持前台执行；如需后台长作业，应将整个 guard 连同日志一起托管，不能在 guard 内分离 GPU 子进程。
-
-## 5. VGGT reference-K 诊断
-
-完成原 Re10k VGGT 的 30k 基线后，使用 [`part1-camera-depth-oracle-v1.json`](../configs/part1-camera-depth-oracle-v1.json)。脚本按原每帧点块恢复原 100k 样本的源像素和 camera-z 深度，再用参考训练 K 与原预测位姿反投影。从 3DGS 第 0 步起，相机与点云就是一致的；RGB、采样身份和数量保持一致，XYZ 随 K 改变。深度仍是原 VGGT 的预测，没有重新条件化网络。
-
-公开脚本仅保留两个条件：`pred-k-pred-pose` 用于数值一致性校验并复用原始基线，`ref-k-pred-pose` 进行新的 30k 训练。每个条件采用正常的相机/点云联合尺度规范化与 train-only Sim(3) 评估；不固定原来的评价映射或训练 extent。这是参考内参辅助的完整管线诊断，不加入未知相机主表，也不保证上界。
-
-```bash
-CUDA_VISIBLE_DEVICES= python scripts/p1_camera_depth_oracle.py prepare \
-  --config configs/part1-camera-depth-oracle-v1.json
-CUDA_VISIBLE_DEVICES= python scripts/p1_camera_depth_oracle.py audit \
-  --config configs/part1-camera-depth-oracle-v1.json
-bash --noprofile --norc scripts/run_gpu.sh -- \
-  python scripts/p1_train.py \
-  --manifest data/part1-re10k-v2/re10k-1/scene.json \
-  --initialization initialization/part1-camera-depth-oracle-v1/re10k-1/ref-k-pred-pose \
-  --output outputs/part1-camera-depth-oracle-v1/re10k-1/ref-k-pred-pose \
-  --iterations 30000 --seed 42 --expected-protocol configs/part1-camera-depth-oracle-v1.json
-bash --noprofile --norc scripts/run_gpu.sh -- \
-  python scripts/p1_evaluate.py \
-  --manifest data/part1-re10k-v2/re10k-1/scene.json \
-  --initialization initialization/part1-camera-depth-oracle-v1/re10k-1/ref-k-pred-pose \
-  --model outputs/part1-camera-depth-oracle-v1/re10k-1/ref-k-pred-pose \
-  --split test --iteration 30000
-```
-
-源深度由 float32 PLY 恢复，继承其导出舍入；脚本检查源像素网格、原控制回投一致性与重新投影误差。无需新的模型推理。不能只换训练相机而沿用与之不一致的固定点云来复现这一诊断。
-
-## 6. 汇总与公开图表
-
-20 组主实验与单独 K 诊断的公开图表可以直接从已发布轻量数据重画，无需模型、原始数据、网络或 GPU：
-
-```bash
-CUDA_VISIBLE_DEVICES= python scripts/p1_publication_extended.py \
-  --output-root outputs/part1-extended-figure-reproduction
-```
-
-该入口读取 `part1/results/extended/public_data.json`，重画 8 张图并输出 5 张 CSV；已保存的渲染拼图继续使用公开 PNG，不重新渲染或训练。图表重画不构成一次独立实验或新的测速。
-
-`--source-root /path/to/full/project` 是维护者从完整内部归档刷新公开素材的入口。它依赖未随仓库分发的 `outputs/part1-da3-comparison/summary.json`、`outputs/part1-mip360-comparison/summary.json`，以及其中登记的全部正式运行产物和已有评估 PNG；上述运行命令不会自动生成这两份汇总。普通读者重画本次公开图表时使用默认数据或显式 `--data part1/results/extended/public_data.json`；独立重跑得到的新成绩应从各运行的指标文件读取。
-
-以下保留的 `p1_report.py` 命令汇总最初三方法 × 三课程场景，不包括新增 DA3/Mip360。全部正式运行的原始指标都在各输出目录的 `evaluation/test_30000/metrics.json`；训练是否完成以 `training_status.json` 为准。
-
-从完成的运行产物生成报告（CPU）：
+完成以上数据、权重和源码准备后，先生成当前工作区的配方核对文件。该 CPU 步骤将公开的固定设置与当前数据清单绑定，用于运行前核对。
 
 ```bash
 source scripts/activate.sh
-export CUDA_VISIBLE_DEVICES=
+CUDA_VISIBLE_DEVICES= python scripts/p1_budget15_prepare_recipes.py \
+  --config configs/part1-budget15-v1.json \
+  --template configs/part1-budget15-recipe-reference.json \
+  --output-root configs/part1-budget15-reference
 
-python scripts/p1_report.py --root "$P4_ROOT" --scenes re10k-1 \
-  --data-root data/part1-re10k-v2 --initialization-root initialization/part1-re10k-v2 \
-  --model-root outputs/part1-re10k-v2 --report-root outputs/part1-re10k-v2/report
+CUDA_VISIBLE_DEVICES= python scripts/p1_budget15_batch.py \
+  --config configs/part1-budget15-v1.json --run-id budget15-reproduction \
+  --shard-count 1 --shard-index 0 --gpu auto --dry-run
 
-python scripts/p1_report.py --root "$P4_ROOT" --scenes waymo-405841 \
-  --data-root data/part1-waymo-v3 --initialization-root initialization/part1-waymo-v2 \
-  --model-root outputs/part1-waymo-v3 --report-root outputs/part1-waymo-v3/report
-
-python scripts/p1_report.py --root "$P4_ROOT" --scenes dl3dv-2 \
-  --data-root data/part1-dl3dv-v2 --initialization-root initialization/part1-dl3dv-v2 \
-  --model-root outputs/part1-dl3dv-v2 --report-root outputs/part1-dl3dv-v2/report
-
-python scripts/p1_publication_figures.py --root "$P4_ROOT" --out part1/results
+# 核对计划与输入后，去掉 --dry-run 执行；GPU 操作由批次逐项调用 guard。
 ```
 
-只想复算已发布的指标、曲线与相机图，无需数据、GPU或权重，可以使用公开的轻量作图数据：
+上例在一张空闲 GPU 上依次运行全部 12 组。具备两张可用空闲卡时，可由 `CUDA_VISIBLE_DEVICES= python scripts/p1_budget15_launch.py --run-id reproduction-15k` 启动两个分片。双卡入口默认使用 GPU 0、1；其他卡号可分别通过 batch 的 `--shard-count 2`、`--shard-index 0` 或 `1` 和 `--gpu` 指定。不要同时启动单卡和双卡批次。公开批次包含三个课程场景的 12 组主实验。
+
+输出写入 `initialization/part1-runtime15-v1` 和 `outputs/part1-runtime15-v1`，拒绝覆盖已存在的阶段目录。中断后先检查状态和日志，只有核查通过的完成项才可在显式 `--resume` 时跳过。批次检查环境、完整配方与数据划分，不允许静默变更设置。
+
+训练结果包括 `point_cloud/iteration_N` 的八个模型、`validation/iteration_N.json`、三组固定验证视角图、`training_curve.jsonl`、`best_validation.json`、`checkpoint_runtime.json` 和 `runtime.json`。后者将 `gs_seconds`、`intermediate_save_seconds`、`final_save_seconds` 和 `excluded_diagnostics_seconds` 分开，四项合计与训练墙钟闭合。测试指标在 `evaluation/test_N/metrics.json`。
+
+## 5 两个补充部分
+
+Mip360 评估 Counter/Stump 各四方法的 15k 模型，评估时指定 `--iteration 15000`，仅用于质量比较。
+
+参考内参诊断比较 Re10k 的预测 K + 预测位姿，以及参考 K + 预测位姿，两组均评估 15k 检查点。参考 K 在训练前用于反投影预测深度，生成一致点云；深度网络没有加入参考相机条件。
+
+这两部分使用已保存的 15k 模型，来源见公开 `public_data.json` 的 `source_paths`。模型本体不随 Git 分发；公开批次默认运行 12 组主实验，补充部分不纳入统一计时和八节点曲线。
+
+## 6 从结果生成图表
+
+完成公开配置的 12 组主实验后，可直接生成主结果图表：
 
 ```bash
-CUDA_VISIBLE_DEVICES= python scripts/p1_publication_figures.py \
-  --from-data part1/results/metrics/publication_data.json \
-  --out outputs/part1-figure-reproduction
+CUDA_VISIBLE_DEVICES= python scripts/p1_budget15_report.py \
+  --source-root . --config configs/part1-budget15-v1.json --main-only \
+  --output-root outputs/part1-budget15-report-main
 ```
 
-这条命令复画已有实验数据，不是重新训练或独立复现实验成绩。表中的运行时间来自实际实验，换一台机器重画不会产生新的测速结果。
+该命令检查 12 组训练与测试、96 个验证节点和计时记录，生成主实验图、`main_summary.csv`、`validation.csv` 与 `public_data.json`。
 
-需要从已完成的模型重建精选渲染、初始点云和阶段图时，执行：
+仅重画数值图无需 GPU、原始图像或模型：
 
 ```bash
-CUDA_VISIBLE_DEVICES= python scripts/p1_export_publication.py --mode cpu
-bash --noprofile --norc scripts/run_gpu.sh -- \
-  python scripts/p1_export_publication.py --mode render
-CUDA_VISIBLE_DEVICES= python scripts/p1_publication_visuals.py --root . \
-  --assets outputs/part1-publication-assets --out part1/results/figures
+CUDA_VISIBLE_DEVICES= python scripts/p1_budget15_report.py \
+  --redraw-public-data part1/results/budget15/public_data.json \
+  --output-root outputs/part1-budget15-redraw
 ```
 
-第二步只读取已保存的 1k / 7k / 30k 模型，渲染固定验证视角，不重新训练。生成阶段图需要保留对应的点云与 SH 阶数元数据。
+这会重画指标、耗时、验证曲线和相机误差等数值图。公开的渲染拼图直接读取 `part1/results/budget15/renders/`、`stages/` 与参考 K 图；重画图表不构成新训练或新的测速。
 
-CPU 检查可运行：
+拥有完整实验产物时，可使用 [完整结果配置](../configs/part1-budget15-experiment.json) 生成整套报告，其中包括十项补充评估：
 
 ```bash
-CUDA_VISIBLE_DEVICES= python -m unittest discover -s tests -p 'test_*.py'
+CUDA_VISIBLE_DEVICES= python scripts/p1_budget15_report.py \
+  --source-root "$P4_ROOT" --config configs/part1-budget15-experiment.json \
+  --output-root outputs/part1-budget15-report
 ```
 
-数值可能随 GPU、底层库和并行运算产生小幅差异；固定 seed 不保证逐比特相同。不要根据测试集结果修改参数、重新分组或挑选检查点。若输入计数、内容、环境或参考约定不一致，应先定位差异，再报告新的实验条件。
+配置记录设置与来源路径，完整报告需要 12 组主实验、8 个 Mip360 模型与两组参考 K 结果。脚本核对训练设置、指标均值、八个验证节点与计时，再用已保存的 PNG 制作渲染图。
 
-第三方源码、权重许可与论文引用见 [third-party.md](third-party.md)。
+针对本次改动的 CPU 检查：
+
+```bash
+CUDA_VISIBLE_DEVICES= python -m unittest discover -s tests -p 'test_p1_budget15*.py'
+```
+
+第三方代码、模型、数据与引用见 [third-party.md](third-party.md)。

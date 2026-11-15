@@ -1,30 +1,18 @@
-# Part 1 结果与视频素材
+# Part 1 结果与展示素材
 
-主结果按 [Part 1 正文](../README.md) 的七节顺序解读；[视频提纲](../video-plan.md) 标明每段对应的素材。
+当前正文使用 [budget15](budget15/) 的结果。主比较为三个课程场景 × 四方法的 12 组 15k 训练，另有 Mip360 质量补充与 VGGT 参考内参诊断。
 
-## 当前主结果：五场景、四路线
+| 内容 | 素材 |
+| --- | --- |
+| 主实验数字与来源 | [main_summary.csv](budget15/main_summary.csv)、[public_data.json](budget15/public_data.json) |
+| 初始化与完整重建耗时 | [runtime_15k.png](budget15/runtime_15k.png) |
+| 到验证最佳节点的时间 | [time_to_validation_best.png](budget15/time_to_validation_best.png) |
+| 固定 15k 测试质量 | [quality_15k.png](budget15/quality_15k.png)、[同视角与裁剪](budget15/renders/) |
+| 收敛和检查点选择 | [步数曲线](budget15/validation_steps.png)、[时间曲线](budget15/validation_time.png)、[节点表](budget15/validation.csv)、[验证选择与15k](budget15/selected_vs_15k.png)、[阶段图](budget15/stages/) |
+| 主场景相机误差 | [camera_errors.png](budget15/camera_errors.png) |
+| Mip360 简短补充 | [mip360_quality_15k.png](budget15/mip360_quality_15k.png)、[mip360_summary.csv](budget15/mip360_summary.csv) |
+| 独立参考 K 诊断 | [reference_k_15k.png](budget15/reference_k_15k.png)、[reference_k_summary.csv](budget15/reference_k_summary.csv) |
 
-[extended](extended/) 收录 20 组默认路线的正式 30k 测试结果，以及单独的 Re10k VGGT 参考内参诊断。
+`public_data.json` 记录实际指标、曲线节点和选图信息。完整渲染图与中心裁剪采用同一固定选图规则；阶段图使用同一验证视角，供观察优化过程。
 
-| 正文位置 | 素材 | 内容 |
-| --- | --- | --- |
-| 1–3：配置、耗时、最终质量 | [summary.csv](extended/summary.csv)、[public_data.json](extended/public_data.json) | 20 组数值、相机偏差、曲线节点与展示视图记录 |
-| 2：耗时 | [main_time.png](extended/main_time.png) | 初始化、3DGS 训练及其合计；不包含最终测试评估 |
-| 3：最终质量 | [main_quality.png](extended/main_quality.png)、[renders](extended/renders/) | PSNR / SSIM / LPIPS-VGG；固定首张测试视图及统一中心裁剪 |
-| 4：课程场景收敛 | [按步数](extended/course_validation_steps.png)、[按累计时间](extended/course_validation_time.png)、[CSV](extended/course_validation.csv) | 四路线的真实验证节点，累计时间为初始化加训练、不含验证耗时；与第 2 节总耗时口径不同 |
-| 4：Mip360 优化过程 | [训练 loss](extended/mip360_training_loss.png)、[CSV](extended/mip360_training.csv) | 无验证集；训练 loss 不代表留出视角质量 |
-| 5：相机诊断 | [main_camera_errors.png](extended/main_camera_errors.png) | 焦距相对偏差、旋转角差、归一化相机中心 RMSE |
-| 6：参考内参诊断 | [两组指标](extended/k_only_metrics.png)、[验证曲线](extended/k_only_validation.png)、[同视角渲染](extended/renders/k_only_re10k-1.png)、[CSV](extended/k_only.csv) | 原 VGGT 与参考 K + 原预测位姿；重新反投影点云后从零训练 |
-
-预览来自已有评估输出，单视图宽度为 `min(640, 原图宽度)`；中心裁剪也在预览上完成。图像展示分辨率不改变原训练和指标计算分辨率。素材选取与来源视图记录在 `public_data.json`，数值图可用 [重绘脚本](../../scripts/p1_publication_extended.py) 从公开 JSON 生成，具体命令见 [复现说明](../../docs/part1-reproduction.md)。
-
-## 保留的课程三路线补充素材
-
-以下目录是最初三个课程场景 × COLMAP / VGGT / Omega 的精选结果，仍保留供引用，**不包含 DA3 或 Mip360**。需要四路线主结论时，以 `extended` 和正文为准。
-
-- [figures](figures/)：同视角多阶段渲染、误差图与初始点云。`visual_*_stages.png` 为同一验证视角的 1k / 7k / 30k，仅覆盖上述三路线。
-- [curves](curves/)：原三路线验证与高斯数量曲线。
-- [cameras](cameras/)：原三路线的相机汇总与逐帧偏差。
-- [metrics](metrics/)：原九组数值及其作图数据。
-
-参考相机的来源和局限见 [数据说明](../../docs/part1-data.md)。正式测试、训练诊断和参考内参辅助实验分别解释，不混为同一种默认路线结果。
+返回 [Part 1 正文](../README.md) 或 [视频提纲](../video-plan.md)。

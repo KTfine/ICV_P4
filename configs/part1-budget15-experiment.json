@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-15",
+  "experiment_id": "part1-runtime15-v1",
+  "purpose": "Fresh 15k Part1 main comparison and unified runtime: three course scenes, four default methods, one initialization and training each. Eight validation/model checkpoints; fixed15k final test plus validation-selected checkpoint test. Mip360 reuse handled separately. Publish after all results verified; retain all previous outputs pending user review.",
+  "methods": [
+    "colmap",
+    "vggt",
+    "omega",
+    "da3"
+  ],
+  "initializer_repetitions": 1,
+  "training_repetitions": 1,
+  "training_initialization_repeat": 0,
+  "seed": 42,
+  "iterations": 15000,
+  "max_points": 100000,
+  "confidence_drop": 0.2,
+  "initialization_root": "initialization/part1-runtime15-v1",
+  "model_root": "outputs/part1-runtime15-v1",
+  "resources": {
+    "max_concurrent_gpu_jobs": 2,
+    "gpu": "explicit_per_worker",
+    "cpu_threads": 4,
+    "minimum_free_gib": 20,
+    "settle_seconds": 5
+  },
+  "measurement_policy": {
+    "initialization": "Same p1_runtime_initialize.py synchronized ready-environment clock. Fresh model/algorithm load through camera and point export; one measurement, no mean or median.",
+    "training": "Training inputs/Gaussian construction plus full optimization, excluding validation, logs and intermediate model export.",
+    "final_save": "Final15k renderable model export separately timed and included in usable-model total.",
+    "intermediate_save": "Save all eight renderable model states; intermediate exports separately timed and excluded from core.",
+    "total": "The one paired initialization + complete15k GS + final15k model save.",
+    "best_validation": "Earliest maximum validation PSNR among the eight fixed nodes, selected after full15k training. Report cumulative core time at that node; not an early-stopping runtime claim. Test is never used for selection.",
+    "schedule": "Preserve original position_lr_max_steps=30000 and densify_until_iter=15000; only maximum executed steps and validation/save nodes change.",
+    "cache": "Fresh process/model; operating-system file cache not flushed.",
+    "scheduling": "At most two explicitly assigned idle GPUs, unchanged guard per foreground task. Fixed5s settling gap after successful tasks before next guard; no bypass or automatic retry of guard refusals."
+  },
+  "scenes": [
+    {
+      "scene": "re10k-1",
+      "manifest": "data/part1-re10k-v2/re10k-1/scene.json",
+      "expected_protocol": "configs/part1-budget15-re10k.json",
+      "baseline_protocols": {
+        "colmap": "outputs/part1-re10k-v2/re10k-1/colmap/training_protocol.json",
+        "vggt": "outputs/part1-re10k-v2/re10k-1/vggt/training_protocol.json",
+        "omega": "outputs/part1-re10k-v2/re10k-1/omega/training_protocol.json",
+        "da3": "outputs/part1-da3-ray-v1/re10k-1/da3/training_protocol.json"
+      },
+      "counts": {
+        "train": 185,
+        "val": 28,
+        "test": 28
+      },
+      "colmap_matching": "sequential",
+      "loop_endpoints": 0,
+      "da3_ref_view_strategy": "middle",
+      "baseline_expected_protocol": "configs/part1-re10k-v2.json"
+    },
+    {
+      "scene": "dl3dv-2",
+      "manifest": "data/part1-dl3dv-v2/dl3dv-2/scene.json",
+      "expected_protocol": "configs/part1-budget15-dl3dv.json",
+      "baseline_protocols": {
+        "colmap": "outputs/part1-dl3dv-v2/dl3dv-2/colmap/training_protocol.json",
+        "vggt": "outputs/part1-dl3dv-v2/dl3dv-2/vggt/training_protocol.json",
+        "omega": "outputs/part1-dl3dv-v2/dl3dv-2/omega/training_protocol.json",
+        "da3": "outputs/part1-da3-ray-v1/dl3dv-2/da3/training_protocol.json"
+      },
+      "counts": {
+        "train": 245,
+        "val": 30,
+        "test": 31
+      },
+      "colmap_matching": "sequential",
+      "loop_endpoints": 10,
+      "da3_ref_view_strategy": "middle",
+      "baseline_expected_protocol": "configs/part1-dl3dv-v2.json"
+    },
+    {
+      "scene": "waymo-405841",
+      "manifest": "data/part1-waymo-v3/waymo-405841/scene.json",
+      "expected_protocol": "configs/part1-budget15-waymo.json",
+      "baseline_protocols": {
+        "colmap": "outputs/part1-waymo-v3/waymo-405841/colmap/training_protocol.json",
+        "vggt": "outputs/part1-waymo-v3/waymo-405841/vggt/training_protocol.json",
+        "omega": "outputs/part1-waymo-v3/waymo-405841/omega/training_protocol.json",
+        "da3": "outputs/part1-da3-ray-v1/waymo-405841/da3/training_protocol.json"
+      },
+      "counts": {
+        "train": 159,
+        "val": 20,
+        "test": 20
+      },
+      "colmap_matching": "sequential",
+      "loop_endpoints": 0,
+      "da3_ref_view_strategy": "middle",
+      "baseline_expected_protocol": "configs/part1-waymo-v3.json"
+    }
+  ],
+  "checkpoints": [
+    1000,
+    3000,
+    5000,
+    7000,
+    9000,
+    11000,
+    13000,
+    15000
+  ],
+  "reuse_evaluations": [
+    {
+      "id": "mip360-counter-colmap-reuse15k",
+      "kind": "mip360-supplement",
+      "scene": "mip360-counter",
+      "method": "colmap",
+      "manifest": "data/part1-mip360-v1/mip360-counter/scene.json",
+      "initialization": "initialization/part1-mip360-v1/mip360-counter/colmap",
+      "model": "outputs/part1-mip360-v1/mip360-counter/colmap",
+      "iteration": 15000
+    },
+    {
+      "id": "mip360-counter-vggt-reuse15k",
+      "kind": "mip360-supplement",
+      "scene": "mip360-counter",
+      "method": "vggt",
+      "manifest": "data/part1-mip360-v1/mip360-counter/scene.json",
+      "initialization": "initialization/part1-mip360-v1/mip360-counter/vggt",
+      "model": "outputs/part1-mip360-v1/mip360-counter/vggt",
+      "iteration": 15000
+    },
+    {
+      "id": "mip360-counter-omega-reuse15k",
+      "kind": "mip360-supplement",
+      "scene": "mip360-counter",
+      "method": "omega",
+      "manifest": "data/part1-mip360-v1/mip360-counter/scene.json",
+      "initialization": "initialization/part1-mip360-v1/mip360-counter/omega",
+      "model": "outputs/part1-mip360-v1/mip360-counter/omega",
+      "iteration": 15000
+    },
+    {
+      "id": "mip360-counter-da3-reuse15k",
+      "kind": "mip360-supplement",
+      "scene": "mip360-counter",
+      "method": "da3",
+      "manifest": "data/part1-mip360-v1/mip360-counter/scene.json",
+      "initialization": "initialization/part1-mip360-ray-v1/mip360-counter/da3",
+      "model": "outputs/part1-mip360-ray-v1/mip360-counter/da3",
+      "iteration": 15000
+    },
+    {
+      "id": "mip360-stump-colmap-reuse15k",
+      "kind": "mip360-supplement",
+      "scene": "mip360-stump",
+      "method": "colmap",
+      "manifest": "data/part1-mip360-v1/mip360-stump/scene.json",
+      "initialization": "initialization/part1-mip360-v1/mip360-stump/colmap",
+      "model": "outputs/part1-mip360-v1/mip360-stump/colmap",
+      "iteration": 15000
+    },
+    {
+      "id": "mip360-stump-vggt-reuse15k",
+      "kind": "mip360-supplement",
+      "scene": "mip360-stump",
+      "method": "vggt",
+      "manifest": "data/part1-mip360-v1/mip360-stump/scene.json",
+      "initialization": "initialization/part1-mip360-v1/mip360-stump/vggt",
+      "model": "outputs/part1-mip360-v1/mip360-stump/vggt",
+      "iteration": 15000
+    },
+    {
+      "id": "mip360-stump-omega-reuse15k",
+      "kind": "mip360-supplement",
+      "scene": "mip360-stump",
+      "method": "omega",
+      "manifest": "data/part1-mip360-v1/mip360-stump/scene.json",
+      "initialization": "initialization/part1-mip360-v1/mip360-stump/omega",
+      "model": "outputs/part1-mip360-v1/mip360-stump/omega",
+      "iteration": 15000
+    },
+    {
+      "id": "mip360-stump-da3-reuse15k",
+      "kind": "mip360-supplement",
+      "scene": "mip360-stump",
+      "method": "da3",
+      "manifest": "data/part1-mip360-v1/mip360-stump/scene.json",
+      "initialization": "initialization/part1-mip360-ray-v1/mip360-stump/da3",
+      "model": "outputs/part1-mip360-ray-v1/mip360-stump/da3",
+      "iteration": 15000
+    },
+    {
+      "id": "re10k-vggt-pred-k-pred-pose-reuse15k",
+      "kind": "reference-k-diagnostic",
+      "condition": "pred-k-pred-pose",
+      "scene": "re10k-1",
+      "method": "vggt",
+      "manifest": "data/part1-re10k-v2/re10k-1/scene.json",
+      "initialization": "initialization/part1-re10k-v2/re10k-1/vggt",
+      "model": "outputs/part1-re10k-v2/re10k-1/vggt",
+      "iteration": 15000
+    },
+    {
+      "id": "re10k-vggt-ref-k-pred-pose-reuse15k",
+      "kind": "reference-k-diagnostic",
+      "condition": "ref-k-pred-pose",
+      "scene": "re10k-1",
+      "method": "vggt-camera-depth-oracle",
+      "manifest": "data/part1-re10k-v2/re10k-1/scene.json",
+      "initialization": "initialization/part1-camera-depth-oracle-v1/re10k-1/ref-k-pred-pose",
+      "model": "outputs/part1-camera-depth-oracle-v1/re10k-1/ref-k-pred-pose",
+      "iteration": 15000,
+      "display_method": "vggt"
+    }
+  ]
+}

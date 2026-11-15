@@ -1,0 +1,3429 @@
+{
+  "schema_version": 1,
+  "scope": "complete",
+  "iterations": 15000,
+  "checkpoints": [
+    1000,
+    3000,
+    5000,
+    7000,
+    9000,
+    11000,
+    13000,
+    15000
+  ],
+  "runs": [
+    {
+      "scene": "re10k-1",
+      "method": "colmap",
+      "iterations": 15000,
+      "seed": 42,
+      "initialization_seconds": 54.42692424822599,
+      "initialization_raw_seconds": 54.42692424822599,
+      "initialization_input_plan_excluded_seconds": 0.0,
+      "initialization_excluded_diagnostics_seconds": 0.023997819982469082,
+      "gs_seconds": 160.42073221877217,
+      "final_save_seconds": 2.193553840275854,
+      "intermediate_save_seconds": 12.541668517980725,
+      "diagnostics_seconds": 1.8352979281917214,
+      "total_seconds": 217.041210307274,
+      "best_validation_iteration": 7000,
+      "best_validation_psnr": 16.704778126307897,
+      "validation_psnr_15000": 16.636237927845546,
+      "best_validation_gs_seconds": 64.44247211236507,
+      "best_validation_gain": 0.06854019846235104,
+      "initial_points": 1592,
+      "final_gaussians": 386103,
+      "test_view_count": 28,
+      "gpu_uuid": "GPU-a2fff608-c42e-56d0-b94c-5bc755107a2e",
+      "gpu_name": "NVIDIA RTX A6000",
+      "source_paths": {
+        "manifest": "data/part1-re10k-v2/re10k-1/scene.json",
+        "initialization": "initialization/part1-runtime15-v1/re10k-1/colmap/repeat_00",
+        "model": "outputs/part1-runtime15-v1/re10k-1/colmap/repeat_00",
+        "final_metrics": "outputs/part1-runtime15-v1/re10k-1/colmap/repeat_00/evaluation/test_15000/metrics.json",
+        "best_metrics": "outputs/part1-runtime15-v1/re10k-1/colmap/repeat_00/evaluation/test_7000/metrics.json"
+      },
+      "test_psnr": 16.739098072052002,
+      "test_ssim": 0.6242557849202838,
+      "test_lpips_vgg": 0.13993271041129315,
+      "best_test_psnr": 16.80052379199437,
+      "best_test_ssim": 0.627006824527468,
+      "best_test_lpips_vgg": 0.1464858398373638,
+      "nate_percent": 0.8874703660858224,
+      "rotation_mean_deg": 0.5994668990239979,
+      "focal_mean_absolute_relative_error_percent": 1.7719421248808764
+    },
+    {
+      "scene": "re10k-1",
+      "method": "vggt",
+      "iterations": 15000,
+      "seed": 42,
+      "initialization_seconds": 89.04950073035434,
+      "initialization_raw_seconds": 89.51400091825053,
+      "initialization_input_plan_excluded_seconds": 0.4645001878961921,
+      "initialization_excluded_diagnostics_seconds": 2.779271866660565,
+      "gs_seconds": 243.35201636934653,
+      "final_save_seconds": 4.184770596213639,
+      "intermediate_save_seconds": 22.873534441459924,
+      "diagnostics_seconds": 2.409807237330824,
+      "total_seconds": 336.5862876959145,
+      "best_validation_iteration": 11000,
+      "best_validation_psnr": 11.382650136947632,
+      "validation_psnr_15000": 11.35167908668518,
+      "best_validation_gs_seconds": 164.96954373596236,
+      "best_validation_gain": 0.030971050262451172,
+      "initial_points": 100000,
+      "final_gaussians": 723565,
+      "test_view_count": 28,
+      "gpu_uuid": "GPU-2fa35c1c-6a5b-8ed4-cdbc-c4986df6245d",
+      "gpu_name": "NVIDIA RTX A6000",
+      "source_paths": {
+        "manifest": "data/part1-re10k-v2/re10k-1/scene.json",
+        "initialization": "initialization/part1-runtime15-v1/re10k-1/vggt/repeat_00",
+        "model": "outputs/part1-runtime15-v1/re10k-1/vggt/repeat_00",
+        "final_metrics": "outputs/part1-runtime15-v1/re10k-1/vggt/repeat_00/evaluation/test_15000/metrics.json",
+        "best_metrics": "outputs/part1-runtime15-v1/re10k-1/vggt/repeat_00/evaluation/test_11000/metrics.json"
+      },
+      "test_psnr": 11.367103202002388,
+      "test_ssim": 0.31745273619890213,
+      "test_lpips_vgg": 0.4972735749823706,
+      "best_test_psnr": 11.399022953850883,
+      "best_test_ssim": 0.31853907236031126,
+      "best_test_lpips_vgg": 0.49797425525529043,
+      "nate_percent": 3.644276682530676,
+      "rotation_mean_deg": 3.9630714663476474,
+      "focal_mean_absolute_relative_error_percent": 20.22023593866314
+    },
+    {
+      "scene": "re10k-1",
+      "method": "omega",
+      "iterations": 15000,
+      "seed": 42,
+      "initialization_seconds": 36.8196027954109,
+      "initialization_raw_seconds": 36.8196027954109,
+      "initialization_input_plan_excluded_seconds": 0.0,
+      "initialization_excluded_diagnostics_seconds": 0.021902323700487614,
+      "gs_seconds": 203.95721626188606,
+      "final_save_seconds": 2.982301133684814,
+      "intermediate_save_seconds": 17.658062123227865,
+      "diagnostics_seconds": 1.9948562090285122,
+      "total_seconds": 243.75912019098178,
+      "best_validation_iteration": 15000,
+      "best_validation_psnr": 19.185291937419347,
+      "validation_psnr_15000": 19.185291937419347,
+      "best_validation_gs_seconds": 203.9541012342088,
+      "best_validation_gain": 0.0,
+      "initial_points": 100000,
+      "final_gaussians": 525874,
+      "test_view_count": 28,
+      "gpu_uuid": "GPU-a2fff608-c42e-56d0-b94c-5bc755107a2e",
+      "gpu_name": "NVIDIA RTX A6000",
+      "source_paths": {
+        "manifest": "data/part1-re10k-v2/re10k-1/scene.json",
+        "initialization": "initialization/part1-runtime15-v1/re10k-1/omega/repeat_00",
+        "model": "outputs/part1-runtime15-v1/re10k-1/omega/repeat_00",
+        "final_metrics": "outputs/part1-runtime15-v1/re10k-1/omega/repeat_00/evaluation/test_15000/metrics.json",
+        "best_metrics": "outputs/part1-runtime15-v1/re10k-1/omega/repeat_00/evaluation/test_15000/metrics.json"
+      },
+      "test_psnr": 18.980323757444108,
+      "test_ssim": 0.6871226940836225,
+      "test_lpips_vgg": 0.11434286806200232,
+      "best_test_psnr": 18.980323757444108,
+      "best_test_ssim": 0.6871226940836225,
+      "best_test_lpips_vgg": 0.11434286806200232,
+      "nate_percent": 0.8201282312937912,
+      "rotation_mean_deg": 0.8790321589693673,
+      "focal_mean_absolute_relative_error_percent": 0.18228408304997906
+    },
+    {
+      "scene": "re10k-1",
+      "method": "da3",
+      "iterations": 15000,
+      "seed": 42,
+      "initialization_seconds": 80.59006995614618,
+      "initialization_raw_seconds": 80.59006995614618,
+      "initialization_input_plan_excluded_seconds": 0.0,
+      "initialization_excluded_diagnostics_seconds": 0.021145646926015615,
+      "gs_seconds": 203.0255584246479,
+      "final_save_seconds": 3.0354105099104345,
+      "intermediate_save_seconds": 18.15041884733364,
+      "diagnostics_seconds": 1.951473402325064,
+      "total_seconds": 286.6510388907045,
+      "best_validation_iteration": 11000,
+      "best_validation_psnr": 14.425566877637591,
+      "validation_psnr_15000": 14.423496450696673,
+      "best_validation_gs_seconds": 140.1828101174906,
+      "best_validation_gain": 0.0020704269409179688,
+      "initial_points": 100000,
+      "final_gaussians": 546715,
+      "test_view_count": 28,
+      "gpu_uuid": "GPU-2fa35c1c-6a5b-8ed4-cdbc-c4986df6245d",
+      "gpu_name": "NVIDIA RTX A6000",
+      "source_paths": {
+        "manifest": "data/part1-re10k-v2/re10k-1/scene.json",
+        "initialization": "initialization/part1-runtime15-v1/re10k-1/da3/repeat_00",
+        "model": "outputs/part1-runtime15-v1/re10k-1/da3/repeat_00",
+        "final_metrics": "outputs/part1-runtime15-v1/re10k-1/da3/repeat_00/evaluation/test_15000/metrics.json",
+        "best_metrics": "outputs/part1-runtime15-v1/re10k-1/da3/repeat_00/evaluation/test_11000/metrics.json"
+      },
+      "test_psnr": 14.436353138514928,
+      "test_ssim": 0.49417668261698317,
+      "test_lpips_vgg": 0.23041494031037604,
+      "best_test_psnr": 14.438719749450684,
+      "best_test_ssim": 0.49345589322703226,
+      "best_test_lpips_vgg": 0.2326767955507551,
+      "nate_percent": 2.0255048330417793,
+      "rotation_mean_deg": 0.33324830517554943,
+      "focal_mean_absolute_relative_error_percent": 4.931590313786885
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "colmap",
+      "iterations": 15000,
+      "seed": 42,
+      "initialization_seconds": 30.124299495946616,
+      "initialization_raw_seconds": 30.124299495946616,
+      "initialization_input_plan_excluded_seconds": 0.0,
+      "initialization_excluded_diagnostics_seconds": 0.031551009975373745,
+      "gs_seconds": 162.02489843592048,
+      "final_save_seconds": 2.9064503461122513,
+      "intermediate_save_seconds": 14.115677678957582,
+      "diagnostics_seconds": 1.8718020031228662,
+      "total_seconds": 195.05564827797934,
+      "best_validation_iteration": 3000,
+      "best_validation_psnr": 24.11433022816976,
+      "validation_psnr_15000": 23.816008885701496,
+      "best_validation_gs_seconds": 20.793036792892963,
+      "best_validation_gain": 0.29832134246826314,
+      "initial_points": 4728,
+      "final_gaussians": 515500,
+      "test_view_count": 31,
+      "gpu_uuid": "GPU-a2fff608-c42e-56d0-b94c-5bc755107a2e",
+      "gpu_name": "NVIDIA RTX A6000",
+      "source_paths": {
+        "manifest": "data/part1-dl3dv-v2/dl3dv-2/scene.json",
+        "initialization": "initialization/part1-runtime15-v1/dl3dv-2/colmap/repeat_00",
+        "model": "outputs/part1-runtime15-v1/dl3dv-2/colmap/repeat_00",
+        "final_metrics": "outputs/part1-runtime15-v1/dl3dv-2/colmap/repeat_00/evaluation/test_15000/metrics.json",
+        "best_metrics": "outputs/part1-runtime15-v1/dl3dv-2/colmap/repeat_00/evaluation/test_3000/metrics.json"
+      },
+      "test_psnr": 23.75436795142389,
+      "test_ssim": 0.7795433901971386,
+      "test_lpips_vgg": 0.1435904716772418,
+      "best_test_psnr": 24.143040195588142,
+      "best_test_ssim": 0.7901136125287702,
+      "best_test_lpips_vgg": 0.18634176951262257,
+      "nate_percent": 0.34665005417825057,
+      "rotation_mean_deg": 0.277468092584069,
+      "focal_mean_absolute_relative_error_percent": 0.976520864844477
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "vggt",
+      "iterations": 15000,
+      "seed": 42,
+      "initialization_seconds": 146.40571085875854,
+      "initialization_raw_seconds": 146.88843251485378,
+      "initialization_input_plan_excluded_seconds": 0.48272165609523654,
+      "initialization_excluded_diagnostics_seconds": 3.6022151550278068,
+      "gs_seconds": 205.53380134003237,
+      "final_save_seconds": 3.963643108960241,
+      "intermediate_save_seconds": 20.27221719082445,
+      "diagnostics_seconds": 2.1626650881953537,
+      "total_seconds": 355.90315530775115,
+      "best_validation_iteration": 1000,
+      "best_validation_psnr": 19.578831926981607,
+      "validation_psnr_15000": 19.480941836039225,
+      "best_validation_gs_seconds": 9.235434985719621,
+      "best_validation_gain": 0.0978900909423821,
+      "initial_points": 100000,
+      "final_gaussians": 695502,
+      "test_view_count": 31,
+      "gpu_uuid": "GPU-2fa35c1c-6a5b-8ed4-cdbc-c4986df6245d",
+      "gpu_name": "NVIDIA RTX A6000",
+      "source_paths": {
+        "manifest": "data/part1-dl3dv-v2/dl3dv-2/scene.json",
+        "initialization": "initialization/part1-runtime15-v1/dl3dv-2/vggt/repeat_00",
+        "model": "outputs/part1-runtime15-v1/dl3dv-2/vggt/repeat_00",
+        "final_metrics": "outputs/part1-runtime15-v1/dl3dv-2/vggt/repeat_00/evaluation/test_15000/metrics.json",
+        "best_metrics": "outputs/part1-runtime15-v1/dl3dv-2/vggt/repeat_00/evaluation/test_1000/metrics.json"
+      },
+      "test_psnr": 19.489336382958196,
+      "test_ssim": 0.5428129540335748,
+      "test_lpips_vgg": 0.20277347728129355,
+      "best_test_psnr": 19.589426471341042,
+      "best_test_ssim": 0.5557889919127187,
+      "best_test_lpips_vgg": 0.29246478215340643,
+      "nate_percent": 0.8383279391398308,
+      "rotation_mean_deg": 0.5403468957075491,
+      "focal_mean_absolute_relative_error_percent": 1.4691859906461358
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "omega",
+      "iterations": 15000,
+      "seed": 42,
+      "initialization_seconds": 49.997800703626126,
+      "initialization_raw_seconds": 49.997800703626126,
+      "initialization_input_plan_excluded_seconds": 0.0,
+      "initialization_excluded_diagnostics_seconds": 0.02853800728917122,
+      "gs_seconds": 204.05935557419434,
+      "final_save_seconds": 3.5106038646772504,
+      "intermediate_save_seconds": 19.3067958811298,
+      "diagnostics_seconds": 2.146930522751063,
+      "total_seconds": 257.5677601424977,
+      "best_validation_iteration": 3000,
+      "best_validation_psnr": 22.449098841349283,
+      "validation_psnr_15000": 21.61526279449463,
+      "best_validation_gs_seconds": 29.343473306391388,
+      "best_validation_gain": 0.8338360468546533,
+      "initial_points": 100000,
+      "final_gaussians": 601179,
+      "test_view_count": 31,
+      "gpu_uuid": "GPU-a2fff608-c42e-56d0-b94c-5bc755107a2e",
+      "gpu_name": "NVIDIA RTX A6000",
+      "source_paths": {
+        "manifest": "data/part1-dl3dv-v2/dl3dv-2/scene.json",
+        "initialization": "initialization/part1-runtime15-v1/dl3dv-2/omega/repeat_00",
+        "model": "outputs/part1-runtime15-v1/dl3dv-2/omega/repeat_00",
+        "final_metrics": "outputs/part1-runtime15-v1/dl3dv-2/omega/repeat_00/evaluation/test_15000/metrics.json",
+        "best_metrics": "outputs/part1-runtime15-v1/dl3dv-2/omega/repeat_00/evaluation/test_3000/metrics.json"
+      },
+      "test_psnr": 21.65573267782888,
+      "test_ssim": 0.7058494014124717,
+      "test_lpips_vgg": 0.14982050320794504,
+      "best_test_psnr": 22.440210403934604,
+      "best_test_ssim": 0.7160196458139727,
+      "best_test_lpips_vgg": 0.14552885197824048,
+      "nate_percent": 0.38975382941671,
+      "rotation_mean_deg": 0.29826187314798985,
+      "focal_mean_absolute_relative_error_percent": 0.7995811965438101
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "da3",
+      "iterations": 15000,
+      "seed": 42,
+      "initialization_seconds": 131.06398200290278,
+      "initialization_raw_seconds": 131.06398200290278,
+      "initialization_input_plan_excluded_seconds": 0.0,
+      "initialization_excluded_diagnostics_seconds": 0.027171863242983818,
+      "gs_seconds": 206.57826354494318,
+      "final_save_seconds": 4.2056272136978805,
+      "intermediate_save_seconds": 21.510842205025256,
+      "diagnostics_seconds": 2.0254086893983185,
+      "total_seconds": 341.84787276154384,
+      "best_validation_iteration": 15000,
+      "best_validation_psnr": 24.14135678609212,
+      "validation_psnr_15000": 24.14135678609212,
+      "best_validation_gs_seconds": 206.57470010919496,
+      "best_validation_gain": 0.0,
+      "initial_points": 100000,
+      "final_gaussians": 736578,
+      "test_view_count": 31,
+      "gpu_uuid": "GPU-2fa35c1c-6a5b-8ed4-cdbc-c4986df6245d",
+      "gpu_name": "NVIDIA RTX A6000",
+      "source_paths": {
+        "manifest": "data/part1-dl3dv-v2/dl3dv-2/scene.json",
+        "initialization": "initialization/part1-runtime15-v1/dl3dv-2/da3/repeat_00",
+        "model": "outputs/part1-runtime15-v1/dl3dv-2/da3/repeat_00",
+        "final_metrics": "outputs/part1-runtime15-v1/dl3dv-2/da3/repeat_00/evaluation/test_15000/metrics.json",
+        "best_metrics": "outputs/part1-runtime15-v1/dl3dv-2/da3/repeat_00/evaluation/test_15000/metrics.json"
+      },
+      "test_psnr": 23.869450415334395,
+      "test_ssim": 0.7741101384162903,
+      "test_lpips_vgg": 0.1743528330999036,
+      "best_test_psnr": 23.869450415334395,
+      "best_test_ssim": 0.7741101384162903,
+      "best_test_lpips_vgg": 0.1743528330999036,
+      "nate_percent": 0.46186020691476826,
+      "rotation_mean_deg": 0.31472667642231456,
+      "focal_mean_absolute_relative_error_percent": 0.5077825984982103
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "colmap",
+      "iterations": 15000,
+      "seed": 42,
+      "initialization_seconds": 272.62299480475485,
+      "initialization_raw_seconds": 272.62299480475485,
+      "initialization_input_plan_excluded_seconds": 0.0,
+      "initialization_excluded_diagnostics_seconds": 0.02022715751081705,
+      "gs_seconds": 1552.1419301587157,
+      "final_save_seconds": 7.1228049751371145,
+      "intermediate_save_seconds": 26.749371484387666,
+      "diagnostics_seconds": 41.12711768876761,
+      "total_seconds": 1831.8877299386077,
+      "best_validation_iteration": 3000,
+      "best_validation_psnr": 21.442831611633302,
+      "validation_psnr_15000": 21.177546977996826,
+      "best_validation_gs_seconds": 204.10623692022637,
+      "best_validation_gain": 0.26528463363647603,
+      "initial_points": 38008,
+      "final_gaussians": 1236948,
+      "test_view_count": 20,
+      "gpu_uuid": "GPU-a2fff608-c42e-56d0-b94c-5bc755107a2e",
+      "gpu_name": "NVIDIA RTX A6000",
+      "source_paths": {
+        "manifest": "data/part1-waymo-v3/waymo-405841/scene.json",
+        "initialization": "initialization/part1-runtime15-v1/waymo-405841/colmap/repeat_00",
+        "model": "outputs/part1-runtime15-v1/waymo-405841/colmap/repeat_00",
+        "final_metrics": "outputs/part1-runtime15-v1/waymo-405841/colmap/repeat_00/evaluation/test_15000/metrics.json",
+        "best_metrics": "outputs/part1-runtime15-v1/waymo-405841/colmap/repeat_00/evaluation/test_3000/metrics.json"
+      },
+      "test_psnr": 21.16009521484375,
+      "test_ssim": 0.7621179819107056,
+      "test_lpips_vgg": 0.41181188970804217,
+      "best_test_psnr": 21.456715202331544,
+      "best_test_ssim": 0.7824186384677887,
+      "best_test_lpips_vgg": 0.4548226326704025,
+      "nate_percent": 0.8258442132269185,
+      "rotation_mean_deg": 0.6306574792227776,
+      "focal_mean_absolute_relative_error_percent": 1.1787671908085606
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "vggt",
+      "iterations": 15000,
+      "seed": 42,
+      "initialization_seconds": 52.71825806470588,
+      "initialization_raw_seconds": 63.21543197147548,
+      "initialization_input_plan_excluded_seconds": 10.497173906769603,
+      "initialization_excluded_diagnostics_seconds": 12.167263619136065,
+      "gs_seconds": 2026.4297991502099,
+      "final_save_seconds": 3.7548951180651784,
+      "intermediate_save_seconds": 14.793786120600998,
+      "diagnostics_seconds": 40.995200503151864,
+      "total_seconds": 2082.902952332981,
+      "best_validation_iteration": 1000,
+      "best_validation_psnr": 19.145502281188964,
+      "validation_psnr_15000": 18.87752342224121,
+      "best_validation_gs_seconds": 123.73170492239296,
+      "best_validation_gain": 0.2679788589477532,
+      "initial_points": 100000,
+      "final_gaussians": 664972,
+      "test_view_count": 20,
+      "gpu_uuid": "GPU-2fa35c1c-6a5b-8ed4-cdbc-c4986df6245d",
+      "gpu_name": "NVIDIA RTX A6000",
+      "source_paths": {
+        "manifest": "data/part1-waymo-v3/waymo-405841/scene.json",
+        "initialization": "initialization/part1-runtime15-v1/waymo-405841/vggt/repeat_00",
+        "model": "outputs/part1-runtime15-v1/waymo-405841/vggt/repeat_00",
+        "final_metrics": "outputs/part1-runtime15-v1/waymo-405841/vggt/repeat_00/evaluation/test_15000/metrics.json",
+        "best_metrics": "outputs/part1-runtime15-v1/waymo-405841/vggt/repeat_00/evaluation/test_1000/metrics.json"
+      },
+      "test_psnr": 19.039183139801025,
+      "test_ssim": 0.7518046289682389,
+      "test_lpips_vgg": 0.5005367547273636,
+      "best_test_psnr": 19.313739776611328,
+      "best_test_ssim": 0.768137377500534,
+      "best_test_lpips_vgg": 0.5204832673072814,
+      "nate_percent": 2.493364985937299,
+      "rotation_mean_deg": 1.0702046461501857,
+      "focal_mean_absolute_relative_error_percent": 5.837632059062399
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "omega",
+      "iterations": 15000,
+      "seed": 42,
+      "initialization_seconds": 43.246119861491024,
+      "initialization_raw_seconds": 43.246119861491024,
+      "initialization_input_plan_excluded_seconds": 0.0,
+      "initialization_excluded_diagnostics_seconds": 0.019303045235574245,
+      "gs_seconds": 1960.005132639315,
+      "final_save_seconds": 5.618553293868899,
+      "intermediate_save_seconds": 19.904948209878057,
+      "diagnostics_seconds": 40.5784921948798,
+      "total_seconds": 2008.869805794675,
+      "best_validation_iteration": 1000,
+      "best_validation_psnr": 21.139641666412352,
+      "validation_psnr_15000": 20.91274490356445,
+      "best_validation_gs_seconds": 102.21268296474591,
+      "best_validation_gain": 0.2268967628479004,
+      "initial_points": 100000,
+      "final_gaussians": 913728,
+      "test_view_count": 20,
+      "gpu_uuid": "GPU-a2fff608-c42e-56d0-b94c-5bc755107a2e",
+      "gpu_name": "NVIDIA RTX A6000",
+      "source_paths": {
+        "manifest": "data/part1-waymo-v3/waymo-405841/scene.json",
+        "initialization": "initialization/part1-runtime15-v1/waymo-405841/omega/repeat_00",
+        "model": "outputs/part1-runtime15-v1/waymo-405841/omega/repeat_00",
+        "final_metrics": "outputs/part1-runtime15-v1/waymo-405841/omega/repeat_00/evaluation/test_15000/metrics.json",
+        "best_metrics": "outputs/part1-runtime15-v1/waymo-405841/omega/repeat_00/evaluation/test_1000/metrics.json"
+      },
+      "test_psnr": 21.107938861846925,
+      "test_ssim": 0.7723322123289108,
+      "test_lpips_vgg": 0.45408048927783967,
+      "best_test_psnr": 21.271367073059082,
+      "best_test_ssim": 0.7889990627765655,
+      "best_test_lpips_vgg": 0.49844124913215637,
+      "nate_percent": 0.8976303884365431,
+      "rotation_mean_deg": 0.6887802976747645,
+      "focal_mean_absolute_relative_error_percent": 1.0641554130800652
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "da3",
+      "iterations": 15000,
+      "seed": 42,
+      "initialization_seconds": 40.97268377384171,
+      "initialization_raw_seconds": 40.97268377384171,
+      "initialization_input_plan_excluded_seconds": 0.0,
+      "initialization_excluded_diagnostics_seconds": 0.0179401240311563,
+      "gs_seconds": 2188.7186255580746,
+      "final_save_seconds": 7.1238950048573315,
+      "intermediate_save_seconds": 25.94164236076176,
+      "diagnostics_seconds": 41.90951645607129,
+      "total_seconds": 2236.8152043367736,
+      "best_validation_iteration": 1000,
+      "best_validation_psnr": 22.620208072662354,
+      "validation_psnr_15000": 22.293335151672363,
+      "best_validation_gs_seconds": 116.40557665936649,
+      "best_validation_gain": 0.32687292098999166,
+      "initial_points": 100000,
+      "final_gaussians": 1217474,
+      "test_view_count": 20,
+      "gpu_uuid": "GPU-2fa35c1c-6a5b-8ed4-cdbc-c4986df6245d",
+      "gpu_name": "NVIDIA RTX A6000",
+      "source_paths": {
+        "manifest": "data/part1-waymo-v3/waymo-405841/scene.json",
+        "initialization": "initialization/part1-runtime15-v1/waymo-405841/da3/repeat_00",
+        "model": "outputs/part1-runtime15-v1/waymo-405841/da3/repeat_00",
+        "final_metrics": "outputs/part1-runtime15-v1/waymo-405841/da3/repeat_00/evaluation/test_15000/metrics.json",
+        "best_metrics": "outputs/part1-runtime15-v1/waymo-405841/da3/repeat_00/evaluation/test_1000/metrics.json"
+      },
+      "test_psnr": 22.2791335105896,
+      "test_ssim": 0.7883168607950211,
+      "test_lpips_vgg": 0.39979603737592695,
+      "best_test_psnr": 22.62823247909546,
+      "best_test_ssim": 0.8063890665769577,
+      "best_test_lpips_vgg": 0.4737873524427414,
+      "nate_percent": 1.0447934929742562,
+      "rotation_mean_deg": 0.6295372899020972,
+      "focal_mean_absolute_relative_error_percent": 0.3109237946531248
+    }
+  ],
+  "validation": [
+    {
+      "scene": "re10k-1",
+      "method": "colmap",
+      "iteration": 1000,
+      "psnr": 16.520648615700857,
+      "ssim": 0.6098753299031939,
+      "gs_seconds": 6.7806052546948195,
+      "gaussian_count": 12011,
+      "preview_images": [
+        {
+          "name": "00008.png",
+          "render": "validation/iteration_1000/00008_render.png",
+          "target": "validation/iteration_1000/00008_target.png"
+        },
+        {
+          "name": "00138.png",
+          "render": "validation/iteration_1000/00138_render.png",
+          "target": "validation/iteration_1000/00138_target.png"
+        },
+        {
+          "name": "00278.png",
+          "render": "validation/iteration_1000/00278_render.png",
+          "target": "validation/iteration_1000/00278_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "re10k-1",
+      "method": "colmap",
+      "iteration": 3000,
+      "psnr": 16.63944390841893,
+      "ssim": 0.6162671436156545,
+      "gs_seconds": 21.347596562933177,
+      "gaussian_count": 291174,
+      "preview_images": [
+        {
+          "name": "00008.png",
+          "render": "validation/iteration_3000/00008_render.png",
+          "target": "validation/iteration_3000/00008_target.png"
+        },
+        {
+          "name": "00138.png",
+          "render": "validation/iteration_3000/00138_render.png",
+          "target": "validation/iteration_3000/00138_target.png"
+        },
+        {
+          "name": "00278.png",
+          "render": "validation/iteration_3000/00278_render.png",
+          "target": "validation/iteration_3000/00278_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "re10k-1",
+      "method": "colmap",
+      "iteration": 5000,
+      "psnr": 16.62499019077846,
+      "ssim": 0.6172602017010961,
+      "gs_seconds": 41.63280925247818,
+      "gaussian_count": 353418,
+      "preview_images": [
+        {
+          "name": "00008.png",
+          "render": "validation/iteration_5000/00008_render.png",
+          "target": "validation/iteration_5000/00008_target.png"
+        },
+        {
+          "name": "00138.png",
+          "render": "validation/iteration_5000/00138_render.png",
+          "target": "validation/iteration_5000/00138_target.png"
+        },
+        {
+          "name": "00278.png",
+          "render": "validation/iteration_5000/00278_render.png",
+          "target": "validation/iteration_5000/00278_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "re10k-1",
+      "method": "colmap",
+      "iteration": 7000,
+      "psnr": 16.704778126307897,
+      "ssim": 0.6207141365323748,
+      "gs_seconds": 64.44247211236507,
+      "gaussian_count": 366549,
+      "preview_images": [
+        {
+          "name": "00008.png",
+          "render": "validation/iteration_7000/00008_render.png",
+          "target": "validation/iteration_7000/00008_target.png"
+        },
+        {
+          "name": "00138.png",
+          "render": "validation/iteration_7000/00138_render.png",
+          "target": "validation/iteration_7000/00138_target.png"
+        },
+        {
+          "name": "00278.png",
+          "render": "validation/iteration_7000/00278_render.png",
+          "target": "validation/iteration_7000/00278_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "re10k-1",
+      "method": "colmap",
+      "iteration": 9000,
+      "psnr": 16.644880056381226,
+      "ssim": 0.6180480122566223,
+      "gs_seconds": 87.91415216121823,
+      "gaussian_count": 389520,
+      "preview_images": [
+        {
+          "name": "00008.png",
+          "render": "validation/iteration_9000/00008_render.png",
+          "target": "validation/iteration_9000/00008_target.png"
+        },
+        {
+          "name": "00138.png",
+          "render": "validation/iteration_9000/00138_render.png",
+          "target": "validation/iteration_9000/00138_target.png"
+        },
+        {
+          "name": "00278.png",
+          "render": "validation/iteration_9000/00278_render.png",
+          "target": "validation/iteration_9000/00278_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "re10k-1",
+      "method": "colmap",
+      "iteration": 11000,
+      "psnr": 16.63696571758815,
+      "ssim": 0.6167430334857532,
+      "gs_seconds": 111.76005246909335,
+      "gaussian_count": 381478,
+      "preview_images": [
+        {
+          "name": "00008.png",
+          "render": "validation/iteration_11000/00008_render.png",
+          "target": "validation/iteration_11000/00008_target.png"
+        },
+        {
+          "name": "00138.png",
+          "render": "validation/iteration_11000/00138_render.png",
+          "target": "validation/iteration_11000/00138_target.png"
+        },
+        {
+          "name": "00278.png",
+          "render": "validation/iteration_11000/00278_render.png",
+          "target": "validation/iteration_11000/00278_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "re10k-1",
+      "method": "colmap",
+      "iteration": 13000,
+      "psnr": 16.631581204278127,
+      "ssim": 0.6166360112173217,
+      "gs_seconds": 136.0119090960361,
+      "gaussian_count": 378376,
+      "preview_images": [
+        {
+          "name": "00008.png",
+          "render": "validation/iteration_13000/00008_render.png",
+          "target": "validation/iteration_13000/00008_target.png"
+        },
+        {
+          "name": "00138.png",
+          "render": "validation/iteration_13000/00138_render.png",
+          "target": "validation/iteration_13000/00138_target.png"
+        },
+        {
+          "name": "00278.png",
+          "render": "validation/iteration_13000/00278_render.png",
+          "target": "validation/iteration_13000/00278_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "re10k-1",
+      "method": "colmap",
+      "iteration": 15000,
+      "psnr": 16.636237927845546,
+      "ssim": 0.6172096388680595,
+      "gs_seconds": 160.41789254592732,
+      "gaussian_count": 386103,
+      "preview_images": [
+        {
+          "name": "00008.png",
+          "render": "validation/iteration_15000/00008_render.png",
+          "target": "validation/iteration_15000/00008_target.png"
+        },
+        {
+          "name": "00138.png",
+          "render": "validation/iteration_15000/00138_render.png",
+          "target": "validation/iteration_15000/00138_target.png"
+        },
+        {
+          "name": "00278.png",
+          "render": "validation/iteration_15000/00278_render.png",
+          "target": "validation/iteration_15000/00278_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "re10k-1",
+      "method": "vggt",
+      "iteration": 1000,
+      "psnr": 11.324846914836339,
+      "ssim": 0.3199146224984101,
+      "gs_seconds": 7.306193586904556,
+      "gaussian_count": 166472,
+      "preview_images": [
+        {
+          "name": "00008.png",
+          "render": "validation/iteration_1000/00008_render.png",
+          "target": "validation/iteration_1000/00008_target.png"
+        },
+        {
+          "name": "00138.png",
+          "render": "validation/iteration_1000/00138_render.png",
+          "target": "validation/iteration_1000/00138_target.png"
+        },
+        {
+          "name": "00278.png",
+          "render": "validation/iteration_1000/00278_render.png",
+          "target": "validation/iteration_1000/00278_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "re10k-1",
+      "method": "vggt",
+      "iteration": 3000,
+      "psnr": 11.334871768951416,
+      "ssim": 0.3172689016376223,
+      "gs_seconds": 27.944911357481033,
+      "gaussian_count": 469158,
+      "preview_images": [
+        {
+          "name": "00008.png",
+          "render": "validation/iteration_3000/00008_render.png",
+          "target": "validation/iteration_3000/00008_target.png"
+        },
+        {
+          "name": "00138.png",
+          "render": "validation/iteration_3000/00138_render.png",
+          "target": "validation/iteration_3000/00138_target.png"
+        },
+        {
+          "name": "00278.png",
+          "render": "validation/iteration_3000/00278_render.png",
+          "target": "validation/iteration_3000/00278_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "re10k-1",
+      "method": "vggt",
+      "iteration": 5000,
+      "psnr": 11.333981990814209,
+      "ssim": 0.3176112084516457,
+      "gs_seconds": 57.09200779069215,
+      "gaussian_count": 575299,
+      "preview_images": [
+        {
+          "name": "00008.png",
+          "render": "validation/iteration_5000/00008_render.png",
+          "target": "validation/iteration_5000/00008_target.png"
+        },
+        {
+          "name": "00138.png",
+          "render": "validation/iteration_5000/00138_render.png",
+          "target": "validation/iteration_5000/00138_target.png"
+        },
+        {
+          "name": "00278.png",
+          "render": "validation/iteration_5000/00278_render.png",
+          "target": "validation/iteration_5000/00278_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "re10k-1",
+      "method": "vggt",
+      "iteration": 7000,
+      "psnr": 11.367121594292778,
+      "ssim": 0.3198690653911659,
+      "gs_seconds": 91.05270619085059,
+      "gaussian_count": 629428,
+      "preview_images": [
+        {
+          "name": "00008.png",
+          "render": "validation/iteration_7000/00008_render.png",
+          "target": "validation/iteration_7000/00008_target.png"
+        },
+        {
+          "name": "00138.png",
+          "render": "validation/iteration_7000/00138_render.png",
+          "target": "validation/iteration_7000/00138_target.png"
+        },
+        {
+          "name": "00278.png",
+          "render": "validation/iteration_7000/00278_render.png",
+          "target": "validation/iteration_7000/00278_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "re10k-1",
+      "method": "vggt",
+      "iteration": 9000,
+      "psnr": 11.360231127057757,
+      "ssim": 0.31800007447600365,
+      "gs_seconds": 127.32651463942602,
+      "gaussian_count": 696822,
+      "preview_images": [
+        {
+          "name": "00008.png",
+          "render": "validation/iteration_9000/00008_render.png",
+          "target": "validation/iteration_9000/00008_target.png"
+        },
+        {
+          "name": "00138.png",
+          "render": "validation/iteration_9000/00138_render.png",
+          "target": "validation/iteration_9000/00138_target.png"
+        },
+        {
+          "name": "00278.png",
+          "render": "validation/iteration_9000/00278_render.png",
+          "target": "validation/iteration_9000/00278_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "re10k-1",
+      "method": "vggt",
+      "iteration": 11000,
+      "psnr": 11.382650136947632,
+      "ssim": 0.31933135113545824,
+      "gs_seconds": 164.96954373596236,
+      "gaussian_count": 689136,
+      "preview_images": [
+        {
+          "name": "00008.png",
+          "render": "validation/iteration_11000/00008_render.png",
+          "target": "validation/iteration_11000/00008_target.png"
+        },
+        {
+          "name": "00138.png",
+          "render": "validation/iteration_11000/00138_render.png",
+          "target": "validation/iteration_11000/00138_target.png"
+        },
+        {
+          "name": "00278.png",
+          "render": "validation/iteration_11000/00278_render.png",
+          "target": "validation/iteration_11000/00278_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "re10k-1",
+      "method": "vggt",
+      "iteration": 13000,
+      "psnr": 11.366567645754133,
+      "ssim": 0.3190918618014881,
+      "gs_seconds": 203.94705301709473,
+      "gaussian_count": 693491,
+      "preview_images": [
+        {
+          "name": "00008.png",
+          "render": "validation/iteration_13000/00008_render.png",
+          "target": "validation/iteration_13000/00008_target.png"
+        },
+        {
+          "name": "00138.png",
+          "render": "validation/iteration_13000/00138_render.png",
+          "target": "validation/iteration_13000/00138_target.png"
+        },
+        {
+          "name": "00278.png",
+          "render": "validation/iteration_13000/00278_render.png",
+          "target": "validation/iteration_13000/00278_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "re10k-1",
+      "method": "vggt",
+      "iteration": 15000,
+      "psnr": 11.35167908668518,
+      "ssim": 0.31838905811309814,
+      "gs_seconds": 243.34867880353704,
+      "gaussian_count": 723565,
+      "preview_images": [
+        {
+          "name": "00008.png",
+          "render": "validation/iteration_15000/00008_render.png",
+          "target": "validation/iteration_15000/00008_target.png"
+        },
+        {
+          "name": "00138.png",
+          "render": "validation/iteration_15000/00138_render.png",
+          "target": "validation/iteration_15000/00138_target.png"
+        },
+        {
+          "name": "00278.png",
+          "render": "validation/iteration_15000/00278_render.png",
+          "target": "validation/iteration_15000/00278_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "re10k-1",
+      "method": "omega",
+      "iteration": 1000,
+      "psnr": 18.75428376879011,
+      "ssim": 0.6837704948016575,
+      "gs_seconds": 7.280651380773634,
+      "gaussian_count": 157677,
+      "preview_images": [
+        {
+          "name": "00008.png",
+          "render": "validation/iteration_1000/00008_render.png",
+          "target": "validation/iteration_1000/00008_target.png"
+        },
+        {
+          "name": "00138.png",
+          "render": "validation/iteration_1000/00138_render.png",
+          "target": "validation/iteration_1000/00138_target.png"
+        },
+        {
+          "name": "00278.png",
+          "render": "validation/iteration_1000/00278_render.png",
+          "target": "validation/iteration_1000/00278_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "re10k-1",
+      "method": "omega",
+      "iteration": 3000,
+      "psnr": 18.942878484725952,
+      "ssim": 0.6846848449536732,
+      "gs_seconds": 26.53910757508129,
+      "gaussian_count": 407029,
+      "preview_images": [
+        {
+          "name": "00008.png",
+          "render": "validation/iteration_3000/00008_render.png",
+          "target": "validation/iteration_3000/00008_target.png"
+        },
+        {
+          "name": "00138.png",
+          "render": "validation/iteration_3000/00138_render.png",
+          "target": "validation/iteration_3000/00138_target.png"
+        },
+        {
+          "name": "00278.png",
+          "render": "validation/iteration_3000/00278_render.png",
+          "target": "validation/iteration_3000/00278_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "re10k-1",
+      "method": "omega",
+      "iteration": 5000,
+      "psnr": 19.000663791384017,
+      "ssim": 0.6868206305163247,
+      "gs_seconds": 51.85076336469501,
+      "gaussian_count": 462447,
+      "preview_images": [
+        {
+          "name": "00008.png",
+          "render": "validation/iteration_5000/00008_render.png",
+          "target": "validation/iteration_5000/00008_target.png"
+        },
+        {
+          "name": "00138.png",
+          "render": "validation/iteration_5000/00138_render.png",
+          "target": "validation/iteration_5000/00138_target.png"
+        },
+        {
+          "name": "00278.png",
+          "render": "validation/iteration_5000/00278_render.png",
+          "target": "validation/iteration_5000/00278_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "re10k-1",
+      "method": "omega",
+      "iteration": 7000,
+      "psnr": 19.070774010249547,
+      "ssim": 0.6900633892842701,
+      "gs_seconds": 80.1489061228931,
+      "gaussian_count": 487313,
+      "preview_images": [
+        {
+          "name": "00008.png",
+          "render": "validation/iteration_7000/00008_render.png",
+          "target": "validation/iteration_7000/00008_target.png"
+        },
+        {
+          "name": "00138.png",
+          "render": "validation/iteration_7000/00138_render.png",
+          "target": "validation/iteration_7000/00138_target.png"
+        },
+        {
+          "name": "00278.png",
+          "render": "validation/iteration_7000/00278_render.png",
+          "target": "validation/iteration_7000/00278_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "re10k-1",
+      "method": "omega",
+      "iteration": 9000,
+      "psnr": 19.121996811458043,
+      "ssim": 0.6928870912109103,
+      "gs_seconds": 109.59718627342954,
+      "gaussian_count": 514503,
+      "preview_images": [
+        {
+          "name": "00008.png",
+          "render": "validation/iteration_9000/00008_render.png",
+          "target": "validation/iteration_9000/00008_target.png"
+        },
+        {
+          "name": "00138.png",
+          "render": "validation/iteration_9000/00138_render.png",
+          "target": "validation/iteration_9000/00138_target.png"
+        },
+        {
+          "name": "00278.png",
+          "render": "validation/iteration_9000/00278_render.png",
+          "target": "validation/iteration_9000/00278_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "re10k-1",
+      "method": "omega",
+      "iteration": 11000,
+      "psnr": 19.16459141458784,
+      "ssim": 0.693934325660978,
+      "gs_seconds": 140.37523749656975,
+      "gaussian_count": 512781,
+      "preview_images": [
+        {
+          "name": "00008.png",
+          "render": "validation/iteration_11000/00008_render.png",
+          "target": "validation/iteration_11000/00008_target.png"
+        },
+        {
+          "name": "00138.png",
+          "render": "validation/iteration_11000/00138_render.png",
+          "target": "validation/iteration_11000/00138_target.png"
+        },
+        {
+          "name": "00278.png",
+          "render": "validation/iteration_11000/00278_render.png",
+          "target": "validation/iteration_11000/00278_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "re10k-1",
+      "method": "omega",
+      "iteration": 13000,
+      "psnr": 19.136822291782924,
+      "ssim": 0.6923065866742816,
+      "gs_seconds": 171.98734073759988,
+      "gaussian_count": 514766,
+      "preview_images": [
+        {
+          "name": "00008.png",
+          "render": "validation/iteration_13000/00008_render.png",
+          "target": "validation/iteration_13000/00008_target.png"
+        },
+        {
+          "name": "00138.png",
+          "render": "validation/iteration_13000/00138_render.png",
+          "target": "validation/iteration_13000/00138_target.png"
+        },
+        {
+          "name": "00278.png",
+          "render": "validation/iteration_13000/00278_render.png",
+          "target": "validation/iteration_13000/00278_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "re10k-1",
+      "method": "omega",
+      "iteration": 15000,
+      "psnr": 19.185291937419347,
+      "ssim": 0.6956962261881147,
+      "gs_seconds": 203.9541012342088,
+      "gaussian_count": 525874,
+      "preview_images": [
+        {
+          "name": "00008.png",
+          "render": "validation/iteration_15000/00008_render.png",
+          "target": "validation/iteration_15000/00008_target.png"
+        },
+        {
+          "name": "00138.png",
+          "render": "validation/iteration_15000/00138_render.png",
+          "target": "validation/iteration_15000/00138_target.png"
+        },
+        {
+          "name": "00278.png",
+          "render": "validation/iteration_15000/00278_render.png",
+          "target": "validation/iteration_15000/00278_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "re10k-1",
+      "method": "da3",
+      "iteration": 1000,
+      "psnr": 14.372470140457153,
+      "ssim": 0.49839332912649426,
+      "gs_seconds": 7.324572210665792,
+      "gaussian_count": 167045,
+      "preview_images": [
+        {
+          "name": "00008.png",
+          "render": "validation/iteration_1000/00008_render.png",
+          "target": "validation/iteration_1000/00008_target.png"
+        },
+        {
+          "name": "00138.png",
+          "render": "validation/iteration_1000/00138_render.png",
+          "target": "validation/iteration_1000/00138_target.png"
+        },
+        {
+          "name": "00278.png",
+          "render": "validation/iteration_1000/00278_render.png",
+          "target": "validation/iteration_1000/00278_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "re10k-1",
+      "method": "da3",
+      "iteration": 3000,
+      "psnr": 14.414991617202759,
+      "ssim": 0.4949100709387234,
+      "gs_seconds": 26.333635377231985,
+      "gaussian_count": 420675,
+      "preview_images": [
+        {
+          "name": "00008.png",
+          "render": "validation/iteration_3000/00008_render.png",
+          "target": "validation/iteration_3000/00008_target.png"
+        },
+        {
+          "name": "00138.png",
+          "render": "validation/iteration_3000/00138_render.png",
+          "target": "validation/iteration_3000/00138_target.png"
+        },
+        {
+          "name": "00278.png",
+          "render": "validation/iteration_3000/00278_render.png",
+          "target": "validation/iteration_3000/00278_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "re10k-1",
+      "method": "da3",
+      "iteration": 5000,
+      "psnr": 14.40220138004848,
+      "ssim": 0.495021861578737,
+      "gs_seconds": 51.70751105481759,
+      "gaussian_count": 478862,
+      "preview_images": [
+        {
+          "name": "00008.png",
+          "render": "validation/iteration_5000/00008_render.png",
+          "target": "validation/iteration_5000/00008_target.png"
+        },
+        {
+          "name": "00138.png",
+          "render": "validation/iteration_5000/00138_render.png",
+          "target": "validation/iteration_5000/00138_target.png"
+        },
+        {
+          "name": "00278.png",
+          "render": "validation/iteration_5000/00278_render.png",
+          "target": "validation/iteration_5000/00278_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "re10k-1",
+      "method": "da3",
+      "iteration": 7000,
+      "psnr": 14.36631955419268,
+      "ssim": 0.49257810413837433,
+      "gs_seconds": 80.12258878117427,
+      "gaussian_count": 507708,
+      "preview_images": [
+        {
+          "name": "00008.png",
+          "render": "validation/iteration_7000/00008_render.png",
+          "target": "validation/iteration_7000/00008_target.png"
+        },
+        {
+          "name": "00138.png",
+          "render": "validation/iteration_7000/00138_render.png",
+          "target": "validation/iteration_7000/00138_target.png"
+        },
+        {
+          "name": "00278.png",
+          "render": "validation/iteration_7000/00278_render.png",
+          "target": "validation/iteration_7000/00278_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "re10k-1",
+      "method": "da3",
+      "iteration": 9000,
+      "psnr": 14.419661624091011,
+      "ssim": 0.49651719097580227,
+      "gs_seconds": 109.55692478548735,
+      "gaussian_count": 535824,
+      "preview_images": [
+        {
+          "name": "00008.png",
+          "render": "validation/iteration_9000/00008_render.png",
+          "target": "validation/iteration_9000/00008_target.png"
+        },
+        {
+          "name": "00138.png",
+          "render": "validation/iteration_9000/00138_render.png",
+          "target": "validation/iteration_9000/00138_target.png"
+        },
+        {
+          "name": "00278.png",
+          "render": "validation/iteration_9000/00278_render.png",
+          "target": "validation/iteration_9000/00278_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "re10k-1",
+      "method": "da3",
+      "iteration": 11000,
+      "psnr": 14.425566877637591,
+      "ssim": 0.4947206750512123,
+      "gs_seconds": 140.1828101174906,
+      "gaussian_count": 533766,
+      "preview_images": [
+        {
+          "name": "00008.png",
+          "render": "validation/iteration_11000/00008_render.png",
+          "target": "validation/iteration_11000/00008_target.png"
+        },
+        {
+          "name": "00138.png",
+          "render": "validation/iteration_11000/00138_render.png",
+          "target": "validation/iteration_11000/00138_target.png"
+        },
+        {
+          "name": "00278.png",
+          "render": "validation/iteration_11000/00278_render.png",
+          "target": "validation/iteration_11000/00278_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "re10k-1",
+      "method": "da3",
+      "iteration": 13000,
+      "psnr": 14.41880532673427,
+      "ssim": 0.4961097314953804,
+      "gs_seconds": 171.4822154273279,
+      "gaussian_count": 534272,
+      "preview_images": [
+        {
+          "name": "00008.png",
+          "render": "validation/iteration_13000/00008_render.png",
+          "target": "validation/iteration_13000/00008_target.png"
+        },
+        {
+          "name": "00138.png",
+          "render": "validation/iteration_13000/00138_render.png",
+          "target": "validation/iteration_13000/00138_target.png"
+        },
+        {
+          "name": "00278.png",
+          "render": "validation/iteration_13000/00278_render.png",
+          "target": "validation/iteration_13000/00278_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "re10k-1",
+      "method": "da3",
+      "iteration": 15000,
+      "psnr": 14.423496450696673,
+      "ssim": 0.4954006714480264,
+      "gs_seconds": 203.0229968065396,
+      "gaussian_count": 546715,
+      "preview_images": [
+        {
+          "name": "00008.png",
+          "render": "validation/iteration_15000/00008_render.png",
+          "target": "validation/iteration_15000/00008_target.png"
+        },
+        {
+          "name": "00138.png",
+          "render": "validation/iteration_15000/00138_render.png",
+          "target": "validation/iteration_15000/00138_target.png"
+        },
+        {
+          "name": "00278.png",
+          "render": "validation/iteration_15000/00278_render.png",
+          "target": "validation/iteration_15000/00278_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "colmap",
+      "iteration": 1000,
+      "psnr": 21.577770042419434,
+      "ssim": 0.6824675182501475,
+      "gs_seconds": 7.229876136407256,
+      "gaussian_count": 22885,
+      "preview_images": [
+        {
+          "name": "frame_00009.png",
+          "render": "validation/iteration_1000/frame_00009_render.png",
+          "target": "validation/iteration_1000/frame_00009_target.png"
+        },
+        {
+          "name": "frame_00149.png",
+          "render": "validation/iteration_1000/frame_00149_render.png",
+          "target": "validation/iteration_1000/frame_00149_target.png"
+        },
+        {
+          "name": "frame_00299.png",
+          "render": "validation/iteration_1000/frame_00299_render.png",
+          "target": "validation/iteration_1000/frame_00299_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "colmap",
+      "iteration": 3000,
+      "psnr": 24.11433022816976,
+      "ssim": 0.788225253423055,
+      "gs_seconds": 20.793036792892963,
+      "gaussian_count": 235825,
+      "preview_images": [
+        {
+          "name": "frame_00009.png",
+          "render": "validation/iteration_3000/frame_00009_render.png",
+          "target": "validation/iteration_3000/frame_00009_target.png"
+        },
+        {
+          "name": "frame_00149.png",
+          "render": "validation/iteration_3000/frame_00149_render.png",
+          "target": "validation/iteration_3000/frame_00149_target.png"
+        },
+        {
+          "name": "frame_00299.png",
+          "render": "validation/iteration_3000/frame_00299_render.png",
+          "target": "validation/iteration_3000/frame_00299_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "colmap",
+      "iteration": 5000,
+      "psnr": 22.932715225219727,
+      "ssim": 0.7674624820550283,
+      "gs_seconds": 39.44532010005787,
+      "gaussian_count": 340514,
+      "preview_images": [
+        {
+          "name": "frame_00009.png",
+          "render": "validation/iteration_5000/frame_00009_render.png",
+          "target": "validation/iteration_5000/frame_00009_target.png"
+        },
+        {
+          "name": "frame_00149.png",
+          "render": "validation/iteration_5000/frame_00149_render.png",
+          "target": "validation/iteration_5000/frame_00149_target.png"
+        },
+        {
+          "name": "frame_00299.png",
+          "render": "validation/iteration_5000/frame_00299_render.png",
+          "target": "validation/iteration_5000/frame_00299_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "colmap",
+      "iteration": 7000,
+      "psnr": 23.444975471496583,
+      "ssim": 0.7755730112393697,
+      "gs_seconds": 61.725418916437775,
+      "gaussian_count": 399933,
+      "preview_images": [
+        {
+          "name": "frame_00009.png",
+          "render": "validation/iteration_7000/frame_00009_render.png",
+          "target": "validation/iteration_7000/frame_00009_target.png"
+        },
+        {
+          "name": "frame_00149.png",
+          "render": "validation/iteration_7000/frame_00149_render.png",
+          "target": "validation/iteration_7000/frame_00149_target.png"
+        },
+        {
+          "name": "frame_00299.png",
+          "render": "validation/iteration_7000/frame_00299_render.png",
+          "target": "validation/iteration_7000/frame_00299_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "colmap",
+      "iteration": 9000,
+      "psnr": 23.63571071624756,
+      "ssim": 0.7775332609812419,
+      "gs_seconds": 85.56868418026716,
+      "gaussian_count": 472536,
+      "preview_images": [
+        {
+          "name": "frame_00009.png",
+          "render": "validation/iteration_9000/frame_00009_render.png",
+          "target": "validation/iteration_9000/frame_00009_target.png"
+        },
+        {
+          "name": "frame_00149.png",
+          "render": "validation/iteration_9000/frame_00149_render.png",
+          "target": "validation/iteration_9000/frame_00149_target.png"
+        },
+        {
+          "name": "frame_00299.png",
+          "render": "validation/iteration_9000/frame_00299_render.png",
+          "target": "validation/iteration_9000/frame_00299_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "colmap",
+      "iteration": 11000,
+      "psnr": 23.785966300964354,
+      "ssim": 0.7785107711950938,
+      "gs_seconds": 110.59985638037324,
+      "gaussian_count": 485863,
+      "preview_images": [
+        {
+          "name": "frame_00009.png",
+          "render": "validation/iteration_11000/frame_00009_render.png",
+          "target": "validation/iteration_11000/frame_00009_target.png"
+        },
+        {
+          "name": "frame_00149.png",
+          "render": "validation/iteration_11000/frame_00149_render.png",
+          "target": "validation/iteration_11000/frame_00149_target.png"
+        },
+        {
+          "name": "frame_00299.png",
+          "render": "validation/iteration_11000/frame_00299_render.png",
+          "target": "validation/iteration_11000/frame_00299_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "colmap",
+      "iteration": 13000,
+      "psnr": 23.815177536010744,
+      "ssim": 0.778322058916092,
+      "gs_seconds": 136.22844884730875,
+      "gaussian_count": 485331,
+      "preview_images": [
+        {
+          "name": "frame_00009.png",
+          "render": "validation/iteration_13000/frame_00009_render.png",
+          "target": "validation/iteration_13000/frame_00009_target.png"
+        },
+        {
+          "name": "frame_00149.png",
+          "render": "validation/iteration_13000/frame_00149_render.png",
+          "target": "validation/iteration_13000/frame_00149_target.png"
+        },
+        {
+          "name": "frame_00299.png",
+          "render": "validation/iteration_13000/frame_00299_render.png",
+          "target": "validation/iteration_13000/frame_00299_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "colmap",
+      "iteration": 15000,
+      "psnr": 23.816008885701496,
+      "ssim": 0.7771520614624023,
+      "gs_seconds": 162.0216425252147,
+      "gaussian_count": 515500,
+      "preview_images": [
+        {
+          "name": "frame_00009.png",
+          "render": "validation/iteration_15000/frame_00009_render.png",
+          "target": "validation/iteration_15000/frame_00009_target.png"
+        },
+        {
+          "name": "frame_00149.png",
+          "render": "validation/iteration_15000/frame_00149_render.png",
+          "target": "validation/iteration_15000/frame_00149_target.png"
+        },
+        {
+          "name": "frame_00299.png",
+          "render": "validation/iteration_15000/frame_00299_render.png",
+          "target": "validation/iteration_15000/frame_00299_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "vggt",
+      "iteration": 1000,
+      "psnr": 19.578831926981607,
+      "ssim": 0.5552547087272008,
+      "gs_seconds": 9.235434985719621,
+      "gaussian_count": 148298,
+      "preview_images": [
+        {
+          "name": "frame_00009.png",
+          "render": "validation/iteration_1000/frame_00009_render.png",
+          "target": "validation/iteration_1000/frame_00009_target.png"
+        },
+        {
+          "name": "frame_00149.png",
+          "render": "validation/iteration_1000/frame_00149_render.png",
+          "target": "validation/iteration_1000/frame_00149_target.png"
+        },
+        {
+          "name": "frame_00299.png",
+          "render": "validation/iteration_1000/frame_00299_render.png",
+          "target": "validation/iteration_1000/frame_00299_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "vggt",
+      "iteration": 3000,
+      "psnr": 19.57357374827067,
+      "ssim": 0.5495924562215805,
+      "gs_seconds": 28.99727507820353,
+      "gaussian_count": 401727,
+      "preview_images": [
+        {
+          "name": "frame_00009.png",
+          "render": "validation/iteration_3000/frame_00009_render.png",
+          "target": "validation/iteration_3000/frame_00009_target.png"
+        },
+        {
+          "name": "frame_00149.png",
+          "render": "validation/iteration_3000/frame_00149_render.png",
+          "target": "validation/iteration_3000/frame_00149_target.png"
+        },
+        {
+          "name": "frame_00299.png",
+          "render": "validation/iteration_3000/frame_00299_render.png",
+          "target": "validation/iteration_3000/frame_00299_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "vggt",
+      "iteration": 5000,
+      "psnr": 19.379486338297525,
+      "ssim": 0.543249766031901,
+      "gs_seconds": 53.427813205868006,
+      "gaussian_count": 500090,
+      "preview_images": [
+        {
+          "name": "frame_00009.png",
+          "render": "validation/iteration_5000/frame_00009_render.png",
+          "target": "validation/iteration_5000/frame_00009_target.png"
+        },
+        {
+          "name": "frame_00149.png",
+          "render": "validation/iteration_5000/frame_00149_render.png",
+          "target": "validation/iteration_5000/frame_00149_target.png"
+        },
+        {
+          "name": "frame_00299.png",
+          "render": "validation/iteration_5000/frame_00299_render.png",
+          "target": "validation/iteration_5000/frame_00299_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "vggt",
+      "iteration": 7000,
+      "psnr": 19.356671396891276,
+      "ssim": 0.5402886907259623,
+      "gs_seconds": 81.30200790660456,
+      "gaussian_count": 564277,
+      "preview_images": [
+        {
+          "name": "frame_00009.png",
+          "render": "validation/iteration_7000/frame_00009_render.png",
+          "target": "validation/iteration_7000/frame_00009_target.png"
+        },
+        {
+          "name": "frame_00149.png",
+          "render": "validation/iteration_7000/frame_00149_render.png",
+          "target": "validation/iteration_7000/frame_00149_target.png"
+        },
+        {
+          "name": "frame_00299.png",
+          "render": "validation/iteration_7000/frame_00299_render.png",
+          "target": "validation/iteration_7000/frame_00299_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "vggt",
+      "iteration": 9000,
+      "psnr": 19.3403138478597,
+      "ssim": 0.535345466931661,
+      "gs_seconds": 110.78239154117182,
+      "gaussian_count": 637956,
+      "preview_images": [
+        {
+          "name": "frame_00009.png",
+          "render": "validation/iteration_9000/frame_00009_render.png",
+          "target": "validation/iteration_9000/frame_00009_target.png"
+        },
+        {
+          "name": "frame_00149.png",
+          "render": "validation/iteration_9000/frame_00149_render.png",
+          "target": "validation/iteration_9000/frame_00149_target.png"
+        },
+        {
+          "name": "frame_00299.png",
+          "render": "validation/iteration_9000/frame_00299_render.png",
+          "target": "validation/iteration_9000/frame_00299_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "vggt",
+      "iteration": 11000,
+      "psnr": 19.34145253499349,
+      "ssim": 0.5341545045375824,
+      "gs_seconds": 141.70087913796306,
+      "gaussian_count": 654181,
+      "preview_images": [
+        {
+          "name": "frame_00009.png",
+          "render": "validation/iteration_11000/frame_00009_render.png",
+          "target": "validation/iteration_11000/frame_00009_target.png"
+        },
+        {
+          "name": "frame_00149.png",
+          "render": "validation/iteration_11000/frame_00149_render.png",
+          "target": "validation/iteration_11000/frame_00149_target.png"
+        },
+        {
+          "name": "frame_00299.png",
+          "render": "validation/iteration_11000/frame_00299_render.png",
+          "target": "validation/iteration_11000/frame_00299_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "vggt",
+      "iteration": 13000,
+      "psnr": 19.38189557393392,
+      "ssim": 0.5371700088183086,
+      "gs_seconds": 173.449341641739,
+      "gaussian_count": 660450,
+      "preview_images": [
+        {
+          "name": "frame_00009.png",
+          "render": "validation/iteration_13000/frame_00009_render.png",
+          "target": "validation/iteration_13000/frame_00009_target.png"
+        },
+        {
+          "name": "frame_00149.png",
+          "render": "validation/iteration_13000/frame_00149_render.png",
+          "target": "validation/iteration_13000/frame_00149_target.png"
+        },
+        {
+          "name": "frame_00299.png",
+          "render": "validation/iteration_13000/frame_00299_render.png",
+          "target": "validation/iteration_13000/frame_00299_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "vggt",
+      "iteration": 15000,
+      "psnr": 19.480941836039225,
+      "ssim": 0.5423788468043009,
+      "gs_seconds": 205.52722926437855,
+      "gaussian_count": 695502,
+      "preview_images": [
+        {
+          "name": "frame_00009.png",
+          "render": "validation/iteration_15000/frame_00009_render.png",
+          "target": "validation/iteration_15000/frame_00009_target.png"
+        },
+        {
+          "name": "frame_00149.png",
+          "render": "validation/iteration_15000/frame_00149_render.png",
+          "target": "validation/iteration_15000/frame_00149_target.png"
+        },
+        {
+          "name": "frame_00299.png",
+          "render": "validation/iteration_15000/frame_00299_render.png",
+          "target": "validation/iteration_15000/frame_00299_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "omega",
+      "iteration": 1000,
+      "psnr": 22.371791330973306,
+      "ssim": 0.7149207691351572,
+      "gs_seconds": 9.527992943301797,
+      "gaussian_count": 149850,
+      "preview_images": [
+        {
+          "name": "frame_00009.png",
+          "render": "validation/iteration_1000/frame_00009_render.png",
+          "target": "validation/iteration_1000/frame_00009_target.png"
+        },
+        {
+          "name": "frame_00149.png",
+          "render": "validation/iteration_1000/frame_00149_render.png",
+          "target": "validation/iteration_1000/frame_00149_target.png"
+        },
+        {
+          "name": "frame_00299.png",
+          "render": "validation/iteration_1000/frame_00299_render.png",
+          "target": "validation/iteration_1000/frame_00299_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "omega",
+      "iteration": 3000,
+      "psnr": 22.449098841349283,
+      "ssim": 0.7168072005112965,
+      "gs_seconds": 29.343473306391388,
+      "gaussian_count": 349977,
+      "preview_images": [
+        {
+          "name": "frame_00009.png",
+          "render": "validation/iteration_3000/frame_00009_render.png",
+          "target": "validation/iteration_3000/frame_00009_target.png"
+        },
+        {
+          "name": "frame_00149.png",
+          "render": "validation/iteration_3000/frame_00149_render.png",
+          "target": "validation/iteration_3000/frame_00149_target.png"
+        },
+        {
+          "name": "frame_00299.png",
+          "render": "validation/iteration_3000/frame_00299_render.png",
+          "target": "validation/iteration_3000/frame_00299_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "omega",
+      "iteration": 5000,
+      "psnr": 20.913270314534504,
+      "ssim": 0.7068603157997131,
+      "gs_seconds": 53.27759925508872,
+      "gaussian_count": 434841,
+      "preview_images": [
+        {
+          "name": "frame_00009.png",
+          "render": "validation/iteration_5000/frame_00009_render.png",
+          "target": "validation/iteration_5000/frame_00009_target.png"
+        },
+        {
+          "name": "frame_00149.png",
+          "render": "validation/iteration_5000/frame_00149_render.png",
+          "target": "validation/iteration_5000/frame_00149_target.png"
+        },
+        {
+          "name": "frame_00299.png",
+          "render": "validation/iteration_5000/frame_00299_render.png",
+          "target": "validation/iteration_5000/frame_00299_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "omega",
+      "iteration": 7000,
+      "psnr": 21.29822483062744,
+      "ssim": 0.7058070699373881,
+      "gs_seconds": 81.01802363991737,
+      "gaussian_count": 496939,
+      "preview_images": [
+        {
+          "name": "frame_00009.png",
+          "render": "validation/iteration_7000/frame_00009_render.png",
+          "target": "validation/iteration_7000/frame_00009_target.png"
+        },
+        {
+          "name": "frame_00149.png",
+          "render": "validation/iteration_7000/frame_00149_render.png",
+          "target": "validation/iteration_7000/frame_00149_target.png"
+        },
+        {
+          "name": "frame_00299.png",
+          "render": "validation/iteration_7000/frame_00299_render.png",
+          "target": "validation/iteration_7000/frame_00299_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "omega",
+      "iteration": 9000,
+      "psnr": 21.396150588989258,
+      "ssim": 0.70360769033432,
+      "gs_seconds": 110.17977352021262,
+      "gaussian_count": 563573,
+      "preview_images": [
+        {
+          "name": "frame_00009.png",
+          "render": "validation/iteration_9000/frame_00009_render.png",
+          "target": "validation/iteration_9000/frame_00009_target.png"
+        },
+        {
+          "name": "frame_00149.png",
+          "render": "validation/iteration_9000/frame_00149_render.png",
+          "target": "validation/iteration_9000/frame_00149_target.png"
+        },
+        {
+          "name": "frame_00299.png",
+          "render": "validation/iteration_9000/frame_00299_render.png",
+          "target": "validation/iteration_9000/frame_00299_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "omega",
+      "iteration": 11000,
+      "psnr": 21.425130780537923,
+      "ssim": 0.7042817850907643,
+      "gs_seconds": 141.01815614523366,
+      "gaussian_count": 574869,
+      "preview_images": [
+        {
+          "name": "frame_00009.png",
+          "render": "validation/iteration_11000/frame_00009_render.png",
+          "target": "validation/iteration_11000/frame_00009_target.png"
+        },
+        {
+          "name": "frame_00149.png",
+          "render": "validation/iteration_11000/frame_00149_render.png",
+          "target": "validation/iteration_11000/frame_00149_target.png"
+        },
+        {
+          "name": "frame_00299.png",
+          "render": "validation/iteration_11000/frame_00299_render.png",
+          "target": "validation/iteration_11000/frame_00299_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "omega",
+      "iteration": 13000,
+      "psnr": 21.50342788696289,
+      "ssim": 0.7059153477350871,
+      "gs_seconds": 172.50688345450908,
+      "gaussian_count": 573699,
+      "preview_images": [
+        {
+          "name": "frame_00009.png",
+          "render": "validation/iteration_13000/frame_00009_render.png",
+          "target": "validation/iteration_13000/frame_00009_target.png"
+        },
+        {
+          "name": "frame_00149.png",
+          "render": "validation/iteration_13000/frame_00149_render.png",
+          "target": "validation/iteration_13000/frame_00149_target.png"
+        },
+        {
+          "name": "frame_00299.png",
+          "render": "validation/iteration_13000/frame_00299_render.png",
+          "target": "validation/iteration_13000/frame_00299_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "omega",
+      "iteration": 15000,
+      "psnr": 21.61526279449463,
+      "ssim": 0.7065253873666127,
+      "gs_seconds": 204.05406680190936,
+      "gaussian_count": 601179,
+      "preview_images": [
+        {
+          "name": "frame_00009.png",
+          "render": "validation/iteration_15000/frame_00009_render.png",
+          "target": "validation/iteration_15000/frame_00009_target.png"
+        },
+        {
+          "name": "frame_00149.png",
+          "render": "validation/iteration_15000/frame_00149_render.png",
+          "target": "validation/iteration_15000/frame_00149_target.png"
+        },
+        {
+          "name": "frame_00299.png",
+          "render": "validation/iteration_15000/frame_00299_render.png",
+          "target": "validation/iteration_15000/frame_00299_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "da3",
+      "iteration": 1000,
+      "psnr": 22.727681732177736,
+      "ssim": 0.7496160387992858,
+      "gs_seconds": 8.786749929655343,
+      "gaussian_count": 138452,
+      "preview_images": [
+        {
+          "name": "frame_00009.png",
+          "render": "validation/iteration_1000/frame_00009_render.png",
+          "target": "validation/iteration_1000/frame_00009_target.png"
+        },
+        {
+          "name": "frame_00149.png",
+          "render": "validation/iteration_1000/frame_00149_render.png",
+          "target": "validation/iteration_1000/frame_00149_target.png"
+        },
+        {
+          "name": "frame_00299.png",
+          "render": "validation/iteration_1000/frame_00299_render.png",
+          "target": "validation/iteration_1000/frame_00299_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "da3",
+      "iteration": 3000,
+      "psnr": 23.924385197957356,
+      "ssim": 0.7828626036643982,
+      "gs_seconds": 27.441041835118085,
+      "gaussian_count": 397365,
+      "preview_images": [
+        {
+          "name": "frame_00009.png",
+          "render": "validation/iteration_3000/frame_00009_render.png",
+          "target": "validation/iteration_3000/frame_00009_target.png"
+        },
+        {
+          "name": "frame_00149.png",
+          "render": "validation/iteration_3000/frame_00149_render.png",
+          "target": "validation/iteration_3000/frame_00149_target.png"
+        },
+        {
+          "name": "frame_00299.png",
+          "render": "validation/iteration_3000/frame_00299_render.png",
+          "target": "validation/iteration_3000/frame_00299_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "da3",
+      "iteration": 5000,
+      "psnr": 23.819276682535808,
+      "ssim": 0.7838784615198772,
+      "gs_seconds": 51.591996350325644,
+      "gaussian_count": 511760,
+      "preview_images": [
+        {
+          "name": "frame_00009.png",
+          "render": "validation/iteration_5000/frame_00009_render.png",
+          "target": "validation/iteration_5000/frame_00009_target.png"
+        },
+        {
+          "name": "frame_00149.png",
+          "render": "validation/iteration_5000/frame_00149_render.png",
+          "target": "validation/iteration_5000/frame_00149_target.png"
+        },
+        {
+          "name": "frame_00299.png",
+          "render": "validation/iteration_5000/frame_00299_render.png",
+          "target": "validation/iteration_5000/frame_00299_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "da3",
+      "iteration": 7000,
+      "psnr": 23.86055564880371,
+      "ssim": 0.7823385059833526,
+      "gs_seconds": 79.54378489311785,
+      "gaussian_count": 582862,
+      "preview_images": [
+        {
+          "name": "frame_00009.png",
+          "render": "validation/iteration_7000/frame_00009_render.png",
+          "target": "validation/iteration_7000/frame_00009_target.png"
+        },
+        {
+          "name": "frame_00149.png",
+          "render": "validation/iteration_7000/frame_00149_render.png",
+          "target": "validation/iteration_7000/frame_00149_target.png"
+        },
+        {
+          "name": "frame_00299.png",
+          "render": "validation/iteration_7000/frame_00299_render.png",
+          "target": "validation/iteration_7000/frame_00299_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "da3",
+      "iteration": 9000,
+      "psnr": 24.057758331298828,
+      "ssim": 0.7847074538469314,
+      "gs_seconds": 109.54468886880204,
+      "gaussian_count": 672382,
+      "preview_images": [
+        {
+          "name": "frame_00009.png",
+          "render": "validation/iteration_9000/frame_00009_render.png",
+          "target": "validation/iteration_9000/frame_00009_target.png"
+        },
+        {
+          "name": "frame_00149.png",
+          "render": "validation/iteration_9000/frame_00149_render.png",
+          "target": "validation/iteration_9000/frame_00149_target.png"
+        },
+        {
+          "name": "frame_00299.png",
+          "render": "validation/iteration_9000/frame_00299_render.png",
+          "target": "validation/iteration_9000/frame_00299_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "da3",
+      "iteration": 11000,
+      "psnr": 24.07064259847005,
+      "ssim": 0.7837822457154592,
+      "gs_seconds": 141.0975066316314,
+      "gaussian_count": 686877,
+      "preview_images": [
+        {
+          "name": "frame_00009.png",
+          "render": "validation/iteration_11000/frame_00009_render.png",
+          "target": "validation/iteration_11000/frame_00009_target.png"
+        },
+        {
+          "name": "frame_00149.png",
+          "render": "validation/iteration_11000/frame_00149_render.png",
+          "target": "validation/iteration_11000/frame_00149_target.png"
+        },
+        {
+          "name": "frame_00299.png",
+          "render": "validation/iteration_11000/frame_00299_render.png",
+          "target": "validation/iteration_11000/frame_00299_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "da3",
+      "iteration": 13000,
+      "psnr": 24.007858403523763,
+      "ssim": 0.7827803959449132,
+      "gs_seconds": 173.59307360323146,
+      "gaussian_count": 691691,
+      "preview_images": [
+        {
+          "name": "frame_00009.png",
+          "render": "validation/iteration_13000/frame_00009_render.png",
+          "target": "validation/iteration_13000/frame_00009_target.png"
+        },
+        {
+          "name": "frame_00149.png",
+          "render": "validation/iteration_13000/frame_00149_render.png",
+          "target": "validation/iteration_13000/frame_00149_target.png"
+        },
+        {
+          "name": "frame_00299.png",
+          "render": "validation/iteration_13000/frame_00299_render.png",
+          "target": "validation/iteration_13000/frame_00299_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "dl3dv-2",
+      "method": "da3",
+      "iteration": 15000,
+      "psnr": 24.14135678609212,
+      "ssim": 0.7854744493961334,
+      "gs_seconds": 206.57470010919496,
+      "gaussian_count": 736578,
+      "preview_images": [
+        {
+          "name": "frame_00009.png",
+          "render": "validation/iteration_15000/frame_00009_render.png",
+          "target": "validation/iteration_15000/frame_00009_target.png"
+        },
+        {
+          "name": "frame_00149.png",
+          "render": "validation/iteration_15000/frame_00149_render.png",
+          "target": "validation/iteration_15000/frame_00149_target.png"
+        },
+        {
+          "name": "frame_00299.png",
+          "render": "validation/iteration_15000/frame_00299_render.png",
+          "target": "validation/iteration_15000/frame_00299_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "colmap",
+      "iteration": 1000,
+      "psnr": 21.386466407775877,
+      "ssim": 0.7889674961566925,
+      "gs_seconds": 71.7411553519778,
+      "gaussian_count": 66312,
+      "preview_images": [
+        {
+          "name": "000008.png",
+          "render": "validation/iteration_1000/000008_render.png",
+          "target": "validation/iteration_1000/000008_target.png"
+        },
+        {
+          "name": "000098.png",
+          "render": "validation/iteration_1000/000098_render.png",
+          "target": "validation/iteration_1000/000098_target.png"
+        },
+        {
+          "name": "000198.png",
+          "render": "validation/iteration_1000/000198_render.png",
+          "target": "validation/iteration_1000/000198_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "colmap",
+      "iteration": 3000,
+      "psnr": 21.442831611633302,
+      "ssim": 0.7832812815904617,
+      "gs_seconds": 204.10623692022637,
+      "gaussian_count": 288790,
+      "preview_images": [
+        {
+          "name": "000008.png",
+          "render": "validation/iteration_3000/000008_render.png",
+          "target": "validation/iteration_3000/000008_target.png"
+        },
+        {
+          "name": "000098.png",
+          "render": "validation/iteration_3000/000098_render.png",
+          "target": "validation/iteration_3000/000098_target.png"
+        },
+        {
+          "name": "000198.png",
+          "render": "validation/iteration_3000/000198_render.png",
+          "target": "validation/iteration_3000/000198_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "colmap",
+      "iteration": 5000,
+      "psnr": 21.3675856590271,
+      "ssim": 0.778395664691925,
+      "gs_seconds": 366.2277410943061,
+      "gaussian_count": 479498,
+      "preview_images": [
+        {
+          "name": "000008.png",
+          "render": "validation/iteration_5000/000008_render.png",
+          "target": "validation/iteration_5000/000008_target.png"
+        },
+        {
+          "name": "000098.png",
+          "render": "validation/iteration_5000/000098_render.png",
+          "target": "validation/iteration_5000/000098_target.png"
+        },
+        {
+          "name": "000198.png",
+          "render": "validation/iteration_5000/000198_render.png",
+          "target": "validation/iteration_5000/000198_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "colmap",
+      "iteration": 7000,
+      "psnr": 21.276571464538574,
+      "ssim": 0.7751637160778045,
+      "gs_seconds": 555.9703949554823,
+      "gaussian_count": 631536,
+      "preview_images": [
+        {
+          "name": "000008.png",
+          "render": "validation/iteration_7000/000008_render.png",
+          "target": "validation/iteration_7000/000008_target.png"
+        },
+        {
+          "name": "000098.png",
+          "render": "validation/iteration_7000/000098_render.png",
+          "target": "validation/iteration_7000/000098_target.png"
+        },
+        {
+          "name": "000198.png",
+          "render": "validation/iteration_7000/000198_render.png",
+          "target": "validation/iteration_7000/000198_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "colmap",
+      "iteration": 9000,
+      "psnr": 21.256522464752198,
+      "ssim": 0.771661040186882,
+      "gs_seconds": 767.5605561831035,
+      "gaussian_count": 896980,
+      "preview_images": [
+        {
+          "name": "000008.png",
+          "render": "validation/iteration_9000/000008_render.png",
+          "target": "validation/iteration_9000/000008_target.png"
+        },
+        {
+          "name": "000098.png",
+          "render": "validation/iteration_9000/000098_render.png",
+          "target": "validation/iteration_9000/000098_target.png"
+        },
+        {
+          "name": "000198.png",
+          "render": "validation/iteration_9000/000198_render.png",
+          "target": "validation/iteration_9000/000198_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "colmap",
+      "iteration": 11000,
+      "psnr": 21.21281490325928,
+      "ssim": 0.768521711230278,
+      "gs_seconds": 1014.1208784417249,
+      "gaussian_count": 989364,
+      "preview_images": [
+        {
+          "name": "000008.png",
+          "render": "validation/iteration_11000/000008_render.png",
+          "target": "validation/iteration_11000/000008_target.png"
+        },
+        {
+          "name": "000098.png",
+          "render": "validation/iteration_11000/000098_render.png",
+          "target": "validation/iteration_11000/000098_target.png"
+        },
+        {
+          "name": "000198.png",
+          "render": "validation/iteration_11000/000198_render.png",
+          "target": "validation/iteration_11000/000198_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "colmap",
+      "iteration": 13000,
+      "psnr": 21.16141633987427,
+      "ssim": 0.7661993235349656,
+      "gs_seconds": 1276.7914654291235,
+      "gaussian_count": 1058957,
+      "preview_images": [
+        {
+          "name": "000008.png",
+          "render": "validation/iteration_13000/000008_render.png",
+          "target": "validation/iteration_13000/000008_target.png"
+        },
+        {
+          "name": "000098.png",
+          "render": "validation/iteration_13000/000098_render.png",
+          "target": "validation/iteration_13000/000098_target.png"
+        },
+        {
+          "name": "000198.png",
+          "render": "validation/iteration_13000/000198_render.png",
+          "target": "validation/iteration_13000/000198_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "colmap",
+      "iteration": 15000,
+      "psnr": 21.177546977996826,
+      "ssim": 0.764572924375534,
+      "gs_seconds": 1552.1397007852793,
+      "gaussian_count": 1236948,
+      "preview_images": [
+        {
+          "name": "000008.png",
+          "render": "validation/iteration_15000/000008_render.png",
+          "target": "validation/iteration_15000/000008_target.png"
+        },
+        {
+          "name": "000098.png",
+          "render": "validation/iteration_15000/000098_render.png",
+          "target": "validation/iteration_15000/000098_target.png"
+        },
+        {
+          "name": "000198.png",
+          "render": "validation/iteration_15000/000198_render.png",
+          "target": "validation/iteration_15000/000198_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "vggt",
+      "iteration": 1000,
+      "psnr": 19.145502281188964,
+      "ssim": 0.7665402233600617,
+      "gs_seconds": 123.73170492239296,
+      "gaussian_count": 109601,
+      "preview_images": [
+        {
+          "name": "000008.png",
+          "render": "validation/iteration_1000/000008_render.png",
+          "target": "validation/iteration_1000/000008_target.png"
+        },
+        {
+          "name": "000098.png",
+          "render": "validation/iteration_1000/000098_render.png",
+          "target": "validation/iteration_1000/000098_target.png"
+        },
+        {
+          "name": "000198.png",
+          "render": "validation/iteration_1000/000198_render.png",
+          "target": "validation/iteration_1000/000198_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "vggt",
+      "iteration": 3000,
+      "psnr": 19.047282218933105,
+      "ssim": 0.7604187399148941,
+      "gs_seconds": 327.5356081123464,
+      "gaussian_count": 206023,
+      "preview_images": [
+        {
+          "name": "000008.png",
+          "render": "validation/iteration_3000/000008_render.png",
+          "target": "validation/iteration_3000/000008_target.png"
+        },
+        {
+          "name": "000098.png",
+          "render": "validation/iteration_3000/000098_render.png",
+          "target": "validation/iteration_3000/000098_target.png"
+        },
+        {
+          "name": "000198.png",
+          "render": "validation/iteration_3000/000198_render.png",
+          "target": "validation/iteration_3000/000198_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "vggt",
+      "iteration": 5000,
+      "psnr": 19.013363456726076,
+      "ssim": 0.7584141731262207,
+      "gs_seconds": 565.7782238069922,
+      "gaussian_count": 291994,
+      "preview_images": [
+        {
+          "name": "000008.png",
+          "render": "validation/iteration_5000/000008_render.png",
+          "target": "validation/iteration_5000/000008_target.png"
+        },
+        {
+          "name": "000098.png",
+          "render": "validation/iteration_5000/000098_render.png",
+          "target": "validation/iteration_5000/000098_target.png"
+        },
+        {
+          "name": "000198.png",
+          "render": "validation/iteration_5000/000198_render.png",
+          "target": "validation/iteration_5000/000198_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "vggt",
+      "iteration": 7000,
+      "psnr": 19.012572956085204,
+      "ssim": 0.7573138445615768,
+      "gs_seconds": 819.5035485918634,
+      "gaussian_count": 370958,
+      "preview_images": [
+        {
+          "name": "000008.png",
+          "render": "validation/iteration_7000/000008_render.png",
+          "target": "validation/iteration_7000/000008_target.png"
+        },
+        {
+          "name": "000098.png",
+          "render": "validation/iteration_7000/000098_render.png",
+          "target": "validation/iteration_7000/000098_target.png"
+        },
+        {
+          "name": "000198.png",
+          "render": "validation/iteration_7000/000198_render.png",
+          "target": "validation/iteration_7000/000198_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "vggt",
+      "iteration": 9000,
+      "psnr": 18.906114959716795,
+      "ssim": 0.7537610799074173,
+      "gs_seconds": 1088.3387261833996,
+      "gaussian_count": 487645,
+      "preview_images": [
+        {
+          "name": "000008.png",
+          "render": "validation/iteration_9000/000008_render.png",
+          "target": "validation/iteration_9000/000008_target.png"
+        },
+        {
+          "name": "000098.png",
+          "render": "validation/iteration_9000/000098_render.png",
+          "target": "validation/iteration_9000/000098_target.png"
+        },
+        {
+          "name": "000198.png",
+          "render": "validation/iteration_9000/000198_render.png",
+          "target": "validation/iteration_9000/000198_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "vggt",
+      "iteration": 11000,
+      "psnr": 18.989357471466064,
+      "ssim": 0.7545254915952683,
+      "gs_seconds": 1392.2830716581084,
+      "gaussian_count": 538234,
+      "preview_images": [
+        {
+          "name": "000008.png",
+          "render": "validation/iteration_11000/000008_render.png",
+          "target": "validation/iteration_11000/000008_target.png"
+        },
+        {
+          "name": "000098.png",
+          "render": "validation/iteration_11000/000098_render.png",
+          "target": "validation/iteration_11000/000098_target.png"
+        },
+        {
+          "name": "000198.png",
+          "render": "validation/iteration_11000/000198_render.png",
+          "target": "validation/iteration_11000/000198_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "vggt",
+      "iteration": 13000,
+      "psnr": 18.88257179260254,
+      "ssim": 0.7509658962488175,
+      "gs_seconds": 1705.8494615326636,
+      "gaussian_count": 578137,
+      "preview_images": [
+        {
+          "name": "000008.png",
+          "render": "validation/iteration_13000/000008_render.png",
+          "target": "validation/iteration_13000/000008_target.png"
+        },
+        {
+          "name": "000098.png",
+          "render": "validation/iteration_13000/000098_render.png",
+          "target": "validation/iteration_13000/000098_target.png"
+        },
+        {
+          "name": "000198.png",
+          "render": "validation/iteration_13000/000198_render.png",
+          "target": "validation/iteration_13000/000198_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "vggt",
+      "iteration": 15000,
+      "psnr": 18.87752342224121,
+      "ssim": 0.7497577697038651,
+      "gs_seconds": 2026.4274886944331,
+      "gaussian_count": 664972,
+      "preview_images": [
+        {
+          "name": "000008.png",
+          "render": "validation/iteration_15000/000008_render.png",
+          "target": "validation/iteration_15000/000008_target.png"
+        },
+        {
+          "name": "000098.png",
+          "render": "validation/iteration_15000/000098_render.png",
+          "target": "validation/iteration_15000/000098_target.png"
+        },
+        {
+          "name": "000198.png",
+          "render": "validation/iteration_15000/000198_render.png",
+          "target": "validation/iteration_15000/000198_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "omega",
+      "iteration": 1000,
+      "psnr": 21.139641666412352,
+      "ssim": 0.7883954584598541,
+      "gs_seconds": 102.21268296474591,
+      "gaussian_count": 114724,
+      "preview_images": [
+        {
+          "name": "000008.png",
+          "render": "validation/iteration_1000/000008_render.png",
+          "target": "validation/iteration_1000/000008_target.png"
+        },
+        {
+          "name": "000098.png",
+          "render": "validation/iteration_1000/000098_render.png",
+          "target": "validation/iteration_1000/000098_target.png"
+        },
+        {
+          "name": "000198.png",
+          "render": "validation/iteration_1000/000198_render.png",
+          "target": "validation/iteration_1000/000198_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "omega",
+      "iteration": 3000,
+      "psnr": 20.98031187057495,
+      "ssim": 0.7821500450372696,
+      "gs_seconds": 274.22245607571676,
+      "gaussian_count": 252075,
+      "preview_images": [
+        {
+          "name": "000008.png",
+          "render": "validation/iteration_3000/000008_render.png",
+          "target": "validation/iteration_3000/000008_target.png"
+        },
+        {
+          "name": "000098.png",
+          "render": "validation/iteration_3000/000098_render.png",
+          "target": "validation/iteration_3000/000098_target.png"
+        },
+        {
+          "name": "000198.png",
+          "render": "validation/iteration_3000/000198_render.png",
+          "target": "validation/iteration_3000/000198_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "omega",
+      "iteration": 5000,
+      "psnr": 21.06794319152832,
+      "ssim": 0.7814637571573257,
+      "gs_seconds": 488.70169821567833,
+      "gaussian_count": 379353,
+      "preview_images": [
+        {
+          "name": "000008.png",
+          "render": "validation/iteration_5000/000008_render.png",
+          "target": "validation/iteration_5000/000008_target.png"
+        },
+        {
+          "name": "000098.png",
+          "render": "validation/iteration_5000/000098_render.png",
+          "target": "validation/iteration_5000/000098_target.png"
+        },
+        {
+          "name": "000198.png",
+          "render": "validation/iteration_5000/000198_render.png",
+          "target": "validation/iteration_5000/000198_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "omega",
+      "iteration": 7000,
+      "psnr": 21.050286960601806,
+      "ssim": 0.7794361978769302,
+      "gs_seconds": 729.9151130029932,
+      "gaussian_count": 491669,
+      "preview_images": [
+        {
+          "name": "000008.png",
+          "render": "validation/iteration_7000/000008_render.png",
+          "target": "validation/iteration_7000/000008_target.png"
+        },
+        {
+          "name": "000098.png",
+          "render": "validation/iteration_7000/000098_render.png",
+          "target": "validation/iteration_7000/000098_target.png"
+        },
+        {
+          "name": "000198.png",
+          "render": "validation/iteration_7000/000198_render.png",
+          "target": "validation/iteration_7000/000198_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "omega",
+      "iteration": 9000,
+      "psnr": 20.97604627609253,
+      "ssim": 0.7748029440641403,
+      "gs_seconds": 991.6372388098389,
+      "gaussian_count": 659351,
+      "preview_images": [
+        {
+          "name": "000008.png",
+          "render": "validation/iteration_9000/000008_render.png",
+          "target": "validation/iteration_9000/000008_target.png"
+        },
+        {
+          "name": "000098.png",
+          "render": "validation/iteration_9000/000098_render.png",
+          "target": "validation/iteration_9000/000098_target.png"
+        },
+        {
+          "name": "000198.png",
+          "render": "validation/iteration_9000/000198_render.png",
+          "target": "validation/iteration_9000/000198_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "omega",
+      "iteration": 11000,
+      "psnr": 21.007088565826415,
+      "ssim": 0.7758821219205856,
+      "gs_seconds": 1300.2487941118889,
+      "gaussian_count": 731131,
+      "preview_images": [
+        {
+          "name": "000008.png",
+          "render": "validation/iteration_11000/000008_render.png",
+          "target": "validation/iteration_11000/000008_target.png"
+        },
+        {
+          "name": "000098.png",
+          "render": "validation/iteration_11000/000098_render.png",
+          "target": "validation/iteration_11000/000098_target.png"
+        },
+        {
+          "name": "000198.png",
+          "render": "validation/iteration_11000/000198_render.png",
+          "target": "validation/iteration_11000/000198_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "omega",
+      "iteration": 13000,
+      "psnr": 20.9652042388916,
+      "ssim": 0.7745396584272385,
+      "gs_seconds": 1623.9449698012322,
+      "gaussian_count": 790051,
+      "preview_images": [
+        {
+          "name": "000008.png",
+          "render": "validation/iteration_13000/000008_render.png",
+          "target": "validation/iteration_13000/000008_target.png"
+        },
+        {
+          "name": "000098.png",
+          "render": "validation/iteration_13000/000098_render.png",
+          "target": "validation/iteration_13000/000098_target.png"
+        },
+        {
+          "name": "000198.png",
+          "render": "validation/iteration_13000/000198_render.png",
+          "target": "validation/iteration_13000/000198_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "omega",
+      "iteration": 15000,
+      "psnr": 20.91274490356445,
+      "ssim": 0.770777091383934,
+      "gs_seconds": 1960.0006192452274,
+      "gaussian_count": 913728,
+      "preview_images": [
+        {
+          "name": "000008.png",
+          "render": "validation/iteration_15000/000008_render.png",
+          "target": "validation/iteration_15000/000008_target.png"
+        },
+        {
+          "name": "000098.png",
+          "render": "validation/iteration_15000/000098_render.png",
+          "target": "validation/iteration_15000/000098_target.png"
+        },
+        {
+          "name": "000198.png",
+          "render": "validation/iteration_15000/000198_render.png",
+          "target": "validation/iteration_15000/000198_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "da3",
+      "iteration": 1000,
+      "psnr": 22.620208072662354,
+      "ssim": 0.8077343374490737,
+      "gs_seconds": 116.40557665936649,
+      "gaussian_count": 116896,
+      "preview_images": [
+        {
+          "name": "000008.png",
+          "render": "validation/iteration_1000/000008_render.png",
+          "target": "validation/iteration_1000/000008_target.png"
+        },
+        {
+          "name": "000098.png",
+          "render": "validation/iteration_1000/000098_render.png",
+          "target": "validation/iteration_1000/000098_target.png"
+        },
+        {
+          "name": "000198.png",
+          "render": "validation/iteration_1000/000198_render.png",
+          "target": "validation/iteration_1000/000198_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "da3",
+      "iteration": 3000,
+      "psnr": 22.618679809570313,
+      "ssim": 0.8036797046661377,
+      "gs_seconds": 309.5063987155445,
+      "gaussian_count": 304229,
+      "preview_images": [
+        {
+          "name": "000008.png",
+          "render": "validation/iteration_3000/000008_render.png",
+          "target": "validation/iteration_3000/000008_target.png"
+        },
+        {
+          "name": "000098.png",
+          "render": "validation/iteration_3000/000098_render.png",
+          "target": "validation/iteration_3000/000098_target.png"
+        },
+        {
+          "name": "000198.png",
+          "render": "validation/iteration_3000/000198_render.png",
+          "target": "validation/iteration_3000/000198_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "da3",
+      "iteration": 5000,
+      "psnr": 22.54854736328125,
+      "ssim": 0.8011231422424316,
+      "gs_seconds": 552.6875115009025,
+      "gaussian_count": 486030,
+      "preview_images": [
+        {
+          "name": "000008.png",
+          "render": "validation/iteration_5000/000008_render.png",
+          "target": "validation/iteration_5000/000008_target.png"
+        },
+        {
+          "name": "000098.png",
+          "render": "validation/iteration_5000/000098_render.png",
+          "target": "validation/iteration_5000/000098_target.png"
+        },
+        {
+          "name": "000198.png",
+          "render": "validation/iteration_5000/000198_render.png",
+          "target": "validation/iteration_5000/000198_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "da3",
+      "iteration": 7000,
+      "psnr": 22.405600929260252,
+      "ssim": 0.7973905473947525,
+      "gs_seconds": 824.169253881555,
+      "gaussian_count": 635130,
+      "preview_images": [
+        {
+          "name": "000008.png",
+          "render": "validation/iteration_7000/000008_render.png",
+          "target": "validation/iteration_7000/000008_target.png"
+        },
+        {
+          "name": "000098.png",
+          "render": "validation/iteration_7000/000098_render.png",
+          "target": "validation/iteration_7000/000098_target.png"
+        },
+        {
+          "name": "000198.png",
+          "render": "validation/iteration_7000/000198_render.png",
+          "target": "validation/iteration_7000/000198_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "da3",
+      "iteration": 9000,
+      "psnr": 22.34381237030029,
+      "ssim": 0.7938021749258042,
+      "gs_seconds": 1117.4540073908865,
+      "gaussian_count": 869481,
+      "preview_images": [
+        {
+          "name": "000008.png",
+          "render": "validation/iteration_9000/000008_render.png",
+          "target": "validation/iteration_9000/000008_target.png"
+        },
+        {
+          "name": "000098.png",
+          "render": "validation/iteration_9000/000098_render.png",
+          "target": "validation/iteration_9000/000098_target.png"
+        },
+        {
+          "name": "000198.png",
+          "render": "validation/iteration_9000/000198_render.png",
+          "target": "validation/iteration_9000/000198_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "da3",
+      "iteration": 11000,
+      "psnr": 22.27624378204346,
+      "ssim": 0.7908561140298843,
+      "gs_seconds": 1459.3188893673941,
+      "gaussian_count": 967516,
+      "preview_images": [
+        {
+          "name": "000008.png",
+          "render": "validation/iteration_11000/000008_render.png",
+          "target": "validation/iteration_11000/000008_target.png"
+        },
+        {
+          "name": "000098.png",
+          "render": "validation/iteration_11000/000098_render.png",
+          "target": "validation/iteration_11000/000098_target.png"
+        },
+        {
+          "name": "000198.png",
+          "render": "validation/iteration_11000/000198_render.png",
+          "target": "validation/iteration_11000/000198_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "da3",
+      "iteration": 13000,
+      "psnr": 22.26803207397461,
+      "ssim": 0.7894501090049744,
+      "gs_seconds": 1818.3662393237464,
+      "gaussian_count": 1044567,
+      "preview_images": [
+        {
+          "name": "000008.png",
+          "render": "validation/iteration_13000/000008_render.png",
+          "target": "validation/iteration_13000/000008_target.png"
+        },
+        {
+          "name": "000098.png",
+          "render": "validation/iteration_13000/000098_render.png",
+          "target": "validation/iteration_13000/000098_target.png"
+        },
+        {
+          "name": "000198.png",
+          "render": "validation/iteration_13000/000198_render.png",
+          "target": "validation/iteration_13000/000198_target.png"
+        }
+      ]
+    },
+    {
+      "scene": "waymo-405841",
+      "method": "da3",
+      "iteration": 15000,
+      "psnr": 22.293335151672363,
+      "ssim": 0.7886602789163589,
+      "gs_seconds": 2188.7160771843046,
+      "gaussian_count": 1217474,
+      "preview_images": [
+        {
+          "name": "000008.png",
+          "render": "validation/iteration_15000/000008_render.png",
+          "target": "validation/iteration_15000/000008_target.png"
+        },
+        {
+          "name": "000098.png",
+          "render": "validation/iteration_15000/000098_render.png",
+          "target": "validation/iteration_15000/000098_target.png"
+        },
+        {
+          "name": "000198.png",
+          "render": "validation/iteration_15000/000198_render.png",
+          "target": "validation/iteration_15000/000198_target.png"
+        }
+      ]
+    }
+  ],
+  "mip360": [
+    {
+      "scene": "mip360-counter",
+      "method": "colmap",
+      "iterations": 15000,
+      "seed": 42,
+      "provenance": "Reused saved 15k model from the original 30k run; no retraining and no new clean runtime.",
+      "initial_points": 100000,
+      "final_gaussians": 1069161,
+      "source_paths": {
+        "manifest": "data/part1-mip360-v1/mip360-counter/scene.json",
+        "initialization": "initialization/part1-mip360-v1/mip360-counter/colmap",
+        "model": "outputs/part1-mip360-v1/mip360-counter/colmap",
+        "final_metrics": "outputs/part1-mip360-v1/mip360-counter/colmap/evaluation/test_15000/metrics.json"
+      },
+      "test_psnr": 28.007026545206706,
+      "test_ssim": 0.8920728226502737,
+      "test_lpips_vgg": 0.2823630159099897
+    },
+    {
+      "scene": "mip360-counter",
+      "method": "vggt",
+      "iterations": 15000,
+      "seed": 42,
+      "provenance": "Reused saved 15k model from the original 30k run; no retraining and no new clean runtime.",
+      "initial_points": 100000,
+      "final_gaussians": 997227,
+      "source_paths": {
+        "manifest": "data/part1-mip360-v1/mip360-counter/scene.json",
+        "initialization": "initialization/part1-mip360-v1/mip360-counter/vggt",
+        "model": "outputs/part1-mip360-v1/mip360-counter/vggt",
+        "final_metrics": "outputs/part1-mip360-v1/mip360-counter/vggt/evaluation/test_15000/metrics.json"
+      },
+      "test_psnr": 17.781747118631998,
+      "test_ssim": 0.5830867330233256,
+      "test_lpips_vgg": 0.5267979552348455
+    },
+    {
+      "scene": "mip360-counter",
+      "method": "omega",
+      "iterations": 15000,
+      "seed": 42,
+      "provenance": "Reused saved 15k model from the original 30k run; no retraining and no new clean runtime.",
+      "initial_points": 100000,
+      "final_gaussians": 1159690,
+      "source_paths": {
+        "manifest": "data/part1-mip360-v1/mip360-counter/scene.json",
+        "initialization": "initialization/part1-mip360-v1/mip360-counter/omega",
+        "model": "outputs/part1-mip360-v1/mip360-counter/omega",
+        "final_metrics": "outputs/part1-mip360-v1/mip360-counter/omega/evaluation/test_15000/metrics.json"
+      },
+      "test_psnr": 19.058879057566326,
+      "test_ssim": 0.609143449862798,
+      "test_lpips_vgg": 0.47716799974441526
+    },
+    {
+      "scene": "mip360-counter",
+      "method": "da3",
+      "iterations": 15000,
+      "seed": 42,
+      "provenance": "Reused saved 15k model from the original 30k run; no retraining and no new clean runtime.",
+      "initial_points": 100000,
+      "final_gaussians": 997729,
+      "source_paths": {
+        "manifest": "data/part1-mip360-v1/mip360-counter/scene.json",
+        "initialization": "initialization/part1-mip360-ray-v1/mip360-counter/da3",
+        "model": "outputs/part1-mip360-ray-v1/mip360-counter/da3",
+        "final_metrics": "outputs/part1-mip360-ray-v1/mip360-counter/da3/evaluation/test_15000/metrics.json"
+      },
+      "test_psnr": 22.507284863789877,
+      "test_ssim": 0.6967796782652537,
+      "test_lpips_vgg": 0.4335002223650614
+    },
+    {
+      "scene": "mip360-stump",
+      "method": "colmap",
+      "iterations": 15000,
+      "seed": 42,
+      "provenance": "Reused saved 15k model from the original 30k run; no retraining and no new clean runtime.",
+      "initial_points": 22484,
+      "final_gaussians": 4187276,
+      "source_paths": {
+        "manifest": "data/part1-mip360-v1/mip360-stump/scene.json",
+        "initialization": "initialization/part1-mip360-v1/mip360-stump/colmap",
+        "model": "outputs/part1-mip360-v1/mip360-stump/colmap",
+        "final_metrics": "outputs/part1-mip360-v1/mip360-stump/colmap/evaluation/test_15000/metrics.json"
+      },
+      "test_psnr": 26.260600447654724,
+      "test_ssim": 0.7579375803470612,
+      "test_lpips_vgg": 0.26892851665616035
+    },
+    {
+      "scene": "mip360-stump",
+      "method": "vggt",
+      "iterations": 15000,
+      "seed": 42,
+      "provenance": "Reused saved 15k model from the original 30k run; no retraining and no new clean runtime.",
+      "initial_points": 100000,
+      "final_gaussians": 3447945,
+      "source_paths": {
+        "manifest": "data/part1-mip360-v1/mip360-stump/scene.json",
+        "initialization": "initialization/part1-mip360-v1/mip360-stump/vggt",
+        "model": "outputs/part1-mip360-v1/mip360-stump/vggt",
+        "final_metrics": "outputs/part1-mip360-v1/mip360-stump/vggt/evaluation/test_15000/metrics.json"
+      },
+      "test_psnr": 19.272786259651184,
+      "test_ssim": 0.30227604415267706,
+      "test_lpips_vgg": 0.5416804514825344
+    },
+    {
+      "scene": "mip360-stump",
+      "method": "omega",
+      "iterations": 15000,
+      "seed": 42,
+      "provenance": "Reused saved 15k model from the original 30k run; no retraining and no new clean runtime.",
+      "initial_points": 100000,
+      "final_gaussians": 4152485,
+      "source_paths": {
+        "manifest": "data/part1-mip360-v1/mip360-stump/scene.json",
+        "initialization": "initialization/part1-mip360-v1/mip360-stump/omega",
+        "model": "outputs/part1-mip360-v1/mip360-stump/omega",
+        "final_metrics": "outputs/part1-mip360-v1/mip360-stump/omega/evaluation/test_15000/metrics.json"
+      },
+      "test_psnr": 18.902221202850342,
+      "test_ssim": 0.2790605463087559,
+      "test_lpips_vgg": 0.5344109516590834
+    },
+    {
+      "scene": "mip360-stump",
+      "method": "da3",
+      "iterations": 15000,
+      "seed": 42,
+      "provenance": "Reused saved 15k model from the original 30k run; no retraining and no new clean runtime.",
+      "initial_points": 100000,
+      "final_gaussians": 3692689,
+      "source_paths": {
+        "manifest": "data/part1-mip360-v1/mip360-stump/scene.json",
+        "initialization": "initialization/part1-mip360-ray-v1/mip360-stump/da3",
+        "model": "outputs/part1-mip360-ray-v1/mip360-stump/da3",
+        "final_metrics": "outputs/part1-mip360-ray-v1/mip360-stump/da3/evaluation/test_15000/metrics.json"
+      },
+      "test_psnr": 18.747143030166626,
+      "test_ssim": 0.28832375165075064,
+      "test_lpips_vgg": 0.5668866410851479
+    }
+  ],
+  "k_diagnostic": [
+    {
+      "scene": "re10k-1",
+      "method": "vggt",
+      "iterations": 15000,
+      "seed": 42,
+      "provenance": "Reused saved 15k model from the original 30k run; no retraining and no new clean runtime.",
+      "initial_points": 100000,
+      "final_gaussians": 724889,
+      "source_paths": {
+        "manifest": "data/part1-re10k-v2/re10k-1/scene.json",
+        "initialization": "initialization/part1-re10k-v2/re10k-1/vggt",
+        "model": "outputs/part1-re10k-v2/re10k-1/vggt",
+        "final_metrics": "outputs/part1-re10k-v2/re10k-1/vggt/evaluation/test_15000/metrics.json"
+      },
+      "test_psnr": 11.348886796406337,
+      "test_ssim": 0.3168314386691366,
+      "test_lpips_vgg": 0.49822734722069334
+    },
+    {
+      "scene": "re10k-1",
+      "method": "reference_k",
+      "iterations": 15000,
+      "seed": 42,
+      "provenance": "Reused saved 15k model from the original 30k run; no retraining and no new clean runtime.",
+      "initial_points": 100000,
+      "final_gaussians": 736341,
+      "source_paths": {
+        "manifest": "data/part1-re10k-v2/re10k-1/scene.json",
+        "initialization": "initialization/part1-camera-depth-oracle-v1/re10k-1/ref-k-pred-pose",
+        "model": "outputs/part1-camera-depth-oracle-v1/re10k-1/ref-k-pred-pose",
+        "final_metrics": "outputs/part1-camera-depth-oracle-v1/re10k-1/ref-k-pred-pose/evaluation/test_15000/metrics.json"
+      },
+      "test_psnr": 13.151013442448207,
+      "test_ssim": 0.4073512021984373,
+      "test_lpips_vgg": 0.3677777254155704
+    }
+  ],
+  "visual_selections": [
+    {
+      "scene": "re10k-1",
+      "test_views": [
+        {
+          "name": "00005.png",
+          "test_index": 0,
+          "native_size": [
+            256,
+            256
+          ],
+          "crop_fraction": [
+            0.25,
+            0.25,
+            0.75,
+            0.75
+          ]
+        },
+        {
+          "name": "00135.png",
+          "test_index": 13,
+          "native_size": [
+            256,
+            256
+          ],
+          "crop_fraction": [
+            0.25,
+            0.25,
+            0.75,
+            0.75
+          ]
+        },
+        {
+          "name": "00275.png",
+          "test_index": 27,
+          "native_size": [
+            256,
+            256
+          ],
+          "crop_fraction": [
+            0.25,
+            0.25,
+            0.75,
+            0.75
+          ]
+        }
+      ],
+      "stages": {
+        "scene": "re10k-1",
+        "validation_view": "00138.png",
+        "display_steps": [
+          1000,
+          3000,
+          7000,
+          11000,
+          15000
+        ]
+      }
+    },
+    {
+      "scene": "dl3dv-2",
+      "test_views": [
+        {
+          "name": "frame_00006.png",
+          "test_index": 0,
+          "native_size": [
+            256,
+            256
+          ],
+          "crop_fraction": [
+            0.25,
+            0.25,
+            0.75,
+            0.75
+          ]
+        },
+        {
+          "name": "frame_00156.png",
+          "test_index": 15,
+          "native_size": [
+            256,
+            256
+          ],
+          "crop_fraction": [
+            0.25,
+            0.25,
+            0.75,
+            0.75
+          ]
+        },
+        {
+          "name": "frame_00306.png",
+          "test_index": 30,
+          "native_size": [
+            256,
+            256
+          ],
+          "crop_fraction": [
+            0.25,
+            0.25,
+            0.75,
+            0.75
+          ]
+        }
+      ],
+      "stages": {
+        "scene": "dl3dv-2",
+        "validation_view": "frame_00149.png",
+        "display_steps": [
+          1000,
+          3000,
+          7000,
+          11000,
+          15000
+        ]
+      }
+    },
+    {
+      "scene": "waymo-405841",
+      "test_views": [
+        {
+          "name": "000005.png",
+          "test_index": 0,
+          "native_size": [
+            1920,
+            1280
+          ],
+          "crop_fraction": [
+            0.25,
+            0.25,
+            0.75,
+            0.75
+          ]
+        },
+        {
+          "name": "000095.png",
+          "test_index": 9,
+          "native_size": [
+            1920,
+            1280
+          ],
+          "crop_fraction": [
+            0.25,
+            0.25,
+            0.75,
+            0.75
+          ]
+        },
+        {
+          "name": "000195.png",
+          "test_index": 19,
+          "native_size": [
+            1920,
+            1280
+          ],
+          "crop_fraction": [
+            0.25,
+            0.25,
+            0.75,
+            0.75
+          ]
+        }
+      ],
+      "stages": {
+        "scene": "waymo-405841",
+        "validation_view": "000098.png",
+        "display_steps": [
+          1000,
+          3000,
+          7000,
+          11000,
+          15000
+        ]
+      }
+    }
+  ],
+  "policy": {
+    "main": "12 fresh course runs, one initializer and one seed per scene/method; fixed 15k budget.",
+    "runtime": "Fresh-model initialization + clean full 15k GS + final model save. Validation, intermediate model saving, preflight and GPU admission waiting excluded and recorded separately. At most two guarded GPU workers; not an isolated hardware benchmark.",
+    "initialization_correction": "VGGT only: subtract status.timing_seconds.inference_input_plan from the raw runtime.init_seconds. This explicitly measured CPU image-content audit occurs before model loading, changes no inputs with reference=first and deduplication disabled, and was not included in the runtime exclusion total. The report verifies the audited source hashes and identity input order. Raw, subtracted and clean seconds remain separate in JSON/CSV; native model/image preprocessing is retained.",
+    "best": "Maximum validation PSNR among eight prespecified nodes, earliest tie. The corresponding test score is reported only after selection. Time to that node is cumulative clean training time, not actual early-stopping savings.",
+    "schedule": "Only maximum steps and checkpoint frequency change. Original LR schedule remains 30k and density control remains 500–15k.",
+    "metrics": "PSNR, SSIM and LPIPS are computed per full view, then averaged equally over that scene/split. PSNR is the mean of per-view dB, not dB of pooled pixel MSE. Scenes are shown separately without a pooled cross-scene score.",
+    "camera_errors": "Mean absolute relative error of fx/width and fy/height; rotation error after the same global train-fitted Sim(3) used for evaluation; camera-center RMSE divided by the reference training trajectory RMS radius. The alignment uses camera centers except for near-collinear reference trajectories, whose global rotation is constrained by the mean relative training-camera orientations.",
+    "mip360": "Eight reused original 15k models. Brief supplementary quality comparison only; no new runtime, convergence or camera-error claim.",
+    "diagnostic": "Separate reused matched VGGT/reference-K pair at 15k. Re-backprojected predicted depth with reference training K before step zero; no reference-pose conditioning of VGGT itself.",
+    "visuals": "Fixed first/middle/last test views and identical center crop, independent of score. Stage plates use one fixed middle validation view."
+  },
+  "scaling_comparison": [
+    {
+      "scene": "re10k-1",
+      "omega_minus_vggt_test_psnr": 7.613220555441719
+    },
+    {
+      "scene": "dl3dv-2",
+      "omega_minus_vggt_test_psnr": 2.166396294870683
+    },
+    {
+      "scene": "waymo-405841",
+      "omega_minus_vggt_test_psnr": 2.0687557220459
+    },
+    {
+      "scene": "mip360-counter",
+      "omega_minus_vggt_test_psnr": 1.2771319389343283
+    },
+    {
+      "scene": "mip360-stump",
+      "omega_minus_vggt_test_psnr": -0.3705650568008423
+    }
+  ],
+  "source_audit": {
+    "main_runs": 12,
+    "main_checkpoints": 96,
+    "reused_mip_models": 8,
+    "reused_diagnostic_models": 2,
+    "metrics_means_checked": true,
+    "training_recipe_checked": true,
+    "selection_checked_without_test": true,
+    "clean_time_accounting_checked": true,
+    "vggt_measured_input_plan_correction_checked": true,
+    "large_model_hashes": "Coordinator checks artifact content hashes; report checks existence/size and small protocol/input hashes."
+  },
+  "diagnostic_visual_selection": [
+    {
+      "name": "00005.png",
+      "test_index": 0,
+      "native_size": [
+        256,
+        256
+      ],
+      "crop_fraction": [
+        0.25,
+        0.25,
+        0.75,
+        0.75
+      ]
+    }
+  ]
+}

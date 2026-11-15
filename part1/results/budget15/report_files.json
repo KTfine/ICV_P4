@@ -1,0 +1,82 @@
+[
+  {
+    "path": "camera_errors.png",
+    "bytes": 200526
+  },
+  {
+    "path": "main_summary.csv",
+    "bytes": 4684
+  },
+  {
+    "path": "mip360_quality_15k.png",
+    "bytes": 134752
+  },
+  {
+    "path": "mip360_summary.csv",
+    "bytes": 1462
+  },
+  {
+    "path": "public_data.json",
+    "bytes": 118186
+  },
+  {
+    "path": "quality_15k.png",
+    "bytes": 184993
+  },
+  {
+    "path": "reference_k_15k.png",
+    "bytes": 877580
+  },
+  {
+    "path": "reference_k_summary.csv",
+    "bytes": 413
+  },
+  {
+    "path": "renders/dl3dv-2.png",
+    "bytes": 4461427
+  },
+  {
+    "path": "renders/re10k-1.png",
+    "bytes": 3885595
+  },
+  {
+    "path": "renders/waymo-405841.png",
+    "bytes": 4416770
+  },
+  {
+    "path": "runtime_15k.png",
+    "bytes": 176905
+  },
+  {
+    "path": "selected_vs_15k.png",
+    "bytes": 193163
+  },
+  {
+    "path": "stages/dl3dv-2.png",
+    "bytes": 4862892
+  },
+  {
+    "path": "stages/re10k-1.png",
+    "bytes": 4565325
+  },
+  {
+    "path": "stages/waymo-405841.png",
+    "bytes": 3091732
+  },
+  {
+    "path": "time_to_validation_best.png",
+    "bytes": 101340
+  },
+  {
+    "path": "validation.csv",
+    "bytes": 8180
+  },
+  {
+    "path": "validation_steps.png",
+    "bytes": 138983
+  },
+  {
+    "path": "validation_time.png",
+    "bytes": 137657
+  }
+]

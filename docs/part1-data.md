@@ -54,7 +54,7 @@ i % 10 == 5  → test
 | Counter | `counter/images_2` | 240 | 210 | 0 | 30 |
 | Stump | `stump/images_4` | 125 | 109 | 0 | 16 |
 
-按已注册图像文件名的字典序赋零基 rank，`rank % 8 == 0` 为测试，其余为训练。没有验证集；使用冻结参数和最终 30k 模型。遇到跨集合重复 RGB 则报错，不移动留出图像。所有方法共用 [`configs/splits/`](../configs/splits/) 中同一份划分。
+按已注册图像文件名的字典序赋零基 rank，`rank % 8 == 0` 为测试，其余为训练。没有验证集；本轮直接评估原实验保存的 15k 模型，不重新训练，也不按测试分数选择检查点。遇到跨集合重复 RGB 则报错，不移动留出图像。所有方法共用 [`configs/splits/`](../configs/splits/) 中同一份划分。
 
 准备只读取官方 `cameras.bin` 与 `images.bin`，不读取 `points3D.bin`。图像采用独立、字节不变复制；参考 PINHOLE 内参按实际图像尺寸缩放，再把 COLMAP 主点减 0.5 转为本管线整数像素中心。`w2c` 求逆得到 OpenCV `c2w`，不做 NeRF 坐标轴翻转。3DGS 使用这些目录本身的分辨率，不再额外缩小。
 

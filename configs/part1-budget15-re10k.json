@@ -1,0 +1,138 @@
+{
+  "schema_version": 2,
+  "date": "2026-11-15",
+  "scope": "Fresh one-initialization 15k comparison, fixed dense checkpoints and separately measured runtime.",
+  "scenes": [
+    "re10k-1"
+  ],
+  "methods": [
+    "colmap",
+    "vggt",
+    "omega",
+    "da3"
+  ],
+  "base_protocol": "configs/part1-protocol.json",
+  "supersedes": "For the new main presentation only; original outputs retained unchanged.",
+  "paths": {
+    "data_root": "data/part1-re10k-v2",
+    "initialization_root": "initialization/part1-runtime15-v1",
+    "model_root": "outputs/part1-runtime15-v1"
+  },
+  "split": {
+    "policy": "fixed-holdout",
+    "index": "zero-based original chronological RGB rank; never renumber",
+    "val_mod10": 8,
+    "test_mod10": 5,
+    "sparse_train_stride": 30,
+    "assignment": "Keep original validation/test anchor IDs fixed. Exclude only nominal training frames whose decoded RGB equals a held-out frame. Never move, expand or shrink validation/test sets. Reject val/test content conflicts or exclusion of protected sparse training inputs.",
+    "retain_all_original_files_and_frame_records": true,
+    "excluded_partition": "excluded",
+    "excluded_reason": "duplicate_of_heldout",
+    "within_training_duplicates": "retain; do not silently add a second training subsampling policy",
+    "expected_counts": {
+      "train": 185,
+      "val": 28,
+      "test": 28
+    },
+    "expected_excluded_count": 38,
+    "expected_raw_frame_count": 279,
+    "expected_unique_contents": 177,
+    "expected_unique_active_contents": {
+      "train": 121,
+      "val": 28,
+      "test": 28
+    },
+    "verify": "Read actual decoded RGB pixels and file bytes and record both hashes. Require zero cross-split active duplicate groups, unchanged original held-out IDs and retained protected sparse inputs. Verify expected counts against actual images before reconstruction."
+  },
+  "image_policy": {
+    "native_width": 256,
+    "native_height": 256,
+    "colmap_and_3dgs": "native resolution; no upsampling or super-resolution",
+    "network_preprocessing": "VGGT official crop preprocessing at 518; Omega official balanced preprocessing at 416; restore camera intrinsics to native pixels"
+  },
+  "reference": {
+    "repository": "https://github.com/KTfine/CV_Project",
+    "commit": "82fcea0867bd18659797ddb978185847c9677e68",
+    "note": "Motivates quadratic temporal matching. At the user's direction we retain the original CUDA SIFT extraction/matching, 8192-feature budget and seed 42, and our original uniform held-out IDs instead of their 186/46/47 partition. PyCOLMAP 4.2.1 differs from their 3.12.6: this is not an exact reproduction and no outputs are copied."
+  },
+  "initialization": {
+    "inputs": "Repaired training split only. No reference poses or intrinsics supplied to any initializer.",
+    "seed": 42,
+    "max_points": 100000,
+    "confidence_drop": 0.2,
+    "world_gauge_normalization": "training-camera centroid at origin; camera extent 10; same similarity applied to points without reference poses",
+    "colmap": {
+      "pycolmap_version": "4.2.1",
+      "device": "cuda",
+      "camera_model": "SIMPLE_PINHOLE",
+      "initial_focal": "1.2 * max(width,height)",
+      "principal_point": "fixed image center in COLMAP convention",
+      "ba_refine_focal_length": true,
+      "ba_refine_principal_point": false,
+      "ba_refine_extra_params": false,
+      "seed": 42,
+      "max_num_features": 8192,
+      "sequential_overlap": 10,
+      "quadratic_overlap": true,
+      "loop_detection": false,
+      "loop_endpoints": 0,
+      "pairing_note": "On the name-sorted TRAIN list, use power-of-two offsets instead of consecutive offsets. This changes matching candidates, not frame sampling. All candidates require geometric verification.",
+      "mapper_max_runtime_seconds": 1800,
+      "selection": "One prespecified adapted candidate; preserve failures. Do not sweep parameters or random seeds using final test metrics."
+    },
+    "vggt_and_omega": "Reinitialize on exactly the same repaired training split; do not reuse old 223-frame initializations. Keep all train inputs, feedforward camera/depth predictions, no BA; filter lowest confidence quintile per frame and spatially sample points."
+  },
+  "training": {
+    "iterations": 15000,
+    "seed": 42,
+    "sh_degree": 3,
+    "lambda_dssim": 0.2,
+    "densify_from_iter": 500,
+    "densify_until_iter": 15000,
+    "densification_interval": 100,
+    "validation_iterations": [
+      1000,
+      3000,
+      5000,
+      7000,
+      9000,
+      11000,
+      13000,
+      15000
+    ],
+    "pose_optimization": false,
+    "depth_supervision": false,
+    "exposure_optimization": false,
+    "same_base_protocol_for_all_methods": true,
+    "position_lr_max_steps": 30000,
+    "checkpoint_iterations": [
+      1000,
+      3000,
+      5000,
+      7000,
+      9000,
+      11000,
+      13000,
+      15000
+    ]
+  },
+  "evaluation": {
+    "default_split": "val",
+    "final_test_iteration": 15000,
+    "metrics": [
+      "PSNR",
+      "SSIM",
+      "LPIPS-VGG"
+    ],
+    "reference_usage": "One global similarity fitted on training cameras for evaluation; fixed reference held-out cameras; no per-test-view pose fitting",
+    "final_test": "Fixed15k and validation-selected checkpoint; choose earliest highest validation PSNR among8nodes before test evaluation."
+  },
+  "resources": {
+    "gpu_limit": 2,
+    "gpu_guard_required": true,
+    "gpu_index": "per-worker",
+    "cpu_threads": 4,
+    "cpu_preparation_cuda_visible_devices": "",
+    "concurrency_note": "Each foreground job uses one guarded GPU; the batch allows at most two independent jobs on two idle GPUs. max_gpus, where present, describes a single job; gpu_limit describes the whole batch."
+  }
+}

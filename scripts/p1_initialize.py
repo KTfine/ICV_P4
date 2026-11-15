@@ -322,7 +322,188 @@ def spatial_samples(mask, count, rng):
     return yy[selected], xx[selected]
 
 
+def validate_vggt_repair(args, scene_name=None):
+    """Keep no-BA inference ablations explicit and away from baseline outputs."""
+    reference = getattr(args, "vggt_reference", "first")
+    deduplicate = getattr(args, "vggt_deduplicate_exact_rgb", False)
+    if reference not in {"first", "middle"}:
+        raise ValueError("Unknown VGGT reference policy")
+    changed = reference != "first" or deduplicate
+    if changed:
+        if args.method != "vggt":
+            raise ValueError("VGGT inference ablations apply only to method vggt")
+        if args.output is None:
+            raise ValueError("VGGT inference ablations require an explicit separate --output")
+        if args.resume:
+            raise ValueError("VGGT inference ablations require a fresh output; --resume is unsupported")
+        if scene_name is not None:
+            default_output = Path(args.root) / "initialization" / scene_name / "vggt"
+            if Path(args.output).resolve() == default_output.resolve():
+                raise ValueError("VGGT inference ablations require a separate output from the baseline")
+    return changed
+
+def vggt_input_plan(frames, reference="first", deduplicate=False):
+    """Choose model inputs using training RGB only, retaining every output image.
+
+    Hashes are only candidate keys: any shared hash is checked by exact decoded
+    RGB comparison. The middle reference is selected from the full frame list
+    before deduplication. Its own frame is the representative of its group.
+    """
+    from PIL import Image
+    if reference not in {"first", "middle"} or not frames:
+        raise ValueError("A nonempty training list and valid reference policy are required")
+    if any(f.get("split", "train") != "train" for f in frames):
+        raise ValueError("VGGT inference inputs must contain training frames only")
+    clean = [{key: f[key] for key in ("name", "image_path", "width", "height")} for f in frames]
+    if len({f["name"] for f in clean}) != len(clean):
+        raise ValueError("Duplicate VGGT input names")
+
+    def pixels(index):
+        frame = clean[index]
+        with Image.open(frame["image_path"]) as im:
+            rgb = np.array(im.convert("RGB"), dtype=np.uint8)
+        if rgb.shape != (frame["height"], frame["width"], 3):
+            raise ValueError(f"Decoded RGB dimensions disagree: {frame['name']}")
+        return rgb
+
+    keys, representatives, group_for_original = [], [], []
+    groups = {}
+    for index in range(len(clean)):
+        rgb = pixels(index)
+        digest = hashlib.sha256(np.asarray(rgb.shape, dtype="<i8").tobytes() + rgb.tobytes()).hexdigest()
+        keys.append(digest)
+        if digest in groups:
+            group = groups[digest]
+            if not np.array_equal(rgb, pixels(representatives[group])):
+                raise ValueError("RGB digest collision: exact decoded pixels disagree")
+        else:
+            group = len(representatives)
+            groups[digest] = group
+            representatives.append(index)
+        group_for_original.append(group)
+    reference_index = 0 if reference == "first" else len(clean) // 2
+    if deduplicate:
+        reference_group = group_for_original[reference_index]
+        representatives[reference_group] = reference_index
+        group_order = [reference_group] + [g for g in range(len(representatives)) if g != reference_group]
+        inference_indices = [representatives[g] for g in group_order]
+        inference_for_group = {g: i for i, g in enumerate(group_order)}
+        original_to_inference = [inference_for_group[g] for g in group_for_original]
+    else:
+        inference_indices = [reference_index] + [i for i in range(len(clean)) if i != reference_index]
+        reverse = {original: inference for inference, original in enumerate(inference_indices)}
+        original_to_inference = [reverse[i] for i in range(len(clean))]
+    inference_frames = [clean[i] for i in inference_indices]
+    return inference_frames, original_to_inference, {
+        "reference_policy": reference, "reference_original_index": reference_index,
+        "reference_name": clean[reference_index]["name"],
+        "deduplication": "exact_decoded_rgb" if deduplicate else "disabled",
+        "num_original_training_frames": len(clean), "num_unique_rgb": len(representatives),
+        "num_inference_images": len(inference_frames),
+        "inference_input_names": [f["name"] for f in inference_frames],
+        "inference_to_original_index": inference_indices,
+        "original_to_inference_index": original_to_inference,
+        "original_input_rgb_sha256": keys,
+        "rgb_hash_definition": "sha256(little-endian int64 H,W,C plus contiguous RGB uint8 bytes)",
+        "duplicate_hashes_verified_by_exact_pixels": True,
+        "output_order": "unchanged original training frame order",
+        "point_sampling": "unchanged per-original-frame budgets and RNG order",
+        "reference_intrinsics_used": False, "reference_poses_used": False,
+        "bundle_adjustment": False,
+    }
+
+def audit_network_export(depth, extrinsics, intrinsics, transform, original_to_inference,
+                         cameras, official_unproject):
+    """Check actual exported cameras against official same-prediction geometry.
+
+    CPU-only; one dense official map at a time, up to nine deterministic valid
+    pixels per inference image. No inference, optimization, or RNG use occurs.
+    """
+    if len(cameras) != len(original_to_inference):
+        raise ValueError("Camera export lost original training images")
+    if (not len(depth) or len(extrinsics) != len(depth) or len(intrinsics) != len(depth)
+            or any(i < 0 or i >= len(depth) for i in original_to_inference)
+            or set(original_to_inference) != set(range(len(depth)))):
+        raise ValueError("Invalid inference-to-export camera mapping")
+    report = {"status": "running", "same_predictions": True, "additional_model_runs": 0,
+              "reference_data_used": False, "inference_images_checked": len(depth),
+              "exported_cameras_checked": len(cameras), "sample_count": 0,
+              "max_official_world_point_scaled_error": 0.,
+              "max_native_projection_error_pixels": 0.,
+              "max_network_projection_error_pixels": 0.,
+              "max_exported_pose_error": 0.,
+              # Network matrices are float32; inversion/reprojection can differ
+              # by a few 1e-5 pixels even for correctly exported cameras.
+              "world_scaled_tolerance": 2e-5, "pixel_tolerance": 1e-3,
+              "pose_tolerance": 1e-9}
+    inverse_transform = np.linalg.inv(transform)
+    exports_by_inference = [[] for _ in depth]
+    for original_index, inference_index in enumerate(original_to_inference):
+        exports_by_inference[inference_index].append(original_index)
+    for index, (d, ext, K) in enumerate(zip(depth, extrinsics, intrinsics)):
+        d = np.asarray(d).reshape(d.shape[0], d.shape[1])
+        valid = np.flatnonzero(np.isfinite(d) & (d > 0))
+        if not len(valid):
+            raise ValueError("No valid depth samples for camera export audit")
+        selected = valid[np.unique(np.linspace(0, len(valid)-1, min(9, len(valid)), dtype=int))]
+        ys, xs = np.unravel_index(selected, d.shape)
+        c2w = w2c_to_c2w(ext)
+        ours = unproject_selected(d, K, c2w, ys, xs)
+        official = official_unproject(d[None, ..., None], ext[None], K[None])[0, ys, xs]
+        if not np.isfinite(ours).all() or not np.isfinite(official).all():
+            report.update(status="failed", error="Nonfinite unprojected audit samples", inference_index=index)
+            return report
+        scale = np.maximum(1., np.maximum(np.abs(official), np.abs(ours)))
+        world_error = float(np.max(np.abs(ours-official)/scale))
+        pixels = np.stack((xs, ys, np.ones_like(xs)), axis=-1)
+        native_h = pixels @ inverse_transform.T
+        native = native_h[:, :2] / native_h[:, 2:]
+        local = ours @ ext[:3, :3].T + ext[:3, 3]
+        projected = local @ np.asarray(K, dtype=np.float64).T
+        network_error = float(np.max(np.abs(projected[:, :2]/projected[:, 2:] - pixels[:, :2])))
+        for original_index in exports_by_inference[index]:
+            camera = cameras[original_index]
+            exported_pose = np.asarray(camera["c2w"], dtype=np.float64)
+            if not np.isfinite(exported_pose).all() or not np.isfinite(camera["K"]).all():
+                report.update(status="failed", error="Nonfinite exported camera", original_index=original_index)
+                return report
+            pose_error = float(np.max(np.abs(exported_pose-c2w)))
+            exported_ext = np.linalg.inv(exported_pose)
+            exported_local = ours @ exported_ext[:3, :3].T + exported_ext[:3, 3]
+            projected = exported_local @ np.asarray(camera["K"], dtype=np.float64).T
+            if not np.isfinite(projected).all() or np.any(np.abs(projected[:, 2]) < 1e-12):
+                report.update(status="failed", error="Invalid exported projection", original_index=original_index)
+                return report
+            native_error = float(np.max(np.abs(projected[:, :2]/projected[:, 2:] - native)))
+            report["max_exported_pose_error"] = max(report["max_exported_pose_error"], pose_error)
+            report["max_native_projection_error_pixels"] = max(
+                report["max_native_projection_error_pixels"], native_error)
+        report["sample_count"] += len(selected)
+        report["max_official_world_point_scaled_error"] = max(
+            report["max_official_world_point_scaled_error"], world_error)
+        report["max_network_projection_error_pixels"] = max(
+            report["max_network_projection_error_pixels"], network_error)
+    errors = [report[k] for k in ("max_official_world_point_scaled_error",
+                                  "max_native_projection_error_pixels",
+                                  "max_network_projection_error_pixels", "max_exported_pose_error")]
+    passed = (np.isfinite(errors).all() and errors[0] <= report["world_scaled_tolerance"]
+              and max(errors[1:3]) <= report["pixel_tolerance"] and errors[3] <= report["pose_tolerance"])
+    report["status"] = "passed" if passed else "failed"
+    return report
+
+
 def network_initialize(args, frames, output, report):
+    validate_vggt_repair(args)
+    inference_frames = frames
+    original_to_inference = list(range(len(frames)))
+    if args.method == "vggt":
+        plan_start = time.perf_counter()
+        inference_frames, original_to_inference, plan = vggt_input_plan(
+            frames, getattr(args, "vggt_reference", "first"),
+            getattr(args, "vggt_deduplicate_exact_rgb", False))
+        report["vggt_inference"] = plan
+        report["timing_seconds"]["inference_input_plan"] = time.perf_counter() - plan_start
+        save_json(output / "status.json", report)
     import torch
     torch.set_num_threads(4)
     if torch.cuda.device_count() != 1:
@@ -364,8 +545,8 @@ def network_initialize(args, frames, output, report):
     torch.cuda.synchronize()
     report["timing_seconds"]["load_model"] = time.perf_counter() - begin
     begin = time.perf_counter()
-    progress("preprocess_images", num_images=len(frames))
-    images = load_and_preprocess_images([f["image_path"] for f in frames], **loader_kwargs)
+    progress("preprocess_images", num_images=len(inference_frames))
+    images = load_and_preprocess_images([f["image_path"] for f in inference_frames], **loader_kwargs)
     net_h, net_w = images.shape[-2:]
     A = preprocess_transform(args.method, frames[0]["width"], frames[0]["height"], net_w, net_h)
     report["preprocessing"] = {"loader_options": loader_kwargs, "network_width": net_w,
@@ -375,7 +556,7 @@ def network_initialize(args, frames, output, report):
     torch.cuda.synchronize()
     report["timing_seconds"]["image_load_preprocess"] = time.perf_counter() - begin
     begin = time.perf_counter()
-    progress("forward", method=args.method, num_images=len(frames), width=net_w, height=net_h)
+    progress("forward", method=args.method, num_images=len(inference_frames), width=net_w, height=net_h)
     amp_dtype = torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
     with torch.inference_mode(), torch.autocast("cuda", dtype=amp_dtype):
         predictions = model(images)
@@ -402,14 +583,15 @@ def network_initialize(args, frames, output, report):
     count_per_frame = args.max_points // len(frames)
     extra = args.max_points % len(frames)
     for i, frame in enumerate(frames):
-        c2w = w2c_to_c2w(ext[i])
-        restored_K = np.linalg.inv(A) @ K[i]
+        inference_index = original_to_inference[i]
+        c2w = w2c_to_c2w(ext[inference_index])
+        restored_K = np.linalg.inv(A) @ K[inference_index]
         if not np.isfinite(c2w).all() or not np.isfinite(restored_K).all():
             raise ValueError(f"Nonfinite predicted camera: {frame['name']}")
         cameras.append({"name": frame["name"], "width": frame["width"], "height": frame["height"],
                         "K": restored_K.tolist(), "c2w": c2w.tolist()})
-        d = depth[i].reshape(net_h, net_w)
-        conf = confidence[i].reshape(net_h, net_w)
+        d = depth[inference_index].reshape(net_h, net_w)
+        conf = confidence[inference_index].reshape(net_h, net_w)
         valid = np.isfinite(d) & (d > 0) & np.isfinite(conf)
         if not valid.any():
             raise ValueError(f"No valid depth: {frame['name']}")
@@ -418,8 +600,8 @@ def network_initialize(args, frames, output, report):
         thresholds.append(threshold)
         valid_counts.append(int(valid.sum()))
         ys, xs = spatial_samples(valid, count_per_frame + int(i < extra), rng)
-        xyz_list.append(unproject_selected(d, K[i], c2w, ys, xs))
-        rgb = images_cpu[i].permute(1, 2, 0).numpy()
+        xyz_list.append(unproject_selected(d, K[inference_index], c2w, ys, xs))
+        rgb = images_cpu[inference_index].permute(1, 2, 0).numpy()
         rgb_list.append(np.clip(np.rint(rgb[ys, xs] * 255), 0, 255).astype(np.uint8))
     xyz, rgb = np.concatenate(xyz_list), np.concatenate(rgb_list)
     report["filtering"] = {"drop_confidence_quantile": args.confidence_drop,
@@ -427,6 +609,16 @@ def network_initialize(args, frames, output, report):
                            "sampling": "equal per-frame budgets with spatial tile coverage then random fill",
                            "maximum_points": args.max_points}
     report["timing_seconds"]["filter_unproject"] = time.perf_counter() - begin
+    if args.method == "vggt":
+        from vggt.utils.geometry import unproject_depth_map_to_point_map
+        begin = time.perf_counter()
+        audit = audit_network_export(depth, ext, K, A, original_to_inference, cameras,
+                                     unproject_depth_map_to_point_map)
+        report["export_equivalence"] = audit
+        report["timing_seconds"]["export_equivalence"] = time.perf_counter() - begin
+        save_json(output / "status.json", report)
+        if audit["status"] != "passed":
+            raise RuntimeError("VGGT native camera/official unprojection equivalence audit failed")
     return cameras, xyz, rgb
 
 

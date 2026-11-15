@@ -1,0 +1,9 @@
+scene,method,iterations,test_psnr,test_ssim,test_lpips_vgg,provenance
+mip360-counter,colmap,15000,28.007026545206706,0.8920728226502737,0.2823630159099897,Reused saved 15k model from the original 30k run; no retraining and no new clean runtime.
+mip360-counter,vggt,15000,17.781747118631998,0.5830867330233256,0.5267979552348455,Reused saved 15k model from the original 30k run; no retraining and no new clean runtime.
+mip360-counter,omega,15000,19.058879057566326,0.609143449862798,0.47716799974441526,Reused saved 15k model from the original 30k run; no retraining and no new clean runtime.
+mip360-counter,da3,15000,22.507284863789877,0.6967796782652537,0.4335002223650614,Reused saved 15k model from the original 30k run; no retraining and no new clean runtime.
+mip360-stump,colmap,15000,26.260600447654724,0.7579375803470612,0.26892851665616035,Reused saved 15k model from the original 30k run; no retraining and no new clean runtime.
+mip360-stump,vggt,15000,19.272786259651184,0.30227604415267706,0.5416804514825344,Reused saved 15k model from the original 30k run; no retraining and no new clean runtime.
+mip360-stump,omega,15000,18.902221202850342,0.2790605463087559,0.5344109516590834,Reused saved 15k model from the original 30k run; no retraining and no new clean runtime.
+mip360-stump,da3,15000,18.747143030166626,0.28832375165075064,0.5668866410851479,Reused saved 15k model from the original 30k run; no retraining and no new clean runtime.
