@@ -1,0 +1,26 @@
+# Install CUDA 12.8 Torch wheels and pinned native extensions as in README.md.
+Pillow>=10.1,<13
+numpy==1.26.4
+PyYAML>=6,<7
+opencv-python>=4.10,<4.12
+scipy>=1.11,<2
+matplotlib>=3.8,<4
+torch==2.7.1
+torchvision==0.22.1
+lpips==0.1.4
+cupy-cuda12x==13.6.0
+cuda-python==12.8.0
+xformers==0.0.31
+huggingface-hub==0.36.2
+moviepy==1.0.3
+meshio
+tqdm
+addict
+kornia
+joblib
+timm
+hatchling>=1.25
+hatch-vcs>=0.4
+setuptools
+wheel
+ninja

@@ -7,7 +7,7 @@
 | 部分 | 内容 | 当前状态 |
 | --- | --- | --- |
 | [Part 1](part1/README.md) | 四种初始化与 3DGS 比较 | 已完成 3k 主比较、耗时、收敛与相机诊断 |
-| Part 2 | 稀疏视图重建与 full-view / sparse-view 对照 | 待开展 |
+| [Part 2](Part2/README.md) | i3dgs Full/Sparse reconstruction and controlled ablations | Code and frozen splits available; results and video remain local |
 | Part 3 | 生成辅助重建及迭代比较 | 待开展 |
 
 ## Part 1 主要结果
