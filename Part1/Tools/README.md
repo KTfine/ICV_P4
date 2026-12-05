@@ -41,7 +41,7 @@ activation, checks and shell launchers live in project-level [Scripts](../../Scr
 Data adapters are generated in `CV_PROJECT_CACHE/part1-runtime/data/`. Completed historical numerical
 reports remain in Result.
 
-The coordinator supports `--datasets all|course|bonus`. `--training-iterations 3000` stops immediately after the unmodified upstream 3k save, while keeping the 15k optimizer configuration and original learning-rate/densification schedules. Counter/Garden have no validation partition; they produce no artificial validation observations. The released 3k bundle covers the three course scenes only.
+The coordinator supports `--datasets all|course|bonus`. `--training-iterations 3000` stops immediately after the unmodified upstream 3k save, while keeping the 15k optimizer configuration and original learning-rate/densification schedules. Validation is now recorded every 200 steps through 3k, followed by the original later checkpoints for a full 15k run. New result collection replaces an entire scene/method validation trajectory, preventing mixed-run curves. Counter/Garden have no validation partition; they produce no artificial validation observations. The released 3k bundle covers the three course scenes only.
 
 `--gpus 1 2` optionally assigns independent scene/method jobs to two guarded GPU queues. All jobs retain their own seed and configuration; the coordinator writes the combined CSVs only after every requested case completes. The default uses one GPU selected by `--gpu`.
 

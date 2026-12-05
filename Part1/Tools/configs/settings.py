@@ -11,7 +11,8 @@ MANIFESTS={scene:prepared_manifest_path(scene) for scene in SCENES}
 
 TRAINING_ITERATIONS = 15000
 COMPARISON_ITERATION = 3000
-VALIDATION_ITERATIONS = (1000, 3000, 5000, 7000, 9000, 11000, 13000, 15000)
+VALIDATION_ITERATIONS = (*range(200, COMPARISON_ITERATION + 1, 200),
+                         5000, 7000, 9000, 11000, 13000, 15000)
 TRAINING = {
     "iterations": TRAINING_ITERATIONS, "position_lr_max_steps": 30000,
     "lambda_dssim": 0.2, "densify_from_iter": 500, "densify_until_iter": 15000,

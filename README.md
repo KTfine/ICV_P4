@@ -394,9 +394,11 @@ Source: [main results](Part1/Result/main_results.csv). Paper exports: [table PNG
 
 **Finding.** No initializer wins every scene. DA3 gives the highest test PSNR on Waymo, COLMAP on DL3DV, Counter and Garden, and VGGT-Omega on Re10K. Camera and image-quality measures should be considered together; a single initializer ranking does not describe every scene.
 
-### Validation convergence
+### Early validation progress
 
-The curves contain 96 observations from the original 12 course-scene training trajectories. No validation observations are fabricated for Counter or Garden. The dashed 3k marker identifies the checkpoint used in Table 1; the plot is not a separate test-driven checkpoint selection experiment.
+The figure uses the group's separate dense early-training diagnostic, with the same initializations, splits, seed and optimization schedules as the main study. The original data are available at [commit 147ab27, early3k/validation.csv](https://github.com/KTfine/ICV_P4/blob/147ab27d92bd90fb69f2bfe8ef4e966bfe61cbf8/part1/results/early3k/validation.csv). `Result/convergence.csv` preserves all 213 observations; the project and paper exporters select the 156 measurements on the 200-step grid through 3k. Each marker is a recorded validation-set mean. The horizontal axis begins at zero, but no zero-step value is available or inferred.
+
+Ten runs reach 3k. The Re10K VGGT and DA3 diagnostic runs stop at 600 and 700 steps, respectively; on the 200-step plotting grid both end at the last available 600-step sample. Missing points are left blank. These are separate early-training repeats, so their endpoints are not substituted for the retained 3k test comparison or joined to the old 15k trajectories. Counter and Garden have no validation observations.
 
 ![Validation PSNR over optimization steps for the four initializers](Part1/Output/convergence.png)
 

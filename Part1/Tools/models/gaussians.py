@@ -182,6 +182,7 @@ def main():
         duration = time.perf_counter() - val_start
         validation_seconds += duration
         result = {"iteration": iteration, "split": "val", "views": rows,
+                  "gaussian_count": int(len(scene.gaussians.get_xyz)),
                   "psnr": float(np.mean([r["psnr"] for r in rows])) if rows else None,
                   "ssim": float(np.mean([r["ssim"] for r in rows])) if rows else None,
                   "wall_seconds": time.perf_counter() - started,

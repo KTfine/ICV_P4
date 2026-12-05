@@ -1,21 +1,33 @@
-"""Title-free validation curves with one shared legend outside the axes."""
+"""Title-free validation progress through the paper's 3k comparison checkpoint."""
 from Part1.Evaluation.common import read_csv, setup, SCENE_ORDER, SCENE_LABELS
 
 
 METHOD_LABELS = {
     'colmap': 'COLMAP', 'da3': 'DA3', 'omega': 'VGGT-Omega', 'vggt': 'VGGT',
 }
+MAX_ITERATION = 3000
+SAMPLE_INTERVAL = 200
 
 
-def generate(source, output):
+def validation_records(source):
+    """Select actual measurements on the 200-step grid; never fill missing data."""
     rows = read_csv(source / 'convergence.csv')
     if not rows or any(row['split'] != 'validation' for row in rows):
         raise ValueError('Convergence figure requires validation measurements.')
+    rows = [row for row in rows if 0 <= int(row['iteration']) <= MAX_ITERATION
+            and int(row['iteration']) % SAMPLE_INTERVAL == 0]
+    if not rows:
+        raise ValueError('No measured validation checkpoints at or before 3k.')
+    return rows
+
+
+def generate(source, output):
+    rows = validation_records(source)
     scenes = [scene for scene in SCENE_ORDER if any(row['dataset'] == scene for row in rows)]
     plt = setup()
-    fig, axes = plt.subplots(1, len(scenes), squeeze=False, figsize=(4.5 * len(scenes), 4.0))
+    fig, axes = plt.subplots(1, len(scenes), squeeze=False, figsize=(4.5 * len(scenes), 4.8))
     # Reserve separate bands below the axes for scene labels and the legend.
-    fig.subplots_adjust(left=.055, right=.995, top=.97, bottom=.32, wspace=.28)
+    fig.subplots_adjust(left=.055, right=.995, top=.97, bottom=.27, wspace=.28)
     legend_handles = {}
     for index, (ax, scene) in enumerate(zip(axes[0], scenes)):
         scene_rows = [row for row in rows if row['dataset'] == scene]
@@ -28,18 +40,15 @@ def generate(source, output):
             line, = ax.plot(
                 [int(row['iteration']) for row in group],
                 [float(row['psnr']) for row in group], label=label,
+                marker='o', markersize=4,
             )
             legend_handles.setdefault(label, line)
-        checkpoints = sorted({int(row['comparison_iteration']) for row in scene_rows
-                              if row.get('comparison_iteration')})
-        for step in checkpoints:
-            label = f'{step / 1000:g}k checkpoint'
-            marker = ax.axvline(step, color='0.45', linestyle='--', linewidth=.8, label=label)
-            legend_handles.setdefault(label, marker)
+        ax.set_xlim(0, MAX_ITERATION + 50)
+        ax.set_xticks([0, 1000, 2000, MAX_ITERATION])
         ax.set_xlabel('Optimization steps')
         ax.xaxis.set_major_formatter(lambda step, _: f'{step / 1000:g}k')
         ax.set_ylabel('Validation PSNR (dB) ↑')
-        ax.text(.5, -.30, f'({chr(97 + index)}) {SCENE_LABELS[scene]}',
+        ax.text(.5, -.20, f'({chr(97 + index)}) {SCENE_LABELS[scene]}',
                 transform=ax.transAxes, ha='center', va='center', fontsize=11)
 
     fig.legend(list(legend_handles.values()), list(legend_handles),

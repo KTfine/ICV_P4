@@ -1,7 +1,7 @@
 """Collect completed native Part 1 artifacts into publication CSV records."""
 from pathlib import Path
 import shutil
-from Part1.Tools.records.storage import read_json, merge_csv
+from Part1.Tools.records.storage import read_json, merge_csv, write_csv
 from Part1.Tools.configs.paths import PROJECT
 
 def collect_part1(plan):
@@ -56,11 +56,27 @@ def collect_part1(plan):
             v=read_json(p)
             if not v['views']:continue
             curves.append({**base,'split':'validation','iteration':v['iteration'],
-                'comparison_iteration':plan['comparison_iteration'],'source_type':'fresh_native_resolution_15k_trajectory',
-                'training_seconds':v['wall_excluding_validation_seconds'],'psnr':v['psnr'],'ssim':v['ssim']})
+                'comparison_iteration':plan['comparison_iteration'],
+                'source_type':'fresh_native_resolution_3k_prefix' if plan['training_iterations']==3000 else 'fresh_native_resolution_15k_trajectory',
+                'training_seconds':v['wall_excluding_validation_seconds'],'psnr':v['psnr'],'ssim':v['ssim'],
+                'gaussian_count':v.get('gaussian_count','')})
     destination=PROJECT/'Part1/Result'
     keys=('dataset','method','stage','split','seed')
     merge_csv(destination/'main_results.csv',rows,keys)
     merge_csv(destination/'per_image_metrics.csv',frames,(*keys,'image_id'))
-    if curves:merge_csv(destination/'convergence.csv',curves,('dataset','method','split','seed','iteration'))
+    if curves:replace_convergence_runs(destination/'convergence.csv',curves)
     return destination
+
+
+def replace_convergence_runs(path, curves):
+    """Replace whole measured trajectories, never splice checkpoints from two runs."""
+    import csv
+    path = Path(path)
+    keys = ('dataset', 'method', 'split', 'seed')
+    identity = lambda row: tuple(str(row[k]) for k in keys)
+    incoming = {identity(row) for row in curves}
+    previous = []
+    if path.exists():
+        with path.open(newline='') as stream:
+            previous = [row for row in csv.DictReader(stream) if identity(row) not in incoming]
+    write_csv(path, [*previous, *curves])
