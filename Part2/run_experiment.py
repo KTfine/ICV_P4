@@ -5,43 +5,17 @@ import argparse
 import copy
 import json
 from pathlib import Path
+import sys
+if __package__ in (None, ""):
+    sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 
 # All user-facing experiment switches live here. Implementations are independent.
 EXPERIMENT = {
     "preset": "tuned",                  # baseline | tuned
-    "parameter_overrides": {},          # Official numerical parameters only
+    "datasets": "all",                  # all | course | bonus
     "seed": 42,
-    "evaluation_split": "validation",   # validation | test
+    "evaluation_split": "test",   # validation | test
     "gpu": 0,
-    "initialization": {
-        "strategy": "native",           # native | buffered_reliable | buffered_diverse
-                                       # window_greedy | window_dp | geometry_rerank
-        "pool_size": 30,
-        "pool_step": 10,
-        "diversity_weight": 0.25,
-        "plan_file": "",                # Frozen training-only plan for window/geometry methods
-        "window_scoring": {},           # Partial overrides of config.py defaults
-        "geometry": {},
-    },
-    "keyframe_supplement": {
-        "enabled": False,
-        "mode": "geometry",             # geometry | keyframe_control
-        "strategy": "temporal_coverage", # chronological | temporal_coverage | pose_coverage | quality_coverage
-        "fraction": 0.25,
-        "source_round": 0,              # Earlier treatment run, for matched-step control only
-    },
-    "nonkeyframe_replay": {
-        "enabled": False,
-        "schedule": "additional_epochs", # additional_epochs | replace_steps | keyframe_control
-        "fraction": 0.25,
-        "sampling": "with_replacement",
-        "min_inliers": 100,
-        "min_inlier_ratio": 0.5,
-        "min_coverage": 0.25,
-        "min_support_views": 2,
-        "min_support_inliers": 30,
-        "median_error_ratio": 0.5,
-    },
     "execution": {
         "mode": "train_evaluate",        # train_evaluate | evaluate_only | plot_only
         "source_run": None,
@@ -50,7 +24,7 @@ EXPERIMENT = {
     },
     "saving": {
         "checkpoints": True,
-        "all_rendered_images": False,
+        "all_rendered_images": False,     # Always score every held-out image; retain fixed previews by default.
         "diagnostics": True,
     },
     "plotting": {
@@ -63,28 +37,48 @@ EXPERIMENT = {
 
 
 def main(argv=None):
-    from config import validate_experiment
-    from runtime import CACHE, plan_experiment, execute_experiment
-    from dataset import PART2
+    from Part2.Tools.configs.settings import validate_experiment
+    from Part2.Tools.execution.runtime import CACHE
+    from Part2.Tools.execution.experiment import plan_experiment, execute_experiment
+    from Part2.Tools.data.dataset import PART2
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--report", action="store_true", help="Rebuild tables and figures from the current Result CSVs; no training.")
+    parser.add_argument("--datasets", choices=("all", "course", "bonus"))
+    parser.add_argument("--publish-run", type=int, help="Publish verified completed worker outputs after an interrupted reporting step; no training.")
     parser.add_argument("--preset", choices=("baseline", "tuned"))
     parser.add_argument("--evaluation-split", choices=("validation", "test"))
     parser.add_argument("--mode", choices=("train_evaluate", "evaluate_only", "plot_only"))
     parser.add_argument("--source-run", type=int)
     parser.add_argument("--round", type=int, help="Optional new run ID; existing IDs are never overwritten.")
     parser.add_argument("--gpu", type=int)
-    parser.add_argument("--parameters", type=Path, help="JSON numerical-parameter overrides.")
     parser.add_argument("--compare-with-run", type=int)
     parser.add_argument("--resume", action="store_true", default=None)
     parser.add_argument("--dry-run", action="store_true", default=None)
     parser.add_argument("--no-plots", action="store_true")
     parser.add_argument("--upstream-dir", type=Path, default=CACHE / "upstream" / "i3dgs")
-    parser.add_argument("--reference-dir", type=Path, default=CACHE / "references-v3")
+    parser.add_argument("--reference-dir", type=Path, default=None)
     parser.add_argument("--artifact-root", type=Path, default=CACHE / "experiments")
     parser.add_argument("--timeout", type=int, default=7200)
     args = parser.parse_args(argv)
+    if args.publish_run is not None:
+        if args.dry_run:
+            print(json.dumps({'mode':'publish','run':args.publish_run,'training_started':False,'writes':False}))
+            return 0
+        from Part2.Tools.records.reporting import publish_completed
+        print(json.dumps(publish_completed(args.publish_run, plots=not args.no_plots),indent=2))
+        return 0
+    if args.report:
+        if args.dry_run:
+            print(json.dumps({"mode":"report","writes":False,"training_started":False,"source":"Part2/Result"}))
+            return 0
+        from Part2.Tools.records.reporting import refresh
+        result=refresh(plots=not args.no_plots)
+        from Part1.Evaluation.project_readme import build
+        build()
+        print(json.dumps(result,indent=2))
+        return 0
     experiment = copy.deepcopy(EXPERIMENT)
-    for key in ("preset", "evaluation_split", "gpu"):
+    for key in ("preset", "datasets", "evaluation_split", "gpu"):
         value = getattr(args, key)
         if value is not None:
             experiment[key] = value
@@ -97,16 +91,14 @@ def main(argv=None):
     if args.no_plots:
         experiment["plotting"]["enabled"] = False
     try:
-        if args.parameters:
-            experiment["parameter_overrides"] = json.loads(args.parameters.read_text())
         experiment = validate_experiment(experiment)
         if args.round is not None and args.round <= 0:
             raise ValueError("round must be positive.")
         if args.timeout <= 0:
             raise ValueError("timeout must be positive.")
         if experiment["execution"]["mode"] == "plot_only":
-            from evaluation import compare_round, compare_runs
-            from plotting import plot_run
+            from Part2.Tools.metrics.evaluation import compare_round, compare_runs
+            from Part2.Evaluation.generate import plot_run
             number = experiment["execution"]["source_run"]
             compare_round(PART2, number)
             if experiment["plotting"]["compare_with_run"] is not None:

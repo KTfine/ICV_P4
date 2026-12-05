@@ -1,3 +1,0 @@
-scene,method,iterations,test_psnr,test_ssim,test_lpips_vgg,provenance
-re10k-1,vggt,15000,11.348886796406337,0.3168314386691366,0.49822734722069334,Reused saved 15k model from the original 30k run; no retraining and no new clean runtime.
-re10k-1,reference_k,15000,13.151013442448207,0.4073512021984373,0.3677777254155704,Reused saved 15k model from the original 30k run; no retraining and no new clean runtime.

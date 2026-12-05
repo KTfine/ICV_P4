@@ -1,262 +1,106 @@
-# Part 2 — i3dgs experiments
+# Part 2: integrated i3dgs under Full and Sparse inputs
 
-One entry point controls reconstruction, independent evaluation and plotting.
-Only i3dgs is retained. This refactor changes organization, not the frozen
-baseline/tuned configurations, dataset protocol or quality formulas.
+## Research question and implementation
 
-## Start here
+Can an integrated camera-estimation and Gaussian-reconstruction method benefit from numerical tuning, and what remains difficult when only a small training subset is available? Native **i3dgs** estimates cameras and grows/optimizes its Gaussian scene incrementally from ordered RGB images.
 
-Edit `EXPERIMENT` at the top of [run_experiment.py](run_experiment.py).
-Activate the Python 3.12 GPU environment described below, then run from the
-repository root:
+We compare the original numerical baseline with the validation-selected tuned configuration. The original course measurements use runs 100/101; Counter and Garden use baseline run 102 and tuned run 103 as transfer tests with the same frozen presets and existing spatially selected Sparse inputs. Each scene is evaluated in **both Full and Sparse**. Counter/Garden use no validation set and receive no parameter tuning. The keyframe-selection and initialization algorithms are the native ones. Full/Sparse use identical parameters within a preset, seed 42 and identical held-out views under the [shared data protocol](../Data/README.md).
 
-```bash
-cd Part2
-python -B run_experiment.py --dry-run
-python -B run_experiment.py --preset baseline
-python -B run_experiment.py --preset tuned
-```
+The retained tuning changes optimization budgets and numerical settings, including stronger bootstrap optimization, more incremental Gaussian updates and a final fine-tuning phase. The exact recipes are in [the preset configuration](Tools/configs/settings.py). No keyframe replacement, backfill or non-keyframe replay method is included in this paper comparison.
 
-Dry runs validate configuration, source revision, data and reference cameras
-without starting training, constructing a model or creating a numbered output.
-They require the local pinned upstream source to resolve official defaults.
-They never install or download anything.
+![Part 2 workflow: paired Full/Sparse i3dgs reconstruction and held-out comparison](Output/part2_pipeline.png)
 
-Every formal run executes all three datasets in both Full and Sparse settings.
-There is no public single-dataset or Full-only training switch.
-Default evaluation is validation. Select `--evaluation-split test` explicitly
-after freezing the intended configuration; do not tune on test results.
+[Vector PDF](Output/part2_pipeline.pdf). Each Full/Sparse input and baseline/tuned preset runs independently through native i3dgs. The single return arrow denotes incremental processing; final fine-tuning is used only by the tuned preset. Test rendering follows the shared training-only alignment protocol. Icons are schematic; the figure has no embedded title.
 
-## Configuration
+## Qualitative comparison
 
-- `preset`: `baseline` restores the original numerical parameters used in
-  historical run 100; `tuned` is the validation-selected native configuration
-  used in run 101. Both retain the same RGB-only adapter and numerical fixes.
-- `parameter_overrides`: temporary overrides of exposed numerical parameters.
-  Presets are not modified. Unknown keys and invalid types are rejected.
-- `initialization.strategy`: `native`, `buffered_reliable`,
-  `buffered_diverse`, `window_greedy`, `window_dp`, or `geometry_rerank`.
-  Window/geometry methods require a frozen training-only `plan_file`.
-  `window_scoring` and `geometry` accept partial default overrides.
-- `keyframe_supplement`: post-map insertion using chronological, temporal,
-  pose or quality coverage. `keyframe_control` uses the extra step budget
-  recorded by an earlier compatible treatment run.
-- `nonkeyframe_replay`: accepted non-keyframe observations. Schedules are
-  `replace_steps`, `additional_epochs`, and `keyframe_control`.
-  Only the implemented with-replacement sampler is exposed.
-- `execution.mode`: `train_evaluate`, `evaluate_only`, or `plot_only`.
-- `saving`: checkpoint retention, all evaluated renders, detailed diagnostics.
-  Configuration, scores and minimum provenance are always retained.
-- `plotting`: image grids, metric charts and comparison with an earlier run.
+Each plate uses the same fixed test view nearest the original sequence midpoint for each dataset, read from the CSV's `preview_image_id`. Columns follow Waymo, DL3DV, Re10K, Counter and Garden; rows are reference, Full reconstruction and Sparse reconstruction. Baseline and tuned figures use the same cameras and full frames.
 
-Disabled method sections retain the native preset's effective configuration.
-Replay and keyframe supplementation cannot be enabled together. Both require
-native initialization and positive final fine-tuning epochs; replay additionally
-requires disabled color correction. Unsupported combinations fail before a run.
+**Original baseline**
 
-For `additional_epochs`, 0.25 means one observation epoch after every four
-keyframe epochs. Each observation epoch draws, with replacement, as many
-samples as there are accepted observations. It does not necessarily add 25%
-to the optimizer steps. Report actual steps and use matched-compute controls.
+![Baseline i3dgs reference, Full and Sparse reconstructions](Output/part2_baseline_render_comparison.png)
 
-The entry file is the user settings location. Preset definitions live in
-`config.py`; implementation belongs in `models.py` and `methods/`.
+**Validation-selected tuning**
 
-## Modules
+![Tuned i3dgs reference, Full and Sparse reconstructions](Output/part2_tuned_render_comparison.png)
 
-| File | Responsibility |
-| --- | --- |
-| run_experiment.py | Visible switches, CLI and mode selection |
-| config.py | Presets, parameter resolution and compatibility checks |
-| models.py | Official i3dgs construction, hooks and rendering |
-| methods/ | Initialization, selection, supplementation and replay |
-| dataset.py | Frozen partitions, uniform Sparse inputs and RGB preparation |
-| cameras.py | Reference conventions, Waymo correction and Sim(3) alignment |
-| evaluation.py | Image/pose metrics, checkpoint evaluation and comparisons |
-| storage.py | Atomic records, provenance checks and numbered outputs |
-| plotting.py | Draw stored results without training |
-| runtime.py | Local assets, GPU workers, six-job execution and resume |
-| splits/ | Unchanged imported partition manifests |
-| output/ | Local experiment results; excluded from Git |
-| video/ | Local presentation assets; excluded from Git |
+## Table 2a — Full reconstruction
 
-## Frozen data protocol
+All image-quality values are full-test-set means. Bold compares baseline/tuned within a scene; the delta row is **tuned minus baseline**. Positive PSNR/SSIM deltas and negative LPIPS/ATE deltas indicate improvement. Time is the recorded experiment cost.
 
-Obtain the exact course-provided scenes; raw images, calibration files, reference
-poses and pretrained weights are not redistributed here. Keep original filenames
-and bytes. Part2 expects the following local paths relative to the repository:
+<!-- BEGIN TABLE PART2 FULL -->
 
-```text
-data/
-    405841/FRONT/{rgb,calib,gt,gt_old}/
-    DL3DV-2/{rgb/,cameras.json,intrinsics.json}
-    Re10k-1/{images/,cameras.json,intrinsics.json}
-```
+| Scene | Parameters | PSNR (dB) ↑ | SSIM ↑ | LPIPS ↓ | ATE ↓ | Init. (s) ↓ | Total (s) ↓ |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Waymo | Baseline | 18.511 | 0.6254 | 0.4978 | 0.7122 | **17.700** | **28.175** |
+| Waymo | Tuned | **22.077** | **0.7161** | **0.3333** | **0.2394** | 18.270 | 45.586 |
+| Waymo | Δ Tuned − Baseline | +3.566 | +0.0907 | -0.1645 | -0.4728 | +0.570 | +17.412 |
+| DL3DV | Baseline | 21.212 | 0.6730 | 0.3533 | 0.0167 | **18.706** | **24.702** |
+| DL3DV | Tuned | **25.599** | **0.8290** | **0.1804** | **0.0035** | 19.294 | 32.593 |
+| DL3DV | Δ Tuned − Baseline | +4.386 | +0.1560 | -0.1728 | -0.0132 | +0.588 | +7.891 |
+| Re10K | Baseline | 17.179 | 0.6495 | 0.3851 | **0.0051** | **20.161** | **21.669** |
+| Re10K | Tuned | **18.554** | **0.6906** | **0.2130** | 0.0071 | 20.707 | 23.757 |
+| Re10K | Δ Tuned − Baseline | +1.374 | +0.0411 | -0.1721 | +0.0019 | +0.546 | +2.088 |
+| Counter | Baseline | **23.040** | **0.6889** | 0.2526 | **0.0093** | 17.049 | **51.186** |
+| Counter | Tuned | 22.217 | 0.6402 | **0.2286** | 0.0103 | **16.198** | 130.342 |
+| Counter | Δ Tuned − Baseline | -0.823 | -0.0487 | -0.0240 | +0.0010 | -0.852 | +79.156 |
+| Garden | Baseline | 24.346 | 0.7404 | 0.2240 | 0.0057 | **15.263** | **50.619** |
+| Garden | Tuned | **26.165** | **0.8217** | **0.1546** | **0.0040** | 15.926 | 132.786 |
+| Garden | Δ Tuned − Baseline | +1.819 | +0.0812 | -0.0694 | -0.0017 | +0.663 | +82.166 |
 
-The existing Part1 instructions use `data/course/`. To share those original
-files, create local links from `data/405841`, `data/DL3DV-2` and `data/Re10k-1`
-to their corresponding `data/course/` directories. Do not substitute Part1's
-processed image exports. Frozen manifests verify original image content before
-an experiment; changing paths must not change the selected files.
+<!-- END TABLE PART2 FULL -->
 
-| Dataset | Full train | Sparse train | Validation | Test |
-| --- | ---: | ---: | ---: | ---: |
-| Waymo-405841 | 159 | 20 | 20 | 20 |
-| DL3DV-2 | 245 | 11 | 30 | 31 |
-| Re10K-1 | 185 | 10 | 28 | 28 |
+Source: [measured main results](Result/main_results.csv), filtered to Full; deltas are calculated by Evaluation. Paper exports: [PNG](Output/table2_full.png), [LaTeX](Output/table2_full.tex).
 
-Seed is fixed to 42. Partitions and held-out duplicate exclusions follow the
-imported ICV_P4 manifests. Sparse uses original ranks 0, stride, ... with stride
-10 for Waymo and 30 for DL3DV/Re10K, not every nth surviving training image.
-Sparse is a strict subset of Full. This refactor introduces no new deduplication,
-endpoint insertion or image substitution.
+## Table 2b — Sparse reconstruction
 
-The model receives ordered training RGB only. Preprocessing includes Waymo
-undistortion and maximum dimension 640. Reference extrinsics and held-out RGB
-are evaluation-only. One Sim(3), fitted on registered training cameras, maps all
-held-out reference cameras into model coordinates. There is no held-out pose
-or exposure optimization. Existing references-v3 Waymo correction is applied
-exactly once.
+<!-- BEGIN TABLE PART2 SPARSE -->
 
-Metrics include PSNR ↑, SSIM ↑, LPIPS ↓, training-trajectory ATE RMSE ↓, rotation
-error ↓, registration count/rate, initialization/reconstruction time and peak
-allocated VRAM. Pose references may be proxies: retain their source units and
-do not average ATE across scenes. Checkpoint evaluation inherits reconstruction
-cost from its source run. Shared-host timings are not controlled speed claims.
+| Scene | Parameters | PSNR (dB) ↑ | SSIM ↑ | LPIPS ↓ | ATE ↓ | Init. (s) ↓ | Total (s) ↓ |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Waymo | Baseline | 18.219 | 0.6129 | 0.5135 | 0.4419 | **17.425** | **20.143** |
+| Waymo | Tuned | **21.121** | **0.6815** | **0.3926** | **0.2678** | 18.130 | 35.946 |
+| Waymo | Δ Tuned − Baseline | +2.902 | +0.0686 | -0.1209 | -0.1740 | +0.706 | +15.802 |
+| DL3DV | Baseline | 21.537 | **0.7227** | 0.3916 | 0.0260 | **17.446** | **19.720** |
+| DL3DV | Tuned | **22.038** | 0.7072 | **0.2845** | **0.0258** | 17.924 | 22.314 |
+| DL3DV | Δ Tuned − Baseline | +0.501 | -0.0155 | -0.1070 | -0.0002 | +0.478 | +2.593 |
+| Re10K | Baseline | 14.160 | 0.4793 | 0.4482 | **0.0048** | **17.715** | **19.208** |
+| Re10K | Tuned | **18.917** | **0.7262** | **0.2196** | 0.0057 | 18.843 | 21.054 |
+| Re10K | Δ Tuned − Baseline | +4.757 | +0.2470 | -0.2286 | +0.0010 | +1.128 | +1.846 |
+| Counter | Baseline | 18.217 | 0.5321 | 0.4733 | 0.0269 | **15.842** | **21.406** |
+| Counter | Tuned | **19.885** | **0.5873** | **0.3922** | **0.0138** | 16.249 | 34.521 |
+| Counter | Δ Tuned − Baseline | +1.668 | +0.0552 | -0.0812 | -0.0131 | +0.407 | +13.114 |
+| Garden | Baseline | 19.317 | 0.4182 | 0.4534 | **0.0102** | **15.323** | **19.749** |
+| Garden | Tuned | **19.682** | **0.5261** | **0.3544** | 0.0160 | 15.796 | 29.585 |
+| Garden | Δ Tuned − Baseline | +0.365 | +0.1078 | -0.0989 | +0.0058 | +0.473 | +9.836 |
 
-## Output layout
+<!-- END TABLE PART2 SPARSE -->
 
-```text
-output/<run>/
-    parameters.json
-    diagnostics.json
-    run.log
-    full/
-        metrics.csv
-        per_image_metrics.csv
-        <dataset>__<image-id>__full.png
-    sparse/
-        metrics.csv
-        per_image_metrics.csv
-        <dataset>__<image-id>__sparse.png
-    comparison.csv
-    comparison.png
-    metrics.png
-```
+Source: [measured main results](Result/main_results.csv), filtered to Sparse; deltas are calculated by Evaluation. Paper exports: [PNG](Output/table2_sparse.png), [LaTeX](Output/table2_sparse.tex).
 
-Each setting has three fixed preview images and one CSV row per dataset.
-All held-out images are scored, not just the previews. CSVs have no status
-column; failures/completion belong in `diagnostics.json`.
-Optional all-view PNGs go in `<setting>/renders/<dataset>/`.
+**Finding.** Tuning improves test PSNR in all six course settings and three of four transfer settings. Counter Full drops from 23.040 to 22.217 dB, while its Sparse case improves from 18.217 to 19.885 dB. Garden improves from 24.346 to 26.165 dB in Full and 19.317 to 19.682 dB in Sparse. These test results are retained without further tuning. Full has higher tuned PSNR on Waymo, DL3DV, Counter and Garden, while Re10K still favors Sparse. More RGB inputs and larger optimization budgets therefore do not guarantee better reconstruction: the estimated geometry and views actually registered/optimized also matter.
 
-`comparison.csv` contains Full, Sparse and Sparse-minus-Full differences.
-Cross-run exports are `vs_<reference>_<full|sparse>.csv/png`, with reference,
-current and current-minus-reference measurements. Comparisons require identical
-training membership, held-out support, reference cameras and metric protocol.
+## Recorded evidence and connection to Part 3
 
-Large checkpoints and worker artifacts remain in
-`~/.cache/cv-project4/experiments/i3dgs/<run>/`. Use `CV_PROJECT_CACHE` or
-explicit path options to relocate the cache. Disabling checkpoint retention
-irreversibly removes only this successful training run's model directories
-after evaluation; pretrained assets, data and other runs are untouched.
+[Main results](Result/main_results.csv) preserve all 20 aggregates, including registration, camera errors, timing and memory. Evaluation calculates Full/Sparse differences directly from those rows. [Per-image metrics](Result/per_image_metrics.csv) contain 532 image-level scores. The 20 fixed midpoint renders are saved in `Output/Images/<dataset>/`; missing non-preview render files are not represented as available images. The original three-scene measurements are unchanged, and the eight new cases were measured on an RTX 4090.
 
-## Replot, re-evaluate or resume
+The historical Part 3 study used the tuned Sparse recipe and its frozen selections for R0. It retains its original measured R0 states; the new Counter/Garden runs are independent repeats and do not replace Part 3's existing measurements. For a new complete experiment, train all five scenes under one tuned Part 2 run ID and pass that ID to Part 3 with `--r0-run`. No additional images or reference-camera supervision are introduced at this handoff.
 
-The following commands are examples for a machine with those local run IDs.
-A fresh clone does not include historical results or checkpoints. Run new
-experiments first, or restore the corresponding local artifacts; the public
-code does not depend on the omitted `video/` or `output/` directories to train.
+<details>
+<summary>Part 2 code and commands</summary>
+
+[`run_experiment.py`](run_experiment.py) chooses baseline/tuned, evaluation split, GPU and output switches. [Tools](Tools/README.md) separates the native model, dataset loader, runtime, metrics and records; [Evaluation](Evaluation/) generates the tables and figures. Run from the project root:
 
 ```bash
-python -B run_experiment.py --mode plot_only --source-run 101 --compare-with-run 100
-python -B run_experiment.py --mode evaluate_only --source-run 101 --evaluation-split test --dry-run
-python -B run_experiment.py --resume --source-run 123 --dry-run
+bash Scripts/run.sh part2 --report                 # Rebuild retained results and figures
+bash Scripts/run.sh part2 --preset baseline --datasets all --dry-run
+bash Scripts/run.sh part2 --preset tuned --datasets all --dry-run
 ```
 
-Replotting uses no GPU and does not change metrics. Checkpoint evaluation creates
-a new numbered run, inherits the source model configuration and verifies its
-checkpoint/cameras without training. Retained external artifacts are required.
-In this mode the source run, not the current preset selector, defines the model.
+A new training run schedules all five scenes in Full and Sparse by default; `--datasets course` or `--datasets bonus` explicitly limits its scope while retaining the paired settings. Numerical selection uses validation; the reported test comparisons use the frozen recipes. The pinned i3dgs source and configured CUDA/PyTorch environment are required for training; source/runtime caches stay in `CV_PROJECT_CACHE`. New trained scenes are saved in `Checkpoint/Part2/<run>/<full|sparse>/<scene>/model/`, and downloaded weights are read from `Pretrained/`. The tuned final state is `model/40/`; its automatically saved `training.json` lets Part 3 load it without a cache-path lookup.
 
-Resume applies to new-layout training runs with unchanged scientific settings,
-code, GPU, data, references and paths. Restore the original settings, then set
-`resume=True` and `source_run`. Completed jobs are verified/reused. Interrupted
-workspaces are preserved in external `failed_attempts/` before retrying.
-Only a complete six-job run produces a paired comparison. Historical runs
-cannot be resumed under the new implementation.
+The `part2` environment is selected by the shared [Scripts](../Scripts/) entry points. Installation, existing-environment overrides and read-only checks are documented in the [root environment guide](../README.md#environment-setup-and-execution).
 
-## Environment
+</details>
 
-Official source: https://github.com/graphdeco-inria/i3dgs
-
-Pinned commit: `cf4d5b9762359a1d6de76fb9abf7b3dc764c1a42`.
-Keep source/weights outside the public project. The existing environment uses
-Python 3.12, PyTorch 2.7.1+cu128, torchvision 0.22.1+cu128 and project-local CUDA
-12.8, built for RTX 4090. Install CUDA 12.8 Torch wheels before requirements;
-Python requirements alone do not build the official native CUDA extensions.
-
-Pinned dependencies:
-
-- Depth-Anything-3: `40674546e40144452ec93035ac77d762f4b5d16f`
-- MegaLoc: `5fe0dd697c4a70ba3e23607f6716ab3c606b16db`
-- fused-ssim: `a7c48d6dd7ac6dc39a7958c7c4452e0b10418f38`
-- graphdecoviewer i3dgs-fixes: `e38ebe5b1aa663a0cb3e1f06a2383f9128ef56b4`
-
-Build official diff-gaussian-rasterization/simple-knn with a CUDA 12.8 toolkit
-matching the pinned Torch build. Host-specific compiler compatibility fixes may
-be required; do not change the reconstruction algorithms to work around an
-installation problem. Runtime verifies pinned source and weight hashes.
-Imports never download assets.
-
-The default external asset layout is:
-
-```text
-~/.cache/cv-project4/
-    cuda-12.8/
-    upstream/{i3dgs,Depth-Anything-3,MegaLoc,fused-ssim,graphdecoviewer}/
-    weights/DA3-BASE/{config.json,model.safetensors}
-    weights/MegaLoc/{config.json,model.safetensors}
-    torch/hub/checkpoints/vgg16-397923af.pth
-    references-v3/{waymo-405841,dl3dv-2,re10k-1}.json
-    experiments/i3dgs/
-```
-
-The official i3dgs checkout also needs its initialized submodules, XFeat and
-LighterGlue assets, and `models/depth_anything_v2_vits.pth`. Acquire upstream
-code and weights through their official projects and comply with their
-licenses. Expected commits and weight hashes are enforced in `runtime.py`.
-Set `CV_PROJECT_CACHE` before running if using another cache location.
-
-For a fresh installation, prepare evaluation-only camera manifests after
-placing the original course data. Run this from `Part2/`, using a new
-destination if manifests already exist:
-
-```bash
-python -B -c "import cameras; raise SystemExit(cameras.main())" \
-    --output ~/.cache/cv-project4/references-v3 \
-    --waymo-correction fixed-extrinsic
-```
-
-With a custom cache, change the output path accordingly. The camera audit uses
-training images to check conventions; reference poses never enter reconstruction.
-Review any failed convention audit rather than silently bypassing it.
-
-## Git distribution and local history
-
-Only source, dependency declarations and frozen split manifests are tracked.
-`.gitignore` excludes `video/`, `output/`, Python caches, local environments
-and credentials. The existing Part1 files and result artifacts are independent
-of these Part2 exclusions. No raw data or model weights are added by Part2.
-
-Old `i3dgs/Full-View Reconstruction/logs/N` and
-`i3dgs/Sparse-View Reconstruction/logs/N` are now
-`output/N/full` and `output/N/sparse`; comparisons are at `output/N/`.
-IDs and historical CSV/PNG/JSON bytes are unchanged. Setting-level historical
-parameter files remain because their hashes are embedded in original PNGs.
-New experiments save a single root parameter snapshot.
-
-The original workstation retains `output/legacy_source.zip`,
-`output/EXPERIMENT_HISTORY.md` and `video/audit_results.py` for historical
-provenance. These files and the existing movie/audio assets are deliberately
-not distributed through Git. Their omission does not change either preset,
-the input selections, or the independent evaluation rules.
+`Result/` contains only measured aggregate and per-image CSVs. `--report` reads these CSVs directly. Execution metadata and logs live in `CV_PROJECT_CACHE/runs/Part2/<run>/`; publication images live in `Output/Images/<dataset>/` with preset, Full/Sparse and image ID in the filename. Backfill runs merge new scene rows into the existing CSVs instead of replacing the course results.

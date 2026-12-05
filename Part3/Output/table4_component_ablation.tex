@@ -1,0 +1,31 @@
+\begin{tabular}{lllllllll}
+\toprule
+Scene & Method & HAD & Dropout & ArtiFixer & PSNR $\uparrow$ & SSIM $\uparrow$ & LPIPS $\downarrow$ & $\Delta$ PSNR vs All $\uparrow$ \\
+\midrule
+Waymo & Generation base & -- & -- & -- & 21.267 & 0.6815 & 0.3795 & -0.252 \\
+Waymo & Without HAD & -- & $\checkmark$ & $\checkmark$ & 21.504 & 0.6896 & 0.3780 & -0.015 \\
+Waymo & Without dropout & $\checkmark$ & -- & $\checkmark$ & 21.442 & 0.6875 & \textbf{0.3767} & -0.076 \\
+Waymo & Without ArtiFixer & $\checkmark$ & $\checkmark$ & -- & 21.405 & 0.6873 & 0.3792 & -0.114 \\
+Waymo & All components & $\checkmark$ & $\checkmark$ & $\checkmark$ & \textbf{21.518} & \textbf{0.6908} & 0.3782 & +0.000 \\
+DL3DV & Generation base & -- & -- & -- & 22.066 & 0.7080 & 0.2644 & -0.289 \\
+DL3DV & Without HAD & -- & $\checkmark$ & $\checkmark$ & 22.351 & 0.7177 & 0.2558 & -0.003 \\
+DL3DV & Without dropout & $\checkmark$ & -- & $\checkmark$ & 22.285 & 0.7160 & \textbf{0.2512} & -0.070 \\
+DL3DV & Without ArtiFixer & $\checkmark$ & $\checkmark$ & -- & 22.211 & 0.7130 & 0.2648 & -0.143 \\
+DL3DV & All components & $\checkmark$ & $\checkmark$ & $\checkmark$ & \textbf{22.355} & \textbf{0.7181} & 0.2551 & +0.000 \\
+Re10K & Generation base & -- & -- & -- & 19.153 & 0.7363 & 0.1831 & -0.325 \\
+Re10K & Without HAD & -- & $\checkmark$ & $\checkmark$ & \textbf{19.565} & 0.7453 & 0.1781 & +0.087 \\
+Re10K & Without dropout & $\checkmark$ & -- & $\checkmark$ & 19.485 & 0.7449 & \textbf{0.1762} & +0.007 \\
+Re10K & Without ArtiFixer & $\checkmark$ & $\checkmark$ & -- & 19.262 & 0.7413 & 0.1826 & -0.216 \\
+Re10K & All components & $\checkmark$ & $\checkmark$ & $\checkmark$ & 19.478 & \textbf{0.7460} & 0.1778 & +0.000 \\
+Counter & Generation base & -- & -- & -- & 20.068 & 0.5947 & 0.3774 & -0.368 \\
+Counter & Without HAD & -- & $\checkmark$ & $\checkmark$ & 20.392 & 0.6107 & 0.3699 & -0.044 \\
+Counter & Without dropout & $\checkmark$ & -- & $\checkmark$ & 20.278 & 0.6077 & 0.3703 & -0.158 \\
+Counter & Without ArtiFixer & $\checkmark$ & $\checkmark$ & -- & 20.198 & 0.6042 & 0.3735 & -0.238 \\
+Counter & All components & $\checkmark$ & $\checkmark$ & $\checkmark$ & \textbf{20.436} & \textbf{0.6143} & \textbf{0.3688} & +0.000 \\
+Garden & Generation base & -- & -- & -- & 20.117 & 0.5404 & 0.3349 & -0.403 \\
+Garden & Without HAD & -- & $\checkmark$ & $\checkmark$ & 20.425 & 0.5523 & 0.3348 & -0.094 \\
+Garden & Without dropout & $\checkmark$ & -- & $\checkmark$ & 20.076 & 0.5472 & \textbf{0.3328} & -0.443 \\
+Garden & Without ArtiFixer & $\checkmark$ & $\checkmark$ & -- & 20.193 & 0.5447 & 0.3384 & -0.327 \\
+Garden & All components & $\checkmark$ & $\checkmark$ & $\checkmark$ & \textbf{20.519} & \textbf{0.5541} & 0.3341 & +0.000 \\
+\bottomrule
+\end{tabular}

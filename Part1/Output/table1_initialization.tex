@@ -1,0 +1,26 @@
+\begin{tabular}{lllllllll}
+\toprule
+Scene & Initializer & PSNR $\uparrow$ & SSIM $\uparrow$ & LPIPS $\downarrow$ & nATE (\%) $\downarrow$ & Rotation $\downarrow$ & Init. (s) $\downarrow$ & Total (s) $\downarrow$ \\
+\midrule
+Waymo & COLMAP & 21.457 & 0.7824 & 0.4548 & \textbf{0.8258} & 0.631 & 272.62 & 479.31 \\
+Waymo & VGGT & 19.223 & 0.7625 & 0.5175 & 2.4934 & 1.070 & 52.72 & 381.60 \\
+Waymo & VGGT-Omega & 21.163 & 0.7841 & 0.4857 & 0.8976 & 0.689 & 43.25 & \textbf{318.89} \\
+Waymo & DA3 & \textbf{22.653} & \textbf{0.8036} & \textbf{0.4479} & 1.0448 & \textbf{0.630} & \textbf{40.97} & 352.19 \\
+DL3DV & COLMAP & \textbf{24.143} & \textbf{0.7901} & 0.1863 & \textbf{0.3467} & \textbf{0.277} & \textbf{30.12} & \textbf{52.26} \\
+DL3DV & VGGT & 19.575 & 0.5496 & 0.2303 & 0.8383 & 0.540 & 146.41 & 177.74 \\
+DL3DV & VGGT-Omega & 22.440 & 0.7160 & \textbf{0.1455} & 0.3898 & 0.298 & 50.00 & 81.41 \\
+DL3DV & DA3 & 23.790 & 0.7742 & 0.2162 & 0.4619 & 0.315 & 131.06 & 160.83 \\
+Re10K & COLMAP & 16.740 & 0.6225 & 0.1529 & 0.8875 & 0.599 & 54.43 & 77.48 \\
+Re10K & VGGT & 11.354 & 0.3167 & 0.5034 & 3.6443 & 3.963 & 89.05 & 119.73 \\
+Re10K & VGGT-Omega & \textbf{18.753} & \textbf{0.6771} & \textbf{0.1385} & \textbf{0.8201} & 0.879 & \textbf{36.82} & \textbf{65.78} \\
+Re10K & DA3 & 14.429 & 0.4942 & 0.2431 & 2.0255 & \textbf{0.333} & 80.59 & 109.29 \\
+Counter & COLMAP & \textbf{25.374} & \textbf{0.8235} & \textbf{0.3711} & \textbf{0.0376} & \textbf{0.028} & 201.76 & 316.76 \\
+Counter & VGGT & 18.021 & 0.6048 & 0.5704 & 1.1401 & 0.691 & 49.84 & 175.69 \\
+Counter & VGGT-Omega & 19.048 & 0.6266 & 0.5324 & 0.6361 & 0.458 & \textbf{39.61} & \textbf{166.70} \\
+Counter & DA3 & 21.959 & 0.6930 & 0.4962 & 0.3839 & 0.353 & 45.66 & 190.21 \\
+Garden & COLMAP & \textbf{23.246} & \textbf{0.6298} & \textbf{0.3409} & \textbf{0.0614} & \textbf{0.044} & 79.91 & 166.41 \\
+Garden & VGGT & 18.963 & 0.3201 & 0.5170 & 0.9549 & 0.358 & 34.88 & 121.09 \\
+Garden & VGGT-Omega & 18.203 & 0.2806 & 0.5006 & 0.5665 & 0.401 & \textbf{30.04} & \textbf{113.55} \\
+Garden & DA3 & 19.318 & 0.3338 & 0.6016 & 0.9444 & 0.525 & 31.83 & 115.43 \\
+\bottomrule
+\end{tabular}

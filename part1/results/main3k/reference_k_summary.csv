@@ -1,3 +1,0 @@
-scene,method,condition,iterations,test_psnr,test_ssim,test_lpips_vgg
-re10k-1,vggt,pred-k-pred-pose,3000,11.349492141178676,0.3161762436585767,0.5019112559301513
-re10k-1,reference_k,ref-k-pred-pose,3000,13.21751138142177,0.4083088976996286,0.38757445237466265

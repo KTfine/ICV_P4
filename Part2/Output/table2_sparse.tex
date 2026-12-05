@@ -1,0 +1,21 @@
+\begin{tabular}{llllllll}
+\toprule
+Scene & Parameters & PSNR $\uparrow$ & SSIM $\uparrow$ & LPIPS $\downarrow$ & ATE $\downarrow$ & Init. (s) $\downarrow$ & Total (s) $\downarrow$ \\
+\midrule
+Waymo & baseline & 18.219 & 0.6129 & 0.5135 & 0.4419 & \textbf{17.425} & \textbf{20.143} \\
+Waymo & tuned & \textbf{21.121} & \textbf{0.6815} & \textbf{0.3926} & \textbf{0.2678} & 18.130 & 35.946 \\
+Waymo & Delta & +2.902 & +0.0686 & -0.1209 & -0.1740 & +0.706 & +15.802 \\
+DL3DV & baseline & 21.537 & \textbf{0.7227} & 0.3916 & 0.0260 & \textbf{17.446} & \textbf{19.720} \\
+DL3DV & tuned & \textbf{22.038} & 0.7072 & \textbf{0.2845} & \textbf{0.0258} & 17.924 & 22.314 \\
+DL3DV & Delta & +0.501 & -0.0155 & -0.1070 & -0.0002 & +0.478 & +2.593 \\
+Re10K & baseline & 14.160 & 0.4793 & 0.4482 & \textbf{0.0048} & \textbf{17.715} & \textbf{19.208} \\
+Re10K & tuned & \textbf{18.917} & \textbf{0.7262} & \textbf{0.2196} & 0.0057 & 18.843 & 21.054 \\
+Re10K & Delta & +4.757 & +0.2470 & -0.2286 & +0.0010 & +1.128 & +1.846 \\
+Counter & baseline & 18.217 & 0.5321 & 0.4733 & 0.0269 & \textbf{15.842} & \textbf{21.406} \\
+Counter & tuned & \textbf{19.885} & \textbf{0.5873} & \textbf{0.3922} & \textbf{0.0138} & 16.249 & 34.521 \\
+Counter & Delta & +1.668 & +0.0552 & -0.0812 & -0.0131 & +0.407 & +13.114 \\
+Garden & baseline & 19.317 & 0.4182 & 0.4534 & \textbf{0.0102} & \textbf{15.323} & \textbf{19.749} \\
+Garden & tuned & \textbf{19.682} & \textbf{0.5261} & \textbf{0.3544} & 0.0160 & 15.796 & 29.585 \\
+Garden & Delta & +0.365 & +0.1078 & -0.0989 & +0.0058 & +0.473 & +9.836 \\
+\bottomrule
+\end{tabular}
