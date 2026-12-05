@@ -394,7 +394,7 @@ The curves contain 96 observations from the original 12 course-scene training tr
 
 ![Validation PSNR over optimization steps for the four initializers](Part1/Output/convergence.png)
 
-Source: [validation observations](Part1/Result/convergence.csv).
+Source: [validation observations](Part1/Result/convergence.csv). Paper export: [vector PDF](Part1/Output/convergence.pdf). Scene labels sit below the axes, and a shared legend is placed outside the plotting area.
 
 ### Evidence and reproducibility
 
