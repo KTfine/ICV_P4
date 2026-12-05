@@ -47,6 +47,4 @@ def generate(source, output):
                ncol=len(legend_handles), frameon=False, fontsize=10)
     output.mkdir(parents=True, exist_ok=True)
     fig.savefig(output / 'convergence.png', bbox_inches='tight', pad_inches=.06)
-    with plt.rc_context({'pdf.fonttype': 42}):
-        fig.savefig(output / 'convergence.pdf', bbox_inches='tight', pad_inches=.06)
     plt.close(fig)

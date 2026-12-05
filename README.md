@@ -343,7 +343,7 @@ All **20 cases** use seed 42 and are compared at **3,000 steps**. The three cour
 
 ![Part 1 workflow: RGB initialization, common Gaussian optimization and held-out rendering](Part1/Output/part1_pipeline.png)
 
-[Vector PDF](Part1/Output/part1_pipeline.pdf). Each initializer is run independently, followed by the same fixed-camera 3DGS optimization. Test cameras are transformed using training-only alignment. The title-free figure retains only the main data flow; image, camera and Gaussian icons are schematic.
+Each initializer is run independently, followed by the same fixed-camera 3DGS optimization. Test cameras are transformed using training-only alignment. The title-free figure retains only the main data flow; image, camera and Gaussian icons are schematic.
 
 ### Qualitative comparison
 
@@ -394,7 +394,7 @@ The curves contain 96 observations from the original 12 course-scene training tr
 
 ![Validation PSNR over optimization steps for the four initializers](Part1/Output/convergence.png)
 
-Source: [validation observations](Part1/Result/convergence.csv). Paper export: [vector PDF](Part1/Output/convergence.pdf). Scene labels sit below the axes, and a shared legend is placed outside the plotting area.
+Source: [validation observations](Part1/Result/convergence.csv). Scene labels sit below the axes, and a shared legend is placed outside the plotting area.
 
 ### Evidence and reproducibility
 
@@ -444,7 +444,7 @@ The retained tuning changes optimization budgets and numerical settings, includi
 
 ![Part 2 workflow: paired Full/Sparse i3dgs reconstruction and held-out comparison](Part2/Output/part2_pipeline.png)
 
-[Vector PDF](Part2/Output/part2_pipeline.pdf). Each Full/Sparse input and baseline/tuned preset runs independently through native i3dgs. The single return arrow denotes incremental processing; final fine-tuning is used only by the tuned preset. Test rendering follows the shared training-only alignment protocol. Icons are schematic; the figure has no embedded title.
+Each Full/Sparse input and baseline/tuned preset runs independently through native i3dgs. The single return arrow denotes incremental processing; final fine-tuning is used only by the tuned preset. Test rendering follows the shared training-only alignment protocol. Icons are schematic; the figure has no embedded title.
 
 ### Qualitative comparison
 
@@ -559,7 +559,7 @@ Camera poses remain fixed. Test RGB never enters generation, confidence estimati
 
 ![Part 3 workflow: Sparse R0, repaired-view supervision, Gaussian updates and R1/R2 evaluation](Part3/Output/part3_pipeline.png)
 
-[Vector PDF](Part3/Output/part3_pipeline.pdf). The two branches blend HAD-selected GeoQuery restorations with ArtiFixer output. The confidence module combines HAD re-scoring of the blend with BRPO-style masks. Real training views and accepted pseudo views jointly refine the Gaussians; the return arrow regenerates rendered views from the updated scene for the next round. The Render view / Real view block groups the current renders with original Sparse training images; real images remain dataset inputs, not R0 outputs. Cameras, Gaussian count and R0 evaluation alignment remain fixed. The figure is title-free, and all icons and the mask are schematic.
+The two branches blend HAD-selected GeoQuery restorations with ArtiFixer output. The confidence module combines HAD re-scoring of the blend with BRPO-style masks. Real training views and accepted pseudo views jointly refine the Gaussians; the return arrow regenerates rendered views from the updated scene for the next round. The Render view / Real view block groups the current renders with original Sparse training images; real images remain dataset inputs, not R0 outputs. Cameras, Gaussian count and R0 evaluation alignment remain fixed. The figure is title-free, and all icons and the mask are schematic.
 
 The final numerical recipe uses two rounds of 500 updates, generated-loss weight 0.2, learning-rate scale 1, dropout probability 0.025 and HAD threshold 0.9. GeoQuery uses timestep 199, window 3, float32 and low-resolution mode. ArtiFixer uses 25 context frames and mixing weight 0.5. R2 replaces generated supervision while retaining optimizer moments from R1. Parameters are frozen before the final comparisons.
 

@@ -10,7 +10,7 @@ All **20 cases** use seed 42 and are compared at **3,000 steps**. The three cour
 
 ![Part 1 workflow: RGB initialization, common Gaussian optimization and held-out rendering](Output/part1_pipeline.png)
 
-[Vector PDF](Output/part1_pipeline.pdf). Each initializer is run independently, followed by the same fixed-camera 3DGS optimization. Test cameras are transformed using training-only alignment. The title-free figure retains only the main data flow; image, camera and Gaussian icons are schematic.
+Each initializer is run independently, followed by the same fixed-camera 3DGS optimization. Test cameras are transformed using training-only alignment. The title-free figure retains only the main data flow; image, camera and Gaussian icons are schematic.
 
 ## Qualitative comparison
 
@@ -61,7 +61,7 @@ The curves contain 96 observations from the original 12 course-scene training tr
 
 ![Validation PSNR over optimization steps for the four initializers](Output/convergence.png)
 
-Source: [validation observations](Result/convergence.csv). Paper export: [vector PDF](Output/convergence.pdf). Scene labels sit below the axes, and a shared legend is placed outside the plotting area.
+Source: [validation observations](Result/convergence.csv). Scene labels sit below the axes, and a shared legend is placed outside the plotting area.
 
 ## Evidence and reproducibility
 

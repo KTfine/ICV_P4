@@ -142,9 +142,6 @@ class PaperDiagram:
     def save(self, destination):
         destination = Path(destination)
         destination.parent.mkdir(parents=True, exist_ok=True)
-        # Keep the same canvas in raster and vector exports; no tight-bbox drift.
+        # Preserve the fixed canvas without tight-bbox layout drift.
         self.fig.savefig(destination.with_suffix('.png'), dpi=220, facecolor='white')
-        with self.plt.rc_context({'pdf.fonttype': 42}):
-            self.fig.savefig(destination.with_suffix('.pdf'), facecolor='white',
-                             metadata={'Title': destination.stem, 'Creator': 'Matplotlib'})
         self.plt.close(self.fig)

@@ -10,7 +10,7 @@ The retained tuning changes optimization budgets and numerical settings, includi
 
 ![Part 2 workflow: paired Full/Sparse i3dgs reconstruction and held-out comparison](Output/part2_pipeline.png)
 
-[Vector PDF](Output/part2_pipeline.pdf). Each Full/Sparse input and baseline/tuned preset runs independently through native i3dgs. The single return arrow denotes incremental processing; final fine-tuning is used only by the tuned preset. Test rendering follows the shared training-only alignment protocol. Icons are schematic; the figure has no embedded title.
+Each Full/Sparse input and baseline/tuned preset runs independently through native i3dgs. The single return arrow denotes incremental processing; final fine-tuning is used only by the tuned preset. Test rendering follows the shared training-only alignment protocol. Icons are schematic; the figure has no embedded title.
 
 ## Qualitative comparison
 

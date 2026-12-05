@@ -29,14 +29,11 @@ __pycache__/
 /Part*/Output/*
 !/Part*/Output/.gitkeep
 !/Part1/Output/part1_pipeline.png
-!/Part1/Output/part1_pipeline.pdf
 !/Part1/Output/initialization_comparison.png
 !/Part1/Output/convergence.png
-!/Part1/Output/convergence.pdf
 !/Part1/Output/table1_initialization.png
 !/Part1/Output/table1_initialization.tex
 !/Part2/Output/part2_pipeline.png
-!/Part2/Output/part2_pipeline.pdf
 !/Part2/Output/part2_baseline_render_comparison.png
 !/Part2/Output/part2_tuned_render_comparison.png
 !/Part2/Output/table2_full.png
@@ -44,7 +41,6 @@ __pycache__/
 !/Part2/Output/table2_sparse.png
 !/Part2/Output/table2_sparse.tex
 !/Part3/Output/part3_pipeline.png
-!/Part3/Output/part3_pipeline.pdf
 !/Part3/Output/part3_render_comparison.png
 !/Part3/Output/table3_sparse_methods.png
 !/Part3/Output/table3_sparse_methods.tex
