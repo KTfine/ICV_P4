@@ -21,7 +21,7 @@ The main question is whether generated-view supervision improves the tuned Spars
 ```text
 Project/
   Data/                         # Shared images, partitions and reference cameras
-  Checkpoint/                   # Locally trained models; ignored by Git
+  Checkpoint/                   # Retained Gaussian scenes; binary payloads use Git LFS
   Pretrained/                   # Downloaded pretrained weights; ignored by Git
   Scripts/                      # Shared environment setup, checks and launchers
   Part1/                        # Initializers followed by conventional 3DGS
@@ -106,15 +106,15 @@ bash Scripts/check.sh part3             # Also checks the Part2 and ArtiFixer wo
 bash Scripts/check.sh part3 --weights   # Additionally checks required weight-file presence
 ```
 
-These checks hide all GPUs and use temporary import caches. Passing them verifies imports and paths, not GPU training or model accuracy. Git tracks only placeholders in `Pretrained/` and `Checkpoint/`; use the download command below to supply model assets, and training creates the checkpoints. ArtiFixer's official source and camera helper can be redirected with `CV_ARTIFIXER_SOURCE` and `CV_ARTIFIXER_CAMERA_SOURCE`.
+These checks hide all GPUs and use temporary import caches. Passing them verifies imports and paths, not GPU training or model accuracy. Git tracks the retained `Checkpoint/` scenes through Git LFS and only the placeholder in `Pretrained/`; use the download command below to supply pretrained model assets. ArtiFixer's official source and camera helper can be redirected with `CV_ARTIFIXER_SOURCE` and `CV_ARTIFIXER_CAMERA_SOURCE`.
 
 Use the common launcher from the project root; it also works from another directory when invoked by absolute path:
 
 ```bash
 bash Scripts/run.sh part1 --dry-run
 bash Scripts/run.sh part2 --preset tuned --dry-run
-bash Scripts/run.sh part3 --suite all --run paper_2 --r0-run 102 --dry-run
-bash Scripts/run.sh part3 --prepare-r0 --r0-run 102 --dry-run
+bash Scripts/run.sh part3 --suite all --run paper_2 --r0-run tuned --dry-run
+bash Scripts/run.sh part3 --prepare-r0 --r0-run tuned --dry-run
 ```
 
 Remove `--dry-run` to execute the selected operation after supplying its data and model assets. Arguments are passed unchanged to the matching `run_experiment.py`; `--help` after the Part name shows its options. GPU selection/locking stays inside the Python coordinators, so the shell does not acquire a second GPU lock. To use the Python interface directly, first run `source Scripts/environment.sh part3` (or the other required profile) in the current shell. Switching profiles explicitly resets CUDA and compiled-extension paths to the selected runtime.
@@ -169,17 +169,23 @@ python -B -m Part1.Evaluation.project_readme --check
 
 Result contains measured aggregate/per-image CSVs and convergence or checkpoint-verification observations where applicable. Full/Sparse differences and component comparison tables are calculated by Evaluation from the main CSV rather than duplicated as additional Result CSVs. Configuration differences are documented in code/README rather than stored as a second Result configuration table. Evaluation modules produce figures and PNG/LaTeX tables in Output; numerical reporting does not require archived experiment caches.
 
-### Local model storage
+### Model storage
 
-All new model readers and writers share `Part1/Tools/configs/paths.py`. `Checkpoint/` stores trained scenes and their native metadata; `Pretrained/` stores downloaded weights. Both directories are ignored by Git except their empty placeholders. They are deliberately shipped without weights or checkpoints. Existing paper CSVs and figures remain usable after model cleanup.
+Install Git LFS before cloning the repository. In an existing clone, download the retained model payloads with:
+
+```bash
+git lfs install
+git lfs pull
+```
+
+All new model readers and writers share `Part1/Tools/configs/paths.py`. `Checkpoint/` stores trained scenes and their native metadata; `Pretrained/` stores downloaded weights. Checkpoint metadata is versioned directly, and `.ply`, `.npz` and `.pt` payloads use Git LFS. `Pretrained/` remains ignored except for its placeholder. The retained set contains 80 scenes: 20 Part 1 3k states, 20 Part 2 baseline/tuned Full/Sparse states, and 40 Part 3 states (real-only R2, HIBS, complete R1/R2, and four ablation R2 states per scene). Part 2 Tuned Sparse is the shared historical R0; Part 3 defaults to `--r0-run tuned`.
 
 ```text
 Checkpoint/
-  Part1/<run>/<scene>/<initializer>/{initialization,model}/
-  Part1/releases/<tag>/                     # Optional original released checkpoints
-  Part2/<run>/{full,sparse}/<scene>/model/    # Tuned final state is model/40/
-  Part3/<run>/<arm>/seed42/<scene>/R1/       # R2 uses the same layout
-  Part3/<run>/tuned_i3dgs_hibs/seed42/<scene>/model/40/
+  Part1/<scene>/<initializer>/             # 3k Gaussian scene and camera/model metadata
+  Part2/<scene>/{tuned,baseline}/{full,sparse}/
+  Part3/<scene>/ours/{R1,R2}/
+  Part3/<scene>/<other_method>/            # Final scene: R2 or HIBS
 Pretrained/
   VGGT-1B/                                 # model.safetensors
   VGGT-Omega/                              # vggt_omega_1b_416_reproduce.pt
@@ -199,7 +205,7 @@ Pretrained/
   huggingface/                             # Any library-managed Hugging Face downloads
 ```
 
-The directory names above are the code's load/save contract, not a manifest of files currently present. Official source checkouts, environments and disposable execution caches use `CV_PROJECT_CACHE` / `CV_PART3_CACHE`; Part 1 uses `CV_PROJECT_CACHE/part1-runtime`. Tools keeps code and documentation; dependency specifications and third-party attribution live at the project root. Split and target-selection rules execute in Python. Result contains CSVs only; requests, JSON metadata, logs and resumable run state live in `CV_PROJECT_CACHE/runs/PartN/<run>/`. Disposable camera adapters use `CV_PROJECT_CACHE/part1-runtime/data/`. Model cleanup removes inference states; it does not remove the retained report tables. To run Part 3 again, rebuild R0 or supply its complete native checkpoint, including its automatically saved `training.json` provenance.
+Official source checkouts, environments and disposable execution caches use `CV_PROJECT_CACHE` / `CV_PART3_CACHE`; Part 1 uses `CV_PROJECT_CACHE/part1-runtime`. Tools keeps code and documentation; dependency specifications and third-party attribution live at the project root. Split and target-selection rules execute in Python. Result contains CSVs only; requests, JSON metadata, logs and resumable run state live in `CV_PROJECT_CACHE/runs/PartN/<run>/`. Disposable camera adapters use `CV_PROJECT_CACHE/part1-runtime/data/`. Native camera metadata and Part 2 `training.json` stay beside each retained scene so it can be loaded without a separate path manifest.
 
 <details>
 <summary>Maintain this continuous README without copying sections manually</summary>
@@ -426,7 +432,7 @@ Environment setup and launchers are centralized in [Scripts](Scripts); see the [
 
 </details>
 
-New Part 1 initializations and trained Gaussian states use `Checkpoint/Part1/<run>/<scene>/<initializer>/`. Downloaded initializer/metric weights are read from the shared `Pretrained/` directory. The released paper models, when explicitly downloaded, use `Checkpoint/Part1/releases/`. The current report combines the 12 verified course measurements with eight fresh Counter/Garden 3k measurements; separate historical 30k display material is archived outside the active report.
+Retained Part 1 scenes use `Checkpoint/Part1/<scene>/<initializer>/`, containing the 3k `point_cloud.ply` and its model, predicted-camera and training metadata. New training and restored releases publish this same layout; initialization workspaces and other iterations stay in the external run cache. Downloaded weights are read from `Pretrained/`. The current report combines the 12 verified course measurements with eight fresh Counter/Garden 3k measurements; separate historical 30k display material is archived outside the active report.
 
 ---
 
@@ -438,7 +444,7 @@ New Part 1 initializations and trained Gaussian states use `Checkpoint/Part1/<ru
 
 Can an integrated camera-estimation and Gaussian-reconstruction method benefit from numerical tuning, and what remains difficult when only a small training subset is available? Native **i3dgs** estimates cameras and grows/optimizes its Gaussian scene incrementally from ordered RGB images.
 
-We compare the original numerical baseline with the validation-selected tuned configuration. The original course measurements use runs 100/101; Counter and Garden use baseline run 102 and tuned run 103 as transfer tests with the same frozen presets and existing spatially selected Sparse inputs. Each scene is evaluated in **both Full and Sparse**. Counter/Garden use no validation set and receive no parameter tuning. The keyframe-selection and initialization algorithms are the native ones. Full/Sparse use identical parameters within a preset, seed 42 and identical held-out views under the [shared data protocol](#data).
+We compare the original numerical baseline with the validation-selected tuned configuration. The course measurements use runs 100/101. Counter/Garden use baseline run 102, tuned Full run 103, and the historical Part 3 R0 for Tuned Sparse, with the same frozen numerical presets and spatially selected Sparse inputs. Each scene is evaluated in **both Full and Sparse**. Counter/Garden use no validation set and receive no parameter tuning. The keyframe-selection and initialization algorithms are the native ones. Full/Sparse use identical parameters within a preset, seed 42 and identical held-out views under the [shared data protocol](#data).
 
 The retained tuning changes optimization budgets and numerical settings, including stronger bootstrap optimization, more incremental Gaussian updates and a final fine-tuning phase. The exact recipes are in [the preset configuration](Part2/Tools/configs/settings.py). No keyframe replacement, backfill or non-keyframe replay method is included in this paper comparison.
 
@@ -502,23 +508,23 @@ Source: [measured main results](Part2/Result/main_results.csv), filtered to Full
 | Re10K | Tuned | **18.917** | **0.7262** | **0.2196** | 0.0057 | 18.843 | 21.054 |
 | Re10K | Δ Tuned − Baseline | +4.757 | +0.2470 | -0.2286 | +0.0010 | +1.128 | +1.846 |
 | Counter | Baseline | 18.217 | 0.5321 | 0.4733 | 0.0269 | **15.842** | **21.406** |
-| Counter | Tuned | **19.885** | **0.5873** | **0.3922** | **0.0138** | 16.249 | 34.521 |
-| Counter | Δ Tuned − Baseline | +1.668 | +0.0552 | -0.0812 | -0.0131 | +0.407 | +13.114 |
+| Counter | Tuned | **19.884** | **0.5891** | **0.3904** | **0.0154** | 18.519 | 36.681 |
+| Counter | Δ Tuned − Baseline | +1.667 | +0.0570 | -0.0830 | -0.0115 | +2.677 | +15.274 |
 | Garden | Baseline | 19.317 | 0.4182 | 0.4534 | **0.0102** | **15.323** | **19.749** |
-| Garden | Tuned | **19.682** | **0.5261** | **0.3544** | 0.0160 | 15.796 | 29.585 |
-| Garden | Δ Tuned − Baseline | +0.365 | +0.1078 | -0.0989 | +0.0058 | +0.473 | +9.836 |
+| Garden | Tuned | **20.154** | **0.5341** | **0.3502** | 0.0132 | 22.483 | 33.343 |
+| Garden | Δ Tuned − Baseline | +0.838 | +0.1159 | -0.1031 | +0.0031 | +7.161 | +13.594 |
 
 <!-- END TABLE PART2 SPARSE -->
 
 Source: [measured main results](Part2/Result/main_results.csv), filtered to Sparse; deltas are calculated by Evaluation. Paper exports: [PNG](Part2/Output/table2_sparse.png), [LaTeX](Part2/Output/table2_sparse.tex).
 
-**Finding.** Tuning improves test PSNR in all six course settings and three of four transfer settings. Counter Full drops from 23.040 to 22.217 dB, while its Sparse case improves from 18.217 to 19.885 dB. Garden improves from 24.346 to 26.165 dB in Full and 19.317 to 19.682 dB in Sparse. These test results are retained without further tuning. Full has higher tuned PSNR on Waymo, DL3DV, Counter and Garden, while Re10K still favors Sparse. More RGB inputs and larger optimization budgets therefore do not guarantee better reconstruction: the estimated geometry and views actually registered/optimized also matter.
+**Finding.** Tuning improves test PSNR in all six course settings and three of four transfer settings. Counter Full drops from 23.040 to 22.217 dB, while its Sparse case improves from 18.217 to 19.884 dB. Garden improves from 24.346 to 26.165 dB in Full and 19.317 to 20.154 dB in Sparse. These test results are retained without further tuning. Full has higher tuned PSNR on Waymo, DL3DV, Counter and Garden, while Re10K still favors Sparse. More RGB inputs and larger optimization budgets therefore do not guarantee better reconstruction: the estimated geometry and views actually registered/optimized also matter.
 
 ### Recorded evidence and connection to Part 3
 
-[Main results](Part2/Result/main_results.csv) preserve all 20 aggregates, including registration, camera errors, timing and memory. Evaluation calculates Full/Sparse differences directly from those rows. [Per-image metrics](Part2/Result/per_image_metrics.csv) contain 532 image-level scores. The 20 fixed midpoint renders are saved in `Output/Images/<dataset>/`; missing non-preview render files are not represented as available images. The original three-scene measurements are unchanged, and the eight new cases were measured on an RTX 4090.
+[Main results](Part2/Result/main_results.csv) preserve all 20 aggregates, including registration, camera errors, timing and memory. Evaluation calculates Full/Sparse differences directly from those rows. [Per-image metrics](Part2/Result/per_image_metrics.csv) contain 532 image-level scores. The 20 fixed midpoint renders are saved in `Output/Images/<dataset>/`; missing non-preview render files are not represented as available images.
 
-The historical Part 3 study used the tuned Sparse recipe and its frozen selections for R0. It retains its original measured R0 states; the new Counter/Garden runs are independent repeats and do not replace Part 3's existing measurements. For a new complete experiment, train all five scenes under one tuned Part 2 run ID and pass that ID to Part 3 with `--r0-run`. No additional images or reference-camera supervision are introduced at this handoff.
+Tuned Sparse uses the exact historical Part 3 R0 checkpoints, aggregate scores, per-image scores and renders on all five scenes. The retained models are in `Checkpoint/Part2/<scene>/{tuned,baseline}/{full,sparse}/`, with `hierarchy.ply`, `metadata.json` and `training.json` directly in each leaf. Original source-run identifiers remain in the CSV. Part 3 reads this shared starting point with `--r0-run tuned`; R0 is not duplicated under Part 3.
 
 <details>
 <summary>Part 2 code and commands</summary>
@@ -531,7 +537,7 @@ bash Scripts/run.sh part2 --preset baseline --datasets all --dry-run
 bash Scripts/run.sh part2 --preset tuned --datasets all --dry-run
 ```
 
-A new training run schedules all five scenes in Full and Sparse by default; `--datasets course` or `--datasets bonus` explicitly limits its scope while retaining the paired settings. Numerical selection uses validation; the reported test comparisons use the frozen recipes. The pinned i3dgs source and configured CUDA/PyTorch environment are required for training; source/runtime caches stay in `CV_PROJECT_CACHE`. New trained scenes are saved in `Checkpoint/Part2/<run>/<full|sparse>/<scene>/model/`, and downloaded weights are read from `Pretrained/`. The tuned final state is `model/40/`; its automatically saved `training.json` lets Part 3 load it without a cache-path lookup.
+A new training run schedules all five scenes in Full and Sparse by default; `--datasets course` or `--datasets bonus` explicitly limits its scope while retaining the paired settings. Numerical selection uses validation; the reported test comparisons use the frozen recipes. The pinned i3dgs source and configured CUDA/PyTorch environment are required for training; source/runtime caches stay in `CV_PROJECT_CACHE`. Completed runs save scenes to `Checkpoint/Part2/<scene>/<preset>/<full|sparse>/`; native intermediate saves stay in the external experiment workspace. Downloaded weights are read from `Pretrained/`. The adjacent `training.json` lets Part 3 load the scene directly.
 
 The `part2` environment is selected by the shared [Scripts](Scripts) entry points. Installation, existing-environment overrides and read-only checks are documented in the [root environment guide](README.md#environment-setup-and-execution).
 
@@ -675,11 +681,11 @@ The final study contains **40 cases**: 20 main-comparison cases plus component c
 
 ```bash
 bash Scripts/run.sh part3 --report
-bash Scripts/run.sh part3 --prepare-r0 --r0-run 102 --dry-run
-bash Scripts/run.sh part3 --suite all --run next_run --r0-run 102 --dry-run
+bash Scripts/run.sh part3 --prepare-r0 --r0-run tuned --dry-run
+bash Scripts/run.sh part3 --suite all --run next_run --r0-run tuned --dry-run
 ```
 
-`comparison` reports 20 cases and runs three additional course-scene prerequisites to generate their target plans. `ablation` has 25 cases, and `all` deduplicates all required jobs into 40. Test suites cover all five scenes; validation is available only for the three course scenes. New experiments read pretrained weights from project-level `Pretrained/` and R0 from `Checkpoint/Part2/<r0_run>/sparse/<scene>/model/40/`. `--prepare-r0` trains missing R0 scenes through the tuned Part 2 implementation; remove `--dry-run` only when starting training. If a matching Part 2 run already supplied the three course R0 scenes, the command verifies and reuses them, then trains the two bonus scenes. New R1/R2 and HIBS states are saved in `Checkpoint/Part3/<run>/<arm>/seed42/<scene>/`.
+`comparison` reports 20 cases and runs three additional course-scene prerequisites to generate their target plans. `ablation` has 25 cases, and `all` deduplicates all required jobs into 40. Test suites cover all five scenes; validation is available only for the three course scenes. New experiments read pretrained weights from project-level `Pretrained/` and R0 from `Checkpoint/Part2/<scene>/tuned/sparse/`. `--prepare-r0` trains missing R0 scenes through the tuned Part 2 implementation; remove `--dry-run` only when starting training. If a matching Part 2 run already supplied the three course R0 scenes, the command verifies and reuses them, then trains the two bonus scenes. Retained states use `Checkpoint/Part3/<scene>/<method>/`: `ours` has `R1/` and `R2/`; the other six methods contain their final native scene files directly. Run IDs and seeds belong to execution records, not checkpoint directory layers.
 
 Target views are computed by [the original tuned selector](Part3/Tools/data/targets.py): adjacent registered training cameras, one-third/two-thirds interpolation, at least 0.1 shared geometric support, and uniform subsampling of at most 16 eligible targets. Rotations use SLERP and translations use linear interpolation. The producer repeats selection before each round, using R0 depth for R1 and the producer's updated R1 depth for R2. Training-camera poses remain fixed; changed scene depth can change which targets pass the overlap filter.
 

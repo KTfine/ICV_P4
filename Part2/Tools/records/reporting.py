@@ -57,6 +57,7 @@ def publish_completed(number, *, plots=True):
     expected={f'{mode}/{scene}' for mode in storage.SETTINGS for scene in parameters['data_protocol']['datasets']}
     if set(state['jobs'])!=expected or state['failures']:
         raise ValueError('Every declared Full/Sparse worker must complete before publication.')
+    records = []
     for key,item in state['jobs'].items():
         mode,scene=key.split('/')
         work=Path(item['workspace'])
@@ -66,6 +67,12 @@ def publish_completed(number, *, plots=True):
         validate_recorded_selection(record,scene)
         if any(file_hash(work/name)!=value for name,value in item['artifact_sha256'].items()):
             raise ValueError('Completed worker output changed.')
+        records.append(record)
+    experiment = parameters['experiment']
+    if experiment['saving']['checkpoints'] and experiment['execution']['mode'] == 'train_evaluate':
+        from Part2.Tools.records.checkpoints import retain
+        for record in records:
+            retain(record)
     storage.save_comparison(number)
     state['complete']=True
     state['publication_implementation_sha256']=file_hash(Path(__file__))

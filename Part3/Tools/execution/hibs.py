@@ -54,6 +54,8 @@ def worker(scene, *, workspace, public):
         result.update(dataset=scene, method='Official HIBS components + tuned i3dgs', evaluated_images=len(record['eval_ids']), input_images=len(record['input_ids']), checkpoint=str(checkpoint), checkpoint_hashes={n: digest(checkpoint / n) for n in required}, protocol={**EXPERIMENT, "evaluation_split":record["evaluation_split"]}, parameters=model.hibs_configuration, provenance=record['provenance'], per_image=audit['per_frame_scores'], training=state, appearance_interpolation=renderer.appearance_audit, evaluation_adapter='opencv-integer-centers-to-beta-half-centers-v1', evaluation_code_sha256=digest(Path(__file__).resolve().parents[1] / 'models/hibs.py'))
         write_json(public / 'results.json', result)
         write_csv(public / 'per_image.csv', result['per_image'])
+        from Part1.Tools.records.checkpoints import publish
+        publish(record['retained_checkpoint_dir'], {name: checkpoint / name for name in required})
         import shutil
         shutil.copy2(scoring / 'preview.png', public / 'preview.png')
         print(f"Completed {scene}: {result['metrics']}", flush=True)

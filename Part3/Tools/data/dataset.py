@@ -14,10 +14,8 @@ def part2_modules():
 
 
 def source_checkpoint(scene, config):
-    from Part1.Tools.configs.paths import part2_directory, i3dgs_checkpoint
-    from Part2.Tools.configs.settings import DEFAULT_PARAMETERS
-    layout = {'upstream': {'save_at_finetune_epoch': [DEFAULT_PARAMETERS['finetune_epochs']]}}
-    return i3dgs_checkpoint(part2_directory(config['source_run'], 'sparse', scene), layout)
+    from Part1.Tools.configs.paths import part2_directory
+    return part2_directory('tuned', 'sparse', scene)
 
 
 def load_source(scene, config):
@@ -25,6 +23,8 @@ def load_source(scene, config):
     p2 = part2_modules()
     checkpoint = source_checkpoint(scene, config)
     receipt = read_json(checkpoint / 'training.json')
+    if str(config['source_run']) != 'tuned' and str(receipt.get('source_run')) != str(config['source_run']):
+        raise ValueError('The retained R0 belongs to a different run; use the current tuned scene or retrain it.')
     expected = p2['config'].resolve_configuration(
         p2['runtime'].CACHE / 'upstream/i3dgs', p2['config'].preset_parameters('tuned'))
     if receipt['parameters'] != expected:

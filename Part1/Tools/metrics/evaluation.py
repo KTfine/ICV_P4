@@ -69,19 +69,27 @@ def main(argv=None):
     if context != training_protocol.get("initialization_context"):
         raise ValueError("Initialization context changed after training")
     model = GaussianModel(3, "default")
-    point_cloud_path = project_path(args.model / "point_cloud" / f"iteration_{args.iteration}" / "point_cloud.ply", "trained point cloud")
+    retained = (args.model / 'point_cloud.ply').is_file()
+    state = args.model if retained else args.model / 'point_cloud' / f'iteration_{args.iteration}'
+    point_cloud_path = project_path(state / 'point_cloud.ply', "trained point cloud")
     model.load_ply(str(point_cloud_path), False)
-    metadata_path = args.model / "point_cloud" / f"iteration_{args.iteration}" / "metadata.json"
+    metadata_path = state / 'metadata.json'
     if metadata_path.exists():
         metadata_path = project_path(metadata_path, "trained point metadata")
-        model.active_sh_degree = json.loads(metadata_path.read_text())["active_sh_degree"]
+        metadata = json.loads(metadata_path.read_text())
+        if metadata['iteration'] != args.iteration:
+            raise ValueError('The retained scene does not match the requested iteration.')
+        model.active_sh_degree = metadata['active_sh_degree']
     pipeline_parser = argparse.ArgumentParser()
     pipeline = PipelineParams(pipeline_parser).extract(pipeline_parser.parse_args([]))
     for key, value in training_protocol["pipeline"].items():
         setattr(pipeline, key, value)
     lpips_model = offline_lpips_vgg()
     background = torch.zeros(3, device="cuda")
-    output = project_path(args.output, "evaluation output", must_exist=False) if args.output else args.model / "evaluation" / f"{args.split}_{args.iteration}"
+    from Part1.Tools.configs.paths import run_directory
+    default_output = (run_directory('Part1', 'retained_evaluation') / args.model.parent.name / args.model.name
+                      if retained else args.model / 'evaluation') / f'{args.split}_{args.iteration}'
+    output = project_path(args.output, "evaluation output", must_exist=False) if args.output else default_output
     output.mkdir(parents=True, exist_ok=True)
     renders = project_path(args.renders, "render output", must_exist=False) if args.renders else output
     renders.mkdir(parents=True, exist_ok=True)

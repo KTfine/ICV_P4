@@ -1,7 +1,7 @@
 """Build reusable tuned Sparse R0 scenes using the Part 2 training implementation."""
 from pathlib import Path
 import fcntl
-from Part1.Tools.configs.paths import part2_directory, i3dgs_checkpoint
+from Part1.Tools.configs.paths import part2_directory
 from Part1.Tools.data.layout import reference_path
 from Part2.Tools.configs.settings import resolve_configuration, preset_parameters, UPSTREAM_COMMIT
 from Part2.Tools.data.dataset import read_split, scene_rgb_dir, file_hash
@@ -25,7 +25,8 @@ def build_record(scene, run, split='test', gpu=0):
             'adapter_sha256': file_hash(PART2 / 'Tools/models/i3dgs.py'),
             'upstream_dir': str(upstream), 'gpu': gpu, 'save_all_renders': True,
             'artifact_dir': str(CACHE / 'experiments/i3dgs' / str(run) / 'sparse' / scene),
-            'checkpoint_dir': str(part2_directory(run, 'sparse', scene))}
+            'checkpoint_dir': str(CACHE / 'experiments/i3dgs' / str(run) / 'sparse' / scene / 'model'),
+            'preset': 'tuned'}
 
 
 def prepare(run, gpu, *, dry_run=False):
@@ -36,7 +37,7 @@ def prepare(run, gpu, *, dry_run=False):
     records = [build_record(scene, run, gpu=gpu) for scene in ALL_SCENES]
     actions = []
     for record in records:
-        path = i3dgs_checkpoint(record['checkpoint_dir'], record['parameters'])
+        path = part2_directory('tuned', 'sparse', record['dataset'])
         exists = (path / 'training.json').is_file()
         if exists:
             source = load_source(record['dataset'], make_config('tuned_i3dgs', record['dataset'], source_run=run))
@@ -59,5 +60,7 @@ def prepare(run, gpu, *, dry_run=False):
             workspace.parent.parent.mkdir(parents=True, exist_ok=True)
             request = workspace.parent.parent / f"sparse__{record['dataset']}.json"
             run_worker(record, request, timeout=7200)
+            from Part2.Tools.records.checkpoints import retain
+            retain(record)
             load_source(record['dataset'], make_config('tuned_i3dgs', record['dataset'], source_run=run))
     return {'r0_run': run, 'complete': True, 'jobs': actions}

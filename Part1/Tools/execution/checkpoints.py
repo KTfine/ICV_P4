@@ -1,5 +1,5 @@
 """Restore and evaluate the published 12 fixed-3k checkpoints without training."""
-from Part1.Tools.configs.paths import PART1_RUNTIME, run_directory
+from Part1.Tools.configs.paths import PART1_RUNTIME, run_directory, part1_directory
 from pathlib import Path
 import math
 import os
@@ -15,7 +15,7 @@ from Part1.Tools.records.storage import digest, read_json, write_json, merge_csv
 
 TAG = 'part1-main3k-checkpoints-v1'
 ASSETS = PART1_RUNTIME
-BUNDLES = PROJECT / 'Checkpoint/Part1/releases' / TAG
+BUNDLES = PART1_RUNTIME / 'releases' / TAG
 RESULT = run_directory('Part1', 'release_3k')
 OUTPUT = PROJECT / 'Part1/Output/Images'
 ASSET_SPEC = PROJECT / 'Part1/Tools/configs/assets.py'
@@ -28,29 +28,25 @@ def historical_scores():
 
 
 def verify_bundle(scene):
-    bundle = BUNDLES / 'checkpoints' / scene
-    for line in (bundle / 'models.sha256').read_text().splitlines():
-        expected, relative = line.split(maxsplit=1)
-        path = bundle / relative
-        if not path.resolve().is_relative_to(bundle.resolve()) or digest(path) != expected:
-            raise ValueError(f'Release artifact changed: {scene}/{relative}')
-    manifest = read_json(bundle / 'scene.json')
+    manifest = read_json(part1_directory(scene, METHODS[0]) / 'scene.json')
     from Part1.Tools.models.support import relocate_image_paths
     relocated = relocate_image_paths(manifest, MANIFESTS[scene])
     expected_rows = historical_scores()
     for method in METHODS:
-        model = bundle / method
+        model = part1_directory(scene, method)
         protocol = read_json(model / 'training_protocol.json')
-        metadata = read_json(model / 'point_cloud/iteration_3000/metadata.json')
-        if protocol['manifest_sha256'] != digest(bundle / 'scene.json'):
+        metadata = read_json(model / 'metadata.json')
+        if protocol['manifest_sha256'] != digest(model / 'scene.json'):
             raise ValueError('Released manifest does not match the training protocol')
-        if protocol['cameras_sha256'] != digest(model / 'initialization/cameras.json'):
+        if protocol['cameras_sha256'] != digest(model / 'cameras.json'):
             raise ValueError('Released cameras do not match the training protocol')
         if metadata['iteration'] != 3000 or metadata['active_sh_degree'] != 3 or protocol['seed'] != 42:
             raise ValueError('Unexpected checkpoint iteration, SH degree or seed')
         if protocol['test_rgb_used_for_training'] or protocol['camera_optimization'] or protocol['exposure_optimization']:
             raise ValueError('The released experiment does not match the fixed-camera protocol')
-        ply = model / 'point_cloud/iteration_3000/point_cloud.ply'
+        ply = model / 'point_cloud.ply'
+        if digest(ply) != expected_rows[scene, method]['checkpoint_sha256']:
+            raise ValueError('Retained checkpoint differs from the verified release.')
         with ply.open('rb') as stream:
             while True:
                 line = stream.readline()
@@ -71,6 +67,12 @@ def restore(*, dry_run=False):
     if dry_run:
         return {'writes': False, 'training_started': False, 'release': lock['url'],
                 'download_bytes': sum(a['size'] for a in lock['assets']), 'models': 12}
+    if all((part1_directory(scene, method) / name).is_file()
+           for scene in SCENES for method in METHODS
+           for name in ('point_cloud.ply', 'metadata.json', 'cameras.json', 'training_protocol.json', 'scene.json')):
+        for scene in SCENES:
+            verify_bundle(scene)
+        return {'models': 12, 'training_started': False, 'reused_retained_models': True}
     downloads = BUNDLES / 'downloads'
     downloads.mkdir(parents=True, exist_ok=True)
     for asset in lock['assets']:
@@ -99,10 +101,20 @@ def restore(*, dry_run=False):
                         shutil.copyfileobj(source, destination)
     scenes = {}
     for scene in SCENES:
+        bundle = BUNDLES / 'checkpoints' / scene
+        for line in (bundle / 'models.sha256').read_text().splitlines():
+            expected, relative = line.split(maxsplit=1)
+            path = bundle / relative
+            if not path.resolve().is_relative_to(bundle.resolve()) or digest(path) != expected:
+                raise ValueError(f'Release artifact changed: {scene}/{relative}')
+        from Part1.Tools.records.checkpoints import retain_part1
+        for method in METHODS:
+            retain_part1(scene, method, bundle / method,
+                         bundle / method / 'initialization', bundle / 'scene.json')
         relocated = verify_bundle(scene)
         scenes[scene] = {'test_views': sum(f['split'] == 'test' for f in relocated['frames']),
                         'canonical_manifest_sha256': digest(MANIFESTS[scene]),
-                        'released_manifest_sha256': digest(BUNDLES / 'checkpoints' / scene / 'scene.json')}
+                        'released_manifest_sha256': digest(part1_directory(scene, METHODS[0]) / 'scene.json')}
     result = {'release': lock['url'], 'assets': lock['assets'], 'models': 12, 'scenes': scenes,
               'image_relocation': 'Image paths only; all other released frame fields exactly match canonical Data.',
               'training_started': False}
@@ -134,8 +146,8 @@ def evaluate(*, gpu='auto', wait=False, plots=True, dry_run=False):
     from Part1.Tools.configs.paths import TORCH_HOME, HF_HOME
     environment.update(TORCH_HOME=str(TORCH_HOME), HF_HOME=str(HF_HOME), HF_HUB_CACHE=str(HF_HOME/'hub'), HUGGINGFACE_HUB_CACHE=str(HF_HOME/'hub'), TRANSFORMERS_CACHE=str(HF_HOME/'hub'))
     for scene in SCENES:
-        bundle = BUNDLES / 'checkpoints' / scene
         for method in METHODS:
+            model = part1_directory(scene, method)
             destination = RESULT / scene / method
             images = OUTPUT / scene / method
             receipt = destination / 'complete.json'
@@ -147,9 +159,9 @@ def evaluate(*, gpu='auto', wait=False, plots=True, dry_run=False):
             destination.mkdir(parents=True, exist_ok=True)
             command = [sys.executable, '-B', '-m', 'Part1.Tools.execution.gpu_guard', '--gpu', str(gpu), '--',
                        sys.executable, '-B', '-m', 'Part1.Tools.metrics.evaluation',
-                       '--manifest', str(bundle / 'scene.json'), '--image-manifest', str(MANIFESTS[scene]),
-                       '--initialization', str(bundle / method / 'initialization'),
-                       '--model', str(bundle / method), '--iteration', '3000', '--split', 'test',
+                       '--manifest', str(model / 'scene.json'), '--image-manifest', str(MANIFESTS[scene]),
+                       '--initialization', str(model),
+                       '--model', str(model), '--iteration', '3000', '--split', 'test',
                        '--output', str(destination), '--renders', str(images)]
             while True:
                 if any(digest(PROJECT / path) != expected for path, expected in identity.items()):
@@ -177,7 +189,7 @@ def evaluate(*, gpu='auto', wait=False, plots=True, dry_run=False):
                 break
             artifacts = [destination / 'metrics.json', *sorted(images.glob('*_render.png'))]
             write_json(receipt, {'artifacts': {str(p): digest(p) for p in artifacts},
-                                 'checkpoint_sha256': digest(bundle / method / 'point_cloud/iteration_3000/point_cloud.ply'),
+                                 'checkpoint_sha256': digest(model / 'point_cloud.ply'),
                                  'evaluation_identity_sha256': digest(identity_path),
                                  'command': command, 'training_started': False})
     result = collect()

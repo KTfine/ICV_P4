@@ -48,29 +48,53 @@ def component(value):
     return value
 
 
-def part1_directory(run, scene, method):
-    return CHECKPOINT / 'Part1' / component(run) / component(scene) / component(method)
+def part1_directory(scene, method):
+    if method not in ('colmap', 'vggt', 'omega', 'da3'):
+        raise ValueError('Unknown Part 1 initializer.')
+    return CHECKPOINT / 'Part1' / component(scene) / method
 
 
-def part2_directory(run, setting, scene):
-    if setting not in ('full', 'sparse'):
-        raise ValueError('Unknown reconstruction setting.')
-    return CHECKPOINT / 'Part2' / component(run) / setting / component(scene) / 'model'
+def part2_directory(preset, setting, scene):
+    if preset not in ('baseline', 'tuned') or setting not in ('full', 'sparse'):
+        raise ValueError('Unknown reconstruction preset or setting.')
+    return CHECKPOINT / 'Part2' / component(scene) / preset / setting
 
 
 def i3dgs_checkpoint(directory, configuration):
+    """Find the final native save in a disposable training workspace."""
     epochs = max(configuration['upstream']['save_at_finetune_epoch'], default=0)
     return Path(directory) / str(epochs) if epochs > 0 else Path(directory)
 
 
-def part3_directory(run, arm, seed, scene):
-    return CHECKPOINT / 'Part3' / component(run) / component(arm) / f'seed{int(seed)}' / component(scene)
+def part3_directory(arm, scene, stage=None):
+    if arm not in ('real_only', 'tuned_i3dgs_hibs', 'ours', 'generation_base',
+                   'without_had', 'without_dropout', 'without_artifixer'):
+        raise ValueError('Unknown retained Part 3 method.')
+    path = CHECKPOINT / 'Part3' / component(scene) / arm
+    if arm == 'ours' and stage is not None:
+        if stage not in ('R1', 'R2'):
+            raise ValueError('The complete method retains R1 and R2 only.')
+        return path / stage
+    if stage not in (None, 'R2', 'final'):
+        raise ValueError('Other methods retain only their final scene.')
+    return path
 
 
 def require_checkpoint_directory(path):
     path = Path(path).absolute()
     if not path.resolve().is_relative_to(CHECKPOINT.resolve()) or path == CHECKPOINT:
         raise ValueError(f'Model output must be inside {CHECKPOINT}: {path}')
+    return path
+
+
+def require_model_directory(path):
+    """Allow native training saves in the dedicated disposable workspaces."""
+    path = Path(path).absolute()
+    roots = (CHECKPOINT, CACHE / 'runs', CACHE / 'experiments',
+             Path(os.environ.get('CV_PART3_CACHE', CACHE / 'part3')))
+    if not any(path.resolve().is_relative_to(root.resolve()) and path.resolve() != root.resolve()
+               for root in roots):
+        raise ValueError(f'Model output is outside the project model workspaces: {path}')
     return path
 
 

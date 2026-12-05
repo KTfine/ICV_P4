@@ -4,7 +4,7 @@
 
 Can an integrated camera-estimation and Gaussian-reconstruction method benefit from numerical tuning, and what remains difficult when only a small training subset is available? Native **i3dgs** estimates cameras and grows/optimizes its Gaussian scene incrementally from ordered RGB images.
 
-We compare the original numerical baseline with the validation-selected tuned configuration. The original course measurements use runs 100/101; Counter and Garden use baseline run 102 and tuned run 103 as transfer tests with the same frozen presets and existing spatially selected Sparse inputs. Each scene is evaluated in **both Full and Sparse**. Counter/Garden use no validation set and receive no parameter tuning. The keyframe-selection and initialization algorithms are the native ones. Full/Sparse use identical parameters within a preset, seed 42 and identical held-out views under the [shared data protocol](../Data/README.md).
+We compare the original numerical baseline with the validation-selected tuned configuration. The course measurements use runs 100/101. Counter/Garden use baseline run 102, tuned Full run 103, and the historical Part 3 R0 for Tuned Sparse, with the same frozen numerical presets and spatially selected Sparse inputs. Each scene is evaluated in **both Full and Sparse**. Counter/Garden use no validation set and receive no parameter tuning. The keyframe-selection and initialization algorithms are the native ones. Full/Sparse use identical parameters within a preset, seed 42 and identical held-out views under the [shared data protocol](../Data/README.md).
 
 The retained tuning changes optimization budgets and numerical settings, including stronger bootstrap optimization, more incremental Gaussian updates and a final fine-tuning phase. The exact recipes are in [the preset configuration](Tools/configs/settings.py). No keyframe replacement, backfill or non-keyframe replay method is included in this paper comparison.
 
@@ -68,23 +68,23 @@ Source: [measured main results](Result/main_results.csv), filtered to Full; delt
 | Re10K | Tuned | **18.917** | **0.7262** | **0.2196** | 0.0057 | 18.843 | 21.054 |
 | Re10K | Δ Tuned − Baseline | +4.757 | +0.2470 | -0.2286 | +0.0010 | +1.128 | +1.846 |
 | Counter | Baseline | 18.217 | 0.5321 | 0.4733 | 0.0269 | **15.842** | **21.406** |
-| Counter | Tuned | **19.885** | **0.5873** | **0.3922** | **0.0138** | 16.249 | 34.521 |
-| Counter | Δ Tuned − Baseline | +1.668 | +0.0552 | -0.0812 | -0.0131 | +0.407 | +13.114 |
+| Counter | Tuned | **19.884** | **0.5891** | **0.3904** | **0.0154** | 18.519 | 36.681 |
+| Counter | Δ Tuned − Baseline | +1.667 | +0.0570 | -0.0830 | -0.0115 | +2.677 | +15.274 |
 | Garden | Baseline | 19.317 | 0.4182 | 0.4534 | **0.0102** | **15.323** | **19.749** |
-| Garden | Tuned | **19.682** | **0.5261** | **0.3544** | 0.0160 | 15.796 | 29.585 |
-| Garden | Δ Tuned − Baseline | +0.365 | +0.1078 | -0.0989 | +0.0058 | +0.473 | +9.836 |
+| Garden | Tuned | **20.154** | **0.5341** | **0.3502** | 0.0132 | 22.483 | 33.343 |
+| Garden | Δ Tuned − Baseline | +0.838 | +0.1159 | -0.1031 | +0.0031 | +7.161 | +13.594 |
 
 <!-- END TABLE PART2 SPARSE -->
 
 Source: [measured main results](Result/main_results.csv), filtered to Sparse; deltas are calculated by Evaluation. Paper exports: [PNG](Output/table2_sparse.png), [LaTeX](Output/table2_sparse.tex).
 
-**Finding.** Tuning improves test PSNR in all six course settings and three of four transfer settings. Counter Full drops from 23.040 to 22.217 dB, while its Sparse case improves from 18.217 to 19.885 dB. Garden improves from 24.346 to 26.165 dB in Full and 19.317 to 19.682 dB in Sparse. These test results are retained without further tuning. Full has higher tuned PSNR on Waymo, DL3DV, Counter and Garden, while Re10K still favors Sparse. More RGB inputs and larger optimization budgets therefore do not guarantee better reconstruction: the estimated geometry and views actually registered/optimized also matter.
+**Finding.** Tuning improves test PSNR in all six course settings and three of four transfer settings. Counter Full drops from 23.040 to 22.217 dB, while its Sparse case improves from 18.217 to 19.884 dB. Garden improves from 24.346 to 26.165 dB in Full and 19.317 to 20.154 dB in Sparse. These test results are retained without further tuning. Full has higher tuned PSNR on Waymo, DL3DV, Counter and Garden, while Re10K still favors Sparse. More RGB inputs and larger optimization budgets therefore do not guarantee better reconstruction: the estimated geometry and views actually registered/optimized also matter.
 
 ## Recorded evidence and connection to Part 3
 
-[Main results](Result/main_results.csv) preserve all 20 aggregates, including registration, camera errors, timing and memory. Evaluation calculates Full/Sparse differences directly from those rows. [Per-image metrics](Result/per_image_metrics.csv) contain 532 image-level scores. The 20 fixed midpoint renders are saved in `Output/Images/<dataset>/`; missing non-preview render files are not represented as available images. The original three-scene measurements are unchanged, and the eight new cases were measured on an RTX 4090.
+[Main results](Result/main_results.csv) preserve all 20 aggregates, including registration, camera errors, timing and memory. Evaluation calculates Full/Sparse differences directly from those rows. [Per-image metrics](Result/per_image_metrics.csv) contain 532 image-level scores. The 20 fixed midpoint renders are saved in `Output/Images/<dataset>/`; missing non-preview render files are not represented as available images.
 
-The historical Part 3 study used the tuned Sparse recipe and its frozen selections for R0. It retains its original measured R0 states; the new Counter/Garden runs are independent repeats and do not replace Part 3's existing measurements. For a new complete experiment, train all five scenes under one tuned Part 2 run ID and pass that ID to Part 3 with `--r0-run`. No additional images or reference-camera supervision are introduced at this handoff.
+Tuned Sparse uses the exact historical Part 3 R0 checkpoints, aggregate scores, per-image scores and renders on all five scenes. The retained models are in `Checkpoint/Part2/<scene>/{tuned,baseline}/{full,sparse}/`, with `hierarchy.ply`, `metadata.json` and `training.json` directly in each leaf. Original source-run identifiers remain in the CSV. Part 3 reads this shared starting point with `--r0-run tuned`; R0 is not duplicated under Part 3.
 
 <details>
 <summary>Part 2 code and commands</summary>
@@ -97,7 +97,7 @@ bash Scripts/run.sh part2 --preset baseline --datasets all --dry-run
 bash Scripts/run.sh part2 --preset tuned --datasets all --dry-run
 ```
 
-A new training run schedules all five scenes in Full and Sparse by default; `--datasets course` or `--datasets bonus` explicitly limits its scope while retaining the paired settings. Numerical selection uses validation; the reported test comparisons use the frozen recipes. The pinned i3dgs source and configured CUDA/PyTorch environment are required for training; source/runtime caches stay in `CV_PROJECT_CACHE`. New trained scenes are saved in `Checkpoint/Part2/<run>/<full|sparse>/<scene>/model/`, and downloaded weights are read from `Pretrained/`. The tuned final state is `model/40/`; its automatically saved `training.json` lets Part 3 load it without a cache-path lookup.
+A new training run schedules all five scenes in Full and Sparse by default; `--datasets course` or `--datasets bonus` explicitly limits its scope while retaining the paired settings. Numerical selection uses validation; the reported test comparisons use the frozen recipes. The pinned i3dgs source and configured CUDA/PyTorch environment are required for training; source/runtime caches stay in `CV_PROJECT_CACHE`. Completed runs save scenes to `Checkpoint/Part2/<scene>/<preset>/<full|sparse>/`; native intermediate saves stay in the external experiment workspace. Downloaded weights are read from `Pretrained/`. The adjacent `training.json` lets Part 3 load the scene directly.
 
 The `part2` environment is selected by the shared [Scripts](../Scripts/) entry points. Installation, existing-environment overrides and read-only checks are documented in the [root environment guide](../README.md#environment-setup-and-execution).
 

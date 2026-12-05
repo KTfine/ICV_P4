@@ -130,11 +130,11 @@ The final study contains **40 cases**: 20 main-comparison cases plus component c
 
 ```bash
 bash Scripts/run.sh part3 --report
-bash Scripts/run.sh part3 --prepare-r0 --r0-run 102 --dry-run
-bash Scripts/run.sh part3 --suite all --run next_run --r0-run 102 --dry-run
+bash Scripts/run.sh part3 --prepare-r0 --r0-run tuned --dry-run
+bash Scripts/run.sh part3 --suite all --run next_run --r0-run tuned --dry-run
 ```
 
-`comparison` reports 20 cases and runs three additional course-scene prerequisites to generate their target plans. `ablation` has 25 cases, and `all` deduplicates all required jobs into 40. Test suites cover all five scenes; validation is available only for the three course scenes. New experiments read pretrained weights from project-level `Pretrained/` and R0 from `Checkpoint/Part2/<r0_run>/sparse/<scene>/model/40/`. `--prepare-r0` trains missing R0 scenes through the tuned Part 2 implementation; remove `--dry-run` only when starting training. If a matching Part 2 run already supplied the three course R0 scenes, the command verifies and reuses them, then trains the two bonus scenes. New R1/R2 and HIBS states are saved in `Checkpoint/Part3/<run>/<arm>/seed42/<scene>/`.
+`comparison` reports 20 cases and runs three additional course-scene prerequisites to generate their target plans. `ablation` has 25 cases, and `all` deduplicates all required jobs into 40. Test suites cover all five scenes; validation is available only for the three course scenes. New experiments read pretrained weights from project-level `Pretrained/` and R0 from `Checkpoint/Part2/<scene>/tuned/sparse/`. `--prepare-r0` trains missing R0 scenes through the tuned Part 2 implementation; remove `--dry-run` only when starting training. If a matching Part 2 run already supplied the three course R0 scenes, the command verifies and reuses them, then trains the two bonus scenes. Retained states use `Checkpoint/Part3/<scene>/<method>/`: `ours` has `R1/` and `R2/`; the other six methods contain their final native scene files directly. Run IDs and seeds belong to execution records, not checkpoint directory layers.
 
 Target views are computed by [the original tuned selector](Tools/data/targets.py): adjacent registered training cameras, one-third/two-thirds interpolation, at least 0.1 shared geometric support, and uniform subsampling of at most 16 eligible targets. Rotations use SLERP and translations use linear interpolation. The producer repeats selection before each round, using R0 depth for R1 and the producer's updated R1 depth for R2. Training-camera poses remain fixed; changed scene depth can change which targets pass the overlap filter.
 

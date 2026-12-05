@@ -60,8 +60,9 @@ def build_plan(settings, *, allow_missing_sources=False):
     # Producers run first; comparison-only suites include their three course prerequisites.
     scheduled.sort(key=lambda item:item[0]!=target_source_arm(item[2]))
     for arm,seed,scene in scheduled:
-        cfg=make_config(arm,scene,split,seed,source_run=settings.get('r0_run',101))
-        cfg['checkpoint_dir']=str(part3_directory(run,arm,seed,scene))
+        cfg=make_config(arm,scene,split,seed,source_run=settings.get('r0_run','tuned'))
+        if arm != 'tuned_i3dgs':
+            cfg['checkpoint_dir']=str(part3_directory(arm,scene))
         dependencies=[]
         if arm in ABLATION_ARMS and arm!=cfg['target_source_arm']:
             producer=cfg['target_source_arm']
@@ -123,7 +124,8 @@ def worker(job):
         source=load_source(scene,cfg)
         record=copy.deepcopy(source['record']);work=artifact/scene
         record.update(model='HIBS+tuned-i3dgs',artifact_dir=str(work),save_all_renders=True,
-                      checkpoint_dir=str(Path(cfg['checkpoint_dir'])/'model'),
+                      checkpoint_dir=str(work/'model'),
+                      retained_checkpoint_dir=cfg['checkpoint_dir'],
                       provenance={'source_files':job['source_files']})
         from Part3.Tools.execution.hibs import worker as hibs_worker
         write_json(work/'record.json',record)

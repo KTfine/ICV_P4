@@ -2,7 +2,7 @@
 import copy
 import os
 from pathlib import Path
-from Part1.Tools.configs.paths import PRETRAINED, part2_directory
+from Part1.Tools.configs.paths import PRETRAINED
 ROOT=Path(__file__).resolve().parents[2]
 PART2=ROOT.parent/'Part2'
 CACHE=Path(os.environ.get('CV_PROJECT_CACHE',Path.home()/'.cache/cv-project4'))
@@ -52,7 +52,7 @@ FINAL = {'name': 'paper-final',
             'probability': 0.025},
  'arm': 'ours'}
 
-def make_config(arm,scene,split='test',seed=42,source_run=101):
+def make_config(arm,scene,split='test',seed=42,source_run='tuned'):
     if arm not in set(COMPARISON_ARMS+ABLATION_ARMS):raise ValueError('Unknown paper arm.')
     c=copy.deepcopy(FINAL)
     c.update(arm=arm,name=arm,scenes=[scene],seed=seed,evaluation_split=split,

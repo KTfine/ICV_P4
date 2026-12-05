@@ -10,7 +10,7 @@ if __package__ in (None,''):
 EXPERIMENT={
     'suite':'comparison',             # comparison | ablation | all
     'run':'paper_1',
-    'r0_run':101,                     # same run number as Checkpoint/Part2/<run>
+    'r0_run':'tuned',                 # shared Checkpoint/Part2/<scene>/tuned/sparse scenes
     'evaluation_split':'test',        # test: all five scenes; validation: course scenes
     'seeds':[42],                    # frozen paper seed
     'gpu':'auto',                    # only an idle GPU is accepted
@@ -25,7 +25,7 @@ def main(argv=None):
     parser.add_argument('--report',action='store_true',help='Generate figures and tables from the current Result CSVs; no training.')
     parser.add_argument('--suite',choices=('comparison','ablation','all'))
     parser.add_argument('--run')
-    parser.add_argument('--r0-run',type=int)
+    parser.add_argument('--r0-run',help='Use tuned for the retained R0, or require a matching source run ID.')
     parser.add_argument('--prepare-r0',action='store_true',help='Train/reuse the five tuned Sparse R0 scenes through Part 2.')
     parser.add_argument('--evaluation-split',choices=('test','validation'))
     parser.add_argument('--gpu')
@@ -56,7 +56,10 @@ def main(argv=None):
     if args.wait_for_gpu:settings['wait_for_gpu']=True
     if args.no_plots:settings['generate_outputs']=False
     try:
-        if settings['r0_run'] <= 0:raise ValueError('r0_run must be positive.')
+        from Part1.Tools.configs.paths import component
+        source_run = component(settings['r0_run'])
+        if source_run.isdigit() and int(source_run) <= 0:
+            raise ValueError('Numeric r0_run must be positive.')
         if args.prepare_r0:
             from Part3.Tools.execution.r0 import prepare
             print(json.dumps(prepare(settings['r0_run'],settings['gpu'],dry_run=args.dry_run),indent=2))

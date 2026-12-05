@@ -93,4 +93,4 @@ Environment setup and launchers are centralized in [Scripts](../Scripts/); see t
 
 </details>
 
-New Part 1 initializations and trained Gaussian states use `Checkpoint/Part1/<run>/<scene>/<initializer>/`. Downloaded initializer/metric weights are read from the shared `Pretrained/` directory. The released paper models, when explicitly downloaded, use `Checkpoint/Part1/releases/`. The current report combines the 12 verified course measurements with eight fresh Counter/Garden 3k measurements; separate historical 30k display material is archived outside the active report.
+Retained Part 1 scenes use `Checkpoint/Part1/<scene>/<initializer>/`, containing the 3k `point_cloud.ply` and its model, predicted-camera and training metadata. New training and restored releases publish this same layout; initialization workspaces and other iterations stay in the external run cache. Downloaded weights are read from `Pretrained/`. The current report combines the 12 verified course measurements with eight fresh Counter/Garden 3k measurements; separate historical 30k display material is archived outside the active report.

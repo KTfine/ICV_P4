@@ -6,7 +6,7 @@ import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from Part1.Tools.records.storage import read_json, write_json, digest
-from Part1.Tools.configs.paths import CHECKPOINT, part1_directory, configure_pretrained, environment_sources, run_directory
+from Part1.Tools.configs.paths import configure_pretrained, environment_sources, run_directory
 from Part1.Tools.records.reporting import collect_part1
 
 from Part1.Tools.configs.settings import PROJECT, SCENES, METHODS, MANIFESTS, TRAINING_ITERATIONS, COMPARISON_ITERATION, selected_scenes
@@ -21,12 +21,12 @@ def build_plan(settings):
     if settings['training_iterations'] not in (COMPARISON_ITERATION,TRAINING_ITERATIONS) or (settings['comparison_iteration'],settings['seed'])!=(COMPARISON_ITERATION,42):
         raise ValueError('Use the frozen 15k trajectory or its exact 3k prefix, with seed 42.')
     if tuple(settings['methods'])!=METHODS:raise ValueError('Each comparison covers all four initializers.')
-    artifact=CHECKPOINT/'Part1'/run
+    artifact=run_directory('Part1',run)/'work'
     jobs=[]
     for scene in selected_scenes(settings.get('datasets','course'),settings['split']):
         manifest=Path(settings['manifests'].get(scene,MANIFESTS[scene]))
         for method in METHODS:
-            work=part1_directory(run,scene,method)
+            work=artifact/scene/method
             init=work/'initialization';model=work/'model'
             initialize=[sys.executable,'-B','-m','Part1.Tools.models.initialization.initialize','--root',str(PROJECT),
                         '--scene',str(manifest),'--method',method,'--output',str(init),'--seed','42']
@@ -104,6 +104,11 @@ def execute(plan,stage,resume=False,generate_outputs=True):
                 list(pool.map(run_group,range(len(devices))))
         if stage in ('all','evaluate'):
             source=collect_part1(plan)
+            if plan['split'] == 'test':
+                from Part1.Tools.records.checkpoints import retain_part1
+                for job in plan['jobs']:
+                    retain_part1(job['scene'], job['method'], job['model'],
+                                 job['initialization'], job['manifest'])
             if generate_outputs and plan["split"] == "test":
                 from Part1.Evaluation.generate import generate
                 generate(source,Path(plan['output']))

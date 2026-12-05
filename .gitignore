@@ -11,9 +11,10 @@ __pycache__/
 *.zip
 *.tar.gz
 
-# Model payloads are local and disposable; retain only directory placeholders.
-/Checkpoint/*
-!/Checkpoint/.gitkeep
+# Retain trained scenes, including extensions ignored elsewhere above.
+!/Checkpoint/**
+
+# Downloaded pretrained weights stay local.
 /Pretrained/*
 !/Pretrained/.gitkeep
 

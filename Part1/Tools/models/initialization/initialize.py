@@ -252,9 +252,10 @@ def run(args):
     args.root = args.root.resolve()
     args.scene = checked(args.root, args.scene)
     args.output = checked(args.root, args.output, must_exist=False)
-    run_root = checked(args.root, Path("Checkpoint/Part1"), must_exist=False)
-    if not args.output.is_relative_to(run_root) or len(args.output.relative_to(run_root).parts) != 4:
-        raise ValueError("Initialization output must be Checkpoint/Part1/<run>/<scene>/<method>/initialization")
+    from Part1.Tools.configs.paths import run_directory
+    run_root = run_directory('Part1', 'placeholder').parent.absolute()
+    if not args.output.is_relative_to(run_root) or len(args.output.relative_to(run_root).parts) != 5:
+        raise ValueError("Initialization output must be a Part 1 run workspace: <run>/work/<scene>/<method>/initialization")
     if args.output.name != "initialization":
         raise ValueError("Unexpected initialization artifact directory")
     # Reserving the output itself is atomic. Existing or failed runs are retained.

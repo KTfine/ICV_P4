@@ -16,7 +16,7 @@ from Part2.Tools.execution.runtime import (
 )
 from Part2.Tools.data.cameras import projection_matrix
 from Part2.Tools.configs.settings import UPSTREAM_COMMIT
-from Part1.Tools.configs.paths import PRETRAINED, require_checkpoint_directory, i3dgs_checkpoint
+from Part1.Tools.configs.paths import PRETRAINED, require_model_directory, i3dgs_checkpoint
 
 
 MODEL_NAME = "i3dgs"
@@ -47,7 +47,7 @@ class I3DGSModel:
         verify_assets(self.source)
         from train import ReconstructionTask
         values = copy.deepcopy(configuration["upstream"])
-        values.update(source_path=str(images.parent), images_dir="images", model_path=str(require_checkpoint_directory(checkpoint_dir)))
+        values.update(source_path=str(images.parent), images_dir="images", model_path=str(require_model_directory(checkpoint_dir)))
         values["da3_model_dir"] = str(PRETRAINED / "DA3-BASE")
         if values["test_hold"] != -1 or values["use_colmap_poses"] or values["eval_poses"] or values["shuffle"]:
             raise ValueError("i3dgs must use only ordered training RGBs, without COLMAP poses or test_hold.")

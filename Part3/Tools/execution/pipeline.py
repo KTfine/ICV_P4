@@ -203,7 +203,10 @@ def run_scene(scene, config, artifact, output):
             destination = workspace / f'R{round_number}'
             destination.mkdir(exist_ok=True)
             if config['saving']['checkpoints']:
-                checkpoint = Path(config['checkpoint_dir']) / f'R{round_number}'
+                from Part1.Tools.configs.paths import part3_directory
+                retained = config['arm'] == 'ours' or round_number == 2
+                checkpoint = (part3_directory(config['arm'], scene, f'R{round_number}')
+                              if retained else destination / 'checkpoint')
                 model.save(checkpoint)
                 if config.get('method', {}).get('name') in ('gaussian_dropout', 'had_dropout'):
                     expected = model.rgb_depth(views[0])[0]
@@ -213,6 +216,9 @@ def run_scene(scene, config, artifact, output):
                         raise ValueError('Density checkpoint reload changed the scene.')
                     update['checkpoint_reload_max_rgb_difference'] = difference
                     del reloaded
+                if not retained:
+                    import shutil
+                    shutil.rmtree(checkpoint)
             write_json(destination / 'update.json', update)
             results['rounds'][f'R{round_number}'] = evaluate(model, source, destination, timing(cumulative, generation_seconds, update['seconds']), len(pseudo_views), save_all=config['saving']['all_test_renders'])
             write_json(workspace / 'results.json', results)

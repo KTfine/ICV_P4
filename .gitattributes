@@ -5,3 +5,9 @@
 *.pdf binary
 # Preserve generated report bytes across Windows and Linux checkouts.
 Part*/Result/*.csv -text whitespace=cr-at-eol
+
+# Preserve native camera/checkpoint hashes and store model payloads with Git LFS.
+Checkpoint/** -text
+Checkpoint/**/*.ply filter=lfs diff=lfs merge=lfs -text
+Checkpoint/**/*.npz filter=lfs diff=lfs merge=lfs -text
+Checkpoint/**/*.pt filter=lfs diff=lfs merge=lfs -text

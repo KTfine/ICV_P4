@@ -135,8 +135,8 @@ class GaussianScene:
 
     def save(self, path):
         import torch
-        from Part1.Tools.configs.paths import require_checkpoint_directory
-        path = require_checkpoint_directory(path)
+        from Part1.Tools.configs.paths import require_model_directory
+        path = require_model_directory(path)
         path.mkdir(parents=True, exist_ok=True)
         h = self.scene.hierarchy
         with torch.no_grad():

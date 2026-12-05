@@ -8,7 +8,7 @@ import subprocess
 import sys
 import time
 from Part1.Tools.data.layout import reference_path
-from Part1.Tools.configs.paths import CHECKPOINT, part2_directory, i3dgs_checkpoint, environment_sources, run_directory
+from Part1.Tools.configs.paths import part2_directory, environment_sources, run_directory
 from Part2.Tools.data.dataset import PART2, file_hash, object_hash
 from Part2.Tools.execution.runtime import CACHE, verify_source, configure_environment
 
@@ -93,8 +93,7 @@ def plan_experiment(experiment, args):
         raise ValueError("A resume must use the source run ID.")
     root = run_directory('Part2', number)
     artifact_dir = artifact_root / "i3dgs" / str(number)
-    checkpoint_root = CHECKPOINT / 'Part2' / str(number)
-    if not settings["resume"] and (root.exists() or artifact_dir.exists() or checkpoint_root.exists()):
+    if not settings["resume"] and (root.exists() or artifact_dir.exists()):
         raise FileExistsError(f"Run {number} already exists. Nothing was overwritten.")
     selected_scenes = experiment_scenes(experiment['datasets'], experiment['evaluation_split'])
     splits = {scene: read_split(scene,
@@ -130,9 +129,12 @@ def plan_experiment(experiment, args):
                 metrics = storage.validate_metrics(result["metrics"], len(record["input_ids"]))
                 if any(rows[scene][key] != metrics[key] for key in storage.METRICS):
                     raise ValueError("Cached source scores differ from published metrics.")
-                checkpoint = i3dgs_checkpoint(part2_directory(source_run, setting, scene), record['parameters'])
-                if Path(audit['reconstruction_diagnostics']['checkpoint']).resolve() != checkpoint.resolve():
-                    raise ValueError('Checkpoint does not use the shared model layout.')
+                checkpoint = part2_directory(snapshot['experiment']['preset'], setting, scene)
+                receipt = json.loads((checkpoint / 'training.json').read_text())
+                if str(receipt['source_run']) != str(source_run):
+                    raise ValueError('The retained scene was replaced by a different training run.')
+                if any(file_hash(checkpoint / name) != value for name, value in receipt['checkpoint_sha256'].items()):
+                    raise ValueError('The retained scene differs from its training metadata.')
                 files = [request_path, audit_path, result_path, checkpoint / "hierarchy.ply",
                          checkpoint / "metadata.json", reference_path(scene)]
                 sources[(setting, scene)] = {"checkpoint": str(checkpoint), "evaluation": str(audit_path),
@@ -163,7 +165,8 @@ def plan_experiment(experiment, args):
                 "reference_sha256": file_hash(reference_file), "implementation_sha256": code_hash,
                 "adapter_sha256": file_hash(PART2 / "Tools/models/i3dgs.py"), "upstream_dir": str(upstream),
                 "artifact_dir": str(artifact_dir / setting / scene), "gpu": experiment["gpu"],
-                "checkpoint_dir": str(part2_directory(number, setting, scene)),
+                "checkpoint_dir": str(artifact_dir / setting / scene / 'model'),
+                "preset": snapshot['experiment']['preset'],
                 "save_all_renders": experiment["saving"]["all_rendered_images"]}
             if sources:
                 record["execution_kind"] = "checkpoint_reevaluation"
@@ -282,6 +285,10 @@ def execute_experiment(plan, timeout):
             return 1
         if implementation_hash() != snapshot["implementation_sha256"]:
             raise RuntimeError("Execution code changed before final comparison.")
+        if experiment['saving']['checkpoints'] and experiment['execution']['mode'] == 'train_evaluate':
+            from Part2.Tools.records.checkpoints import retain
+            for record in jobs:
+                retain(record)
         storage.save_comparison(plan["number"])
         state["complete"] = True
         storage.write_json(root / "diagnostics.json", state, replace=True)
@@ -291,8 +298,8 @@ def execute_experiment(plan, timeout):
         if not experiment["saving"]["checkpoints"] and experiment["execution"]["mode"] == "train_evaluate":
             # Delete only model directories owned by this successfully finished run.
             for record in jobs:
-                target = part2_directory(plan['number'], record['setting'], record['dataset'])
-                if target.is_symlink() or not target.resolve().is_relative_to((CHECKPOINT/'Part2'/str(plan['number'])).resolve()):
+                target = Path(record['checkpoint_dir'])
+                if target.is_symlink() or not target.resolve().is_relative_to(Path(record['artifact_dir']).resolve()):
                     raise ValueError("Refusing to remove a checkpoint outside this run.")
                 if target.is_dir():
                     shutil.rmtree(target)

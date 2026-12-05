@@ -58,8 +58,8 @@ def main():
     args.manifest = project_path(args.manifest, "manifest")
     args.initialization = project_path(args.initialization, "initialization")
     args.repo = project_path(args.repo, "3DGS source")
-    from Part1.Tools.configs.paths import require_checkpoint_directory
-    args.output = project_path(require_checkpoint_directory(args.output), "training output", must_exist=False)
+    from Part1.Tools.configs.paths import require_model_directory
+    args.output = project_path(require_model_directory(args.output), "training output", must_exist=False)
     project_path(args.initialization / "cameras.json", "initialized cameras")
     project_path(args.initialization / "points.ply", "initial points")
     if args.iterations != TRAINING_ITERATIONS or args.seed != 42:
